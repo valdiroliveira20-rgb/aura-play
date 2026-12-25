@@ -1,32 +1,36 @@
 #EXTM3U
 # Rascunho. Enderecos lidos nos sites das proprias emissoras em 25/12/2026.
 # Antes de distribuir: confirmar com cada emissora a exibicao em aplicativo de terceiros.
-#EXTINF:-1 tvg-id="tvbrasil" tvg-chno="1" group-title="Canais publicos",TV Brasil
+#EXTINF:-1 tvg-id="tvbrasil" tvg-chno="1" group-title="Canais públicos",TV Brasil
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.live_delay=44
 https://tvbrasil-stream.ebc.com.br/index.m3u8
-#EXTINF:-1 tvg-id="canalgov" tvg-chno="2" group-title="Noticias e governo",Canal Gov
+#EXTINF:-1 tvg-id="canalgov" tvg-chno="2" group-title="Notícias e governo",Canal Gov
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.live_delay=44
 https://canalgov-stream.ebc.com.br/index.m3u8
-#EXTINF:-1 tvg-id="tvcamara" tvg-chno="3" group-title="Noticias e governo",TV Câmara
+#EXTINF:-1 tvg-id="tvcamara" tvg-chno="3" group-title="Notícias e governo",TV Câmara
 https://stream3.camara.gov.br/tv1/manifest.m3u8
-#EXTINF:-1 tvg-id="tvcultura" tvg-chno="4" group-title="Canais publicos",TV Cultura
+#EXTINF:-1 tvg-id="tvcultura" tvg-chno="4" group-title="Canais públicos",TV Cultura
 https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8
 #EXTINF:-1 tvg-id="rittv" tvg-chno="5" group-title="Religiosos",RIT TV
 https://stream.ecast.com.br/rit-tv/index.m3u8
 # Filmes livres. Licencas e autores em auraplay/CREDITOS.md
-#EXTINF:-1 media="true" group-title="Filmes livres",Big Buck Bunny - Blender Foundation
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/big-buck-bunny.jpg" group-title="Filmes livres",Big Buck Bunny - Blender Foundation
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/BigBuckBunnyFULLHD60FPS/Big%20Buck%20Bunny%20-%20FULL%20HD%2060FPS.mp4
-#EXTINF:-1 media="true" group-title="Filmes livres",Sintel - Blender Foundation
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/sintel.jpg" group-title="Filmes livres",Sintel - Blender Foundation
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/Sintel/sintel-2048-stereo.mp4
-#EXTINF:-1 media="true" group-title="Filmes livres",Tears of Steel - Blender Foundation
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/tears-of-steel.jpg" group-title="Filmes livres",Tears of Steel - Blender Foundation
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/tearsofsteelblendervfxopenmovie800p/Tears%20of%20Steel%20-%20Blender%20VFX%20Open%20Movie%20800p.mp4
-#EXTINF:-1 media="true" group-title="Filmes livres",Cosmos Laundromat - Blender Foundation
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/cosmos-laundromat.jpg" group-title="Filmes livres",Cosmos Laundromat - Blender Foundation
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/CosmosLaundromatFirstCycle/Cosmos%20Laundromat%20-%20First%20Cycle%20%281080p%29.mp4
-#EXTINF:-1 media="true" group-title="Filmes livres",Elephants Dream - Blender Foundation
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/elephants-dream.jpg" group-title="Filmes livres",Elephants Dream - Blender Foundation
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/ElephantsDream/ed_1024.mp4
-#EXTINF:-1 media="true" group-title="Filmes livres",Em Busca do Ouro - Chaplin, 1925 (mudo)
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/em-busca-do-ouro.jpg" group-title="Filmes livres",Em Busca do Ouro - Chaplin, 1925 (mudo)
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/the-gold-rush-film-1925/The-Gold-Rush-1925.mp4

@@ -32,6 +32,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Antes do Configurar, que cria arquivos novos em tools/depends e mudaria a chave a cada vez.
+      - id: base
+        run: echo "versao=$(git rev-parse HEAD:tools/depends)" >> "$GITHUB_OUTPUT"
+
       - name: Preparar a maquina
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/share/swift /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
@@ -53,7 +57,7 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: ${{ env.PREFIXO }}
-          key: depends-${{ matrix.abi }}-${{ hashFiles('tools/depends/**') }}
+          key: depends-${{ matrix.abi }}-${{ steps.base.outputs.versao }}
 
       - name: Montar as pecas de base
         if: steps.cache.outputs.cache-hit != 'true'
@@ -65,9 +69,13 @@ jobs:
           path: ${{ env.PREFIXO }}
           key: ${{ steps.cache.outputs.cache-primary-key }}
 
-      - name: Montar o leitor de canais
+      - name: Montar o leitor de canais e a qualidade automatica
         run: |
-          make -C tools/depends/target/binary-addons ADDONS="pvr.iptvsimple"
+          git clone -q --depth 1 -b 21.11.0-Omega https://github.com/kodi-pvr/pvr.iptvsimple "$HOME/leitores/pvr.iptvsimple"
+          git clone -q --depth 1 -b 21.5.25-Omega https://github.com/xbmc/inputstream.adaptive "$HOME/leitores/inputstream.adaptive"
+          python3 auraplay/corrigir_qualidade.py "$HOME/leitores/inputstream.adaptive"
+          make -C tools/depends/target/binary-addons ADDONS="pvr.iptvsimple inputstream.adaptive" ADDON_SRC_PREFIX="$HOME/leitores"
+          test -f "$PREFIXO/${{ matrix.host }}-21-release/share/kodi/addons/inputstream.adaptive/addon.xml"
           python3 auraplay/preparar_leitor.py "$PREFIXO/${{ matrix.host }}-21-release/share/kodi/addons/pvr.iptvsimple"
 
       - name: Montar o Aura Play

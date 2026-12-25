@@ -1,6 +1,7 @@
 # Créditos dos filmes
 
 Conferidos em 25/12/2026. Os vídeos são exibidos sem alteração, direto do Internet Archive.
+As capas em `auraplay/capas` são quadros dos próprios filmes, recortados, sob a mesma licença de cada um.
 
 | Filme | Ano | Licença | Autoria |
 |---|---|---|---|

@@ -113,6 +113,8 @@
 							<param name="target" value="tvrecordings"/>
 							<param name="cartao" value="$VAR[AuraFilmeVar]"/>
 							<param name="fonte" value="font25_title"/>
+							<param name="sortby" value="label"/>
+							<param name="sortorder" value="ascending"/>
 							<param name="widget_header" value="Filmes livres"/>
 							<param name="item_limit" value="200"/>
 							<param name="list_id" value="5050"/>
@@ -531,12 +533,11 @@
 							<param name="label" value="$INFO[ListItem.Title]$INFO[ListItem.Date, (,)]"/>
 							<param name="label2" value="$VAR[SeasonEpisodeLabel]$INFO[ListItem.EpisodeName]"/>
 						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon">
+						<include content="WidgetListCategories" condition="System.HasPVRAddon">
 							<param name="content_path" value="pvr://channels/tv"/>
 							<param name="widget_header" value="$LOCALIZE[19173]"/>
-							<param name="widget_target" value="tvguide"/>
+							<param name="widget_target" value="tvchannels"/>
 							<param name="list_id" value="12500"/>
-							<param name="item_treshold" value="1"/>
 						</include>
 						<include content="WidgetListPVR" condition="System.HasPVRAddon">
 							<param name="content_path" value="pvr://search/tv/savedsearches"/>
@@ -1055,7 +1056,7 @@
 							<onclick condition="Library.HasContent(movies) + Skin.HasSetting(home_no_categories_widget) + !System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://movies/,return)</onclick>
 							<onclick condition="Library.HasContent(movies) + Skin.HasSetting(home_no_categories_widget) + System.GetBool(myvideos.flatten)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
 							<onclick condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_categories_widget)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
-							<onclick condition="!Library.HasContent(movies)">ActivateWindow(Videos,sources://video/,return)</onclick>
+							<onclick condition="!Library.HasContent(movies)">ActivateWindow(TVRecordings)</onclick>
 							<property name="menu_id">$NUMBER[5000]</property>
 							<thumb>icons/sidemenu/movies.png</thumb>
 							<property name="id">movies</property>
@@ -1067,7 +1068,7 @@
 							<onclick>ActivateWindow(RadioChannels)</onclick>
 							<thumb>icons/sidemenu/radio.png</thumb>
 							<property name="id">radio</property>
-							<visible>!Skin.HasSetting(HomeMenuNoRadioButton)</visible>
+							<visible>!Skin.HasSetting(HomeMenuNoRadioButton) + PVR.HasRadioChannels</visible>
 						</item>
 						<item>
 							<label>$LOCALIZE[3]</label>
