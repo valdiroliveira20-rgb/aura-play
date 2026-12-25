@@ -21,6 +21,8 @@ Para publicar o instalador, marque **Publicar**. Isso exige a chave definitiva d
 | Nome e versão | `version.txt` |
 | Receita do instalador | `.github/workflows/android.yml` |
 
+A lista `auraplay/canais.m3u` é lida pela internet: o que mudar nela aparece nos aparelhos ao abrir o app, ou em até uma hora, sem reinstalar.
+
 Inclua só canais e conteúdos oficiais, livres ou autorizados.
 
 ## Origem e licença

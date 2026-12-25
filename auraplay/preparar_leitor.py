@@ -1,4 +1,4 @@
-"""Prepara o pvr.iptvsimple oficial para o Aura Play: lista embutida, sem configuracao.
+"""Prepara o pvr.iptvsimple oficial para o Aura Play: lista pronta, atualizada pela internet.
 
 uso: python preparar_leitor.py <pasta do pvr.iptvsimple ja extraido>
 """
@@ -9,13 +9,14 @@ import sys
 
 aqui = pathlib.Path(__file__).resolve().parent
 addon = pathlib.Path(sys.argv[1])
-lista = "special://xbmc/addons/pvr.iptvsimple/resources/canais.m3u"
+# Mudou a lista no projeto, muda em todos os aparelhos: ao abrir e de hora em hora.
+lista = "https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/canais.m3u"
 
 shutil.copy2(aqui / "canais.m3u", addon / "resources" / "canais.m3u")
 
 p = addon / "resources" / "instance-settings.xml"
 s = p.read_text("utf-8")
-for sid, valor in {"m3uPathType": "0", "m3uPath": lista}.items():
+for sid, valor in {"m3uPathType": "1", "m3uUrl": lista, "m3uRefreshMode": "1"}.items():
     s, n = re.subn(r'(<setting id="%s"(?:(?!</setting>).)*?)<default ?(?:/>|>[^<]*</default>)' % sid,
                    lambda m: f"{m[1]}<default>{valor}</default>", s, count=1, flags=re.S)
     assert n == 1, sid
