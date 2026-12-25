@@ -36,5 +36,5 @@ if __name__ == "__main__":
           "static const size_t minSize{128 * 1024}; // 128 Kbyte")
     # A estimativa pelo arquivo de abertura sai muito acima do real e fazia comecar pesado demais.
     troca(fonte / "src/Session.cpp", "  m_reprChooser->SetDownloadSpeed(manifestResp.downloadSpeed);\n", "")
-    ajustes(fonte / "inputstream.adaptive/resources/settings.xml")
+    ajustes(fonte / "inputstream.adaptive/resources/settings.xml.in")
     print("qualidade automatica ajustada")
