@@ -18,6 +18,13 @@
 			<visible allowhiddenfocus="true">Control.HasFocus(20001)</visible>
 		</control>
 		<include>DefaultBackground</include>
+		<control type="image">
+			<depth>DepthBackground</depth>
+			<include>FullScreenDimensions</include>
+			<aspectratio>scale</aspectratio>
+			<texture background="true">aura/fundo.jpg</texture>
+			<visible>!Player.HasVideo</visible>
+		</control>
 		<control type="multiimage">
 			<depth>DepthBackground</depth>
 			<include>FullScreenDimensions</include>
@@ -50,9 +57,66 @@
 					<include content="Visible_Right_Delayed">
 						<param name="id" value="movies"/>
 					</include>
+					<control type="group">
+						<left>70</left>
+						<top>15</top>
+						<visible>System.HasPVRAddon + Integer.IsGreater(Container(5050).NumItems,0)</visible>
+						<control type="image">
+							<width>1780</width>
+							<height>370</height>
+							<texture background="true">aura/destaque.png</texture>
+						</control>
+						<control type="image">
+							<left>60</left>
+							<top>60</top>
+							<width>150</width>
+							<height>46</height>
+							<texture colordiffuse="FF1D9E75">aura/selo.png</texture>
+						</control>
+						<control type="label">
+							<left>60</left>
+							<top>60</top>
+							<width>150</width>
+							<height>46</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>font20_title</font>
+							<label>[B]GRÁTIS[/B]</label>
+						</control>
+						<control type="label">
+							<left>58</left>
+							<top>125</top>
+							<width>1150</width>
+							<height>100</height>
+							<aligny>center</aligny>
+							<font>font45_title</font>
+							<label>[B]$INFO[Container(5050).ListItem.Label][/B]</label>
+						</control>
+						<control type="label">
+							<left>60</left>
+							<top>240</top>
+							<width>1150</width>
+							<height>50</height>
+							<aligny>center</aligny>
+							<font>font14</font>
+							<textcolor>D0FFFFFF</textcolor>
+							<label>$VAR[AuraDicaFilmeVar]</label>
+						</control>
+					</control>
 					<control type="grouplist" id="5001">
+						<top>325</top>
+						<height>645</height>
 						<include>WidgetGroupListCommon</include>
 						<pagecontrol>5010</pagecontrol>
+						<include content="WidgetCanais" condition="System.HasPVRAddon">
+							<param name="content_path" value="pvr://recordings/tv/active?view=flat"/>
+							<param name="target" value="tvrecordings"/>
+							<param name="cartao" value="$VAR[AuraFilmeVar]"/>
+							<param name="fonte" value="font25_title"/>
+							<param name="widget_header" value="Filmes livres"/>
+							<param name="item_limit" value="200"/>
+							<param name="list_id" value="5050"/>
+						</include>
 						<include content="WidgetListCategories" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_categories_widget)">
 							<param name="content_path" value="library://video/movies/"/>
 							<param name="additional_movie_items" value="true"/>
@@ -104,6 +168,7 @@
 						</include>
 					</control>
 					<include content="ImageWidget" condition="!Library.HasContent(movies)">
+						<param name="visible" value="!Integer.IsGreater(Container(5050).NumItems,0)"/>
 						<param name="text_label" value="$LOCALIZE[31104]" />
 						<param name="button_label" value="$LOCALIZE[31110]" />
 						<param name="button_onclick" value="ActivateWindow(videos,files,return)"/>
@@ -390,40 +455,70 @@
 					<include content="Visible_Right_Delayed">
 						<param name="id" value="livetv"/>
 					</include>
+					<control type="group">
+						<left>70</left>
+						<top>15</top>
+						<visible>System.HasPVRAddon + Integer.IsGreater(Container(12100).NumItems,0)</visible>
+						<control type="image">
+							<width>1780</width>
+							<height>370</height>
+							<texture background="true">aura/destaque.png</texture>
+						</control>
+						<control type="image">
+							<left>60</left>
+							<top>60</top>
+							<width>150</width>
+							<height>46</height>
+							<texture colordiffuse="FFE5484D">aura/selo.png</texture>
+						</control>
+						<control type="label">
+							<left>60</left>
+							<top>60</top>
+							<width>150</width>
+							<height>46</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>font20_title</font>
+							<label>[B]AO VIVO[/B]</label>
+						</control>
+						<control type="label">
+							<left>58</left>
+							<top>125</top>
+							<width>1150</width>
+							<height>100</height>
+							<aligny>center</aligny>
+							<font>font_MainMenu</font>
+							<label>[B]$VAR[AuraDestaqueVar][/B]</label>
+						</control>
+						<control type="label">
+							<left>60</left>
+							<top>240</top>
+							<width>1150</width>
+							<height>50</height>
+							<aligny>center</aligny>
+							<font>font14</font>
+							<textcolor>D0FFFFFF</textcolor>
+							<label>$VAR[AuraDicaVar]</label>
+						</control>
+					</control>
 					<control type="grouplist" id="12001">
+						<top>325</top>
+						<height>645</height>
 						<include>WidgetGroupListCommon</include>
 						<pagecontrol>12010</pagecontrol>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon">
+						<include content="WidgetCanais" condition="System.HasPVRAddon">
 							<param name="content_path" value="pvr://channels/tv/*"/>
 							<param name="widget_header" value="$LOCALIZE[19019]"/>
-							<param name="widget_target" value="tvchannels"/>
+							<param name="item_limit" value="200"/>
 							<param name="list_id" value="12100"/>
 						</include>
-						<include content="WidgetListCategories" condition="System.HasPVRAddon">
-							<param name="content_path" value="pvr://tv/"/>
-							<param name="widget_header" value="$LOCALIZE[31148]"/>
-							<param name="list_id" value="12900"/>
-						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon">
+						<include content="WidgetCanais" condition="System.HasPVRAddon">
 							<param name="content_path" value="pvr://channels/tv/*?view=lastplayed"/>
 							<param name="sortby" value="lastplayed"/>
 							<param name="sortorder" value="descending"/>
 							<param name="widget_header" value="$LOCALIZE[31016]"/>
-							<param name="widget_target" value="tvchannels"/>
 							<param name="item_limit" value="15"/>
 							<param name="list_id" value="12200"/>
-							<param name="info_update" value="5000"/>
-						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon">
-							<param name="content_path" value="pvr://recordings/tv/active?view=flat"/>
-							<param name="sortby" value="date"/>
-							<param name="sortorder" value="descending"/>
-							<param name="widget_header" value="$LOCALIZE[31015]"/>
-							<param name="widget_target" value="tvrecordings"/>
-							<param name="item_limit" value="15"/>
-							<param name="list_id" value="12300"/>
-							<param name="label" value="$INFO[ListItem.Title]$INFO[ListItem.Date, (,)]"/>
-							<param name="label2" value="$VAR[SeasonEpisodeLabel]$INFO[ListItem.EpisodeName]"/>
 						</include>
 						<include content="WidgetListPVR" condition="System.HasPVRAddon">
 							<param name="content_path" value="pvr://timers/tv/timers/?view=hidedisabled"/>
@@ -909,15 +1004,16 @@
 							<top>10</top>
 							<width>149</width>
 							<height>66</height>
-							<texture colordiffuse="button_focus">colors/white.png</texture>
+							<texture colordiffuse="button_focus" border="30">aura/pilula.png</texture>
 							<visible>Control.HasFocus(9000) + !System.HasActiveModalDialog</visible>
 						</control>
 						<control type="image">
 							<left>8</left>
-							<top>74</top>
+							<top>10</top>
 							<width>149</width>
-							<height>4</height>
-							<texture colordiffuse="blue">colors/white.png</texture>
+							<height>66</height>
+							<texture colordiffuse="30FFFFFF" border="30">aura/pilula.png</texture>
+							<visible>!Control.HasFocus(9000)</visible>
 						</control>
 						<control type="label">
 							<left>8</left>
@@ -940,7 +1036,7 @@
 							<align>center</align>
 							<aligny>center</aligny>
 							<font>font27</font>
-							<textcolor>grey</textcolor>
+							<textcolor>C0FFFFFF</textcolor>
 							<label>$INFO[ListItem.Label]</label>
 							<shadowcolor>text_shadow</shadowcolor>
 						</control>

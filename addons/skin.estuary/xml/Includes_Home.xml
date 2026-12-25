@@ -12,9 +12,10 @@
 	<include name="CategoryLabel">
 		<param name="visible">true</param>
 		<param name="item_treshold">0</param>
+		<param name="left">55</param>
 		<definition>
 			<control type="label" id="$PARAM[list_id]666">
-				<left>55</left>
+				<left>$PARAM[left]</left>
 				<top>80</top>
 				<width>900</width>
 				<height>90</height>
@@ -306,11 +307,11 @@
 					<control type="group">
 						<left>70</left>
 						<control type="image">
-							<width>316</width>
-							<height>200</height>
-							<texture>dialogs/dialog-bg-nobo.png</texture>
-							<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
-							<bordersize>20</bordersize>
+							<left>20</left>
+							<top>20</top>
+							<width>276</width>
+							<height>160</height>
+							<texture border="24">aura/cartao.png</texture>
 						</control>
 						<control type="image">
 							<centertop>74</centertop>
@@ -344,17 +345,18 @@
 							<effect type="zoom" start="115" end="100" time="200" tween="sine" easing="inout" center="228,70" />
 						</animation>
 						<control type="image">
-							<width>316</width>
-							<height>200</height>
-							<texture>dialogs/dialog-bg-nobo.png</texture>
-							<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
-							<bordersize>20</bordersize>
+							<left>20</left>
+							<top>20</top>
+							<width>276</width>
+							<height>160</height>
+							<texture border="24">aura/cartao.png</texture>
 						</control>
 						<control type="image">
-							<width>316</width>
-							<height>200</height>
-							<texture colordiffuse="button_focus">colors/grey.png</texture>
-							<bordersize>20</bordersize>
+							<left>20</left>
+							<top>20</top>
+							<width>276</width>
+							<height>160</height>
+							<texture border="24" colordiffuse="button_focus">aura/branco.png</texture>
 							<include>Animation_FocusTextureFade</include>
 						</control>
 						<control type="image">
@@ -410,6 +412,192 @@
 			</item>
 		</content>
 	</include>
+	<include name="AuraCarregando">
+		<control type="group">
+			<depth>DepthMax</depth>
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+			<width>130</width>
+			<height>80</height>
+			<control type="image">
+				<left>0</left>
+				<top>26</top>
+				<width>28</width>
+				<height>28</height>
+				<animation type="Conditional" condition="true" loop="true" reversible="false">
+					<effect type="slide" start="0,0" end="0,-22" time="280" delay="0" tween="sine" easing="out" />
+					<effect type="slide" start="0,0" end="0,22" time="280" delay="280" tween="sine" easing="in" />
+					<effect type="fade" start="100" end="100" time="1200" />
+				</animation>
+				<texture colordiffuse="FF378ADD">aura/bolinha.png</texture>
+			</control>
+			<control type="image">
+				<left>51</left>
+				<top>26</top>
+				<width>28</width>
+				<height>28</height>
+				<animation type="Conditional" condition="true" loop="true" reversible="false">
+					<effect type="slide" start="0,0" end="0,-22" time="280" delay="150" tween="sine" easing="out" />
+					<effect type="slide" start="0,0" end="0,22" time="280" delay="430" tween="sine" easing="in" />
+					<effect type="fade" start="100" end="100" time="1200" />
+				</animation>
+				<texture colordiffuse="FF85B7EB">aura/bolinha.png</texture>
+			</control>
+			<control type="image">
+				<left>102</left>
+				<top>26</top>
+				<width>28</width>
+				<height>28</height>
+				<animation type="Conditional" condition="true" loop="true" reversible="false">
+					<effect type="slide" start="0,0" end="0,-22" time="280" delay="300" tween="sine" easing="out" />
+					<effect type="slide" start="0,0" end="0,22" time="280" delay="580" tween="sine" easing="in" />
+					<effect type="fade" start="100" end="100" time="1200" />
+				</animation>
+				<texture colordiffuse="FFE6F1FB">aura/bolinha.png</texture>
+			</control>
+		</control>
+	</include>
+	<include name="WidgetCanais">
+		<param name="target">tvchannels</param>
+		<param name="cartao">$VAR[AuraCanalVar]</param>
+		<param name="fonte">font32_title</param>
+		<definition>
+			<include content="CategoryLabel">
+				<param name="label">[B]$PARAM[widget_header][/B]</param>
+				<param name="left" value="70"/>
+				<param name="list_id" value="$PARAM[list_id]"/>
+			</include>
+			<control type="panel" id="$PARAM[list_id]">
+				<left>0</left>
+				<top>120</top>
+				<right>0</right>
+				<height>280</height>
+				<include content="WidgetListCommon">
+					<param name="list_id" value="$PARAM[list_id]"/>
+				</include>
+				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating</visible>
+				<itemlayout width="300" height="270">
+					<control type="group">
+						<left>70</left>
+						<top>12</top>
+						<control type="image">
+							<width>280</width>
+							<height>170</height>
+							<texture>$PARAM[cartao]</texture>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>10</top>
+							<width>80</width>
+							<height>36</height>
+							<font>font20_title</font>
+							<textcolor>B0FFFFFF</textcolor>
+							<label>$INFO[ListItem.ChannelNumberLabel]</label>
+						</control>
+						<control type="textbox">
+							<left>16</left>
+							<top>22</top>
+							<width>248</width>
+							<height>130</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>$PARAM[fonte]</font>
+							<shadowcolor>40000000</shadowcolor>
+							<label>[B]$INFO[ListItem.Label][/B]</label>
+						</control>
+						<control type="image">
+							<left>240</left>
+							<top>18</top>
+							<width>18</width>
+							<height>18</height>
+							<texture colordiffuse="FFFF5A5A">aura/ponto.png</texture>
+							<visible>ListItem.IsPlaying</visible>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="300" height="270">
+					<control type="group">
+						<left>70</left>
+						<top>12</top>
+						<animation type="Focus"><effect type="zoom" start="100" end="107" time="180" tween="sine" easing="out" center="210,85"/></animation>
+						<animation type="Unfocus"><effect type="zoom" start="107" end="100" time="180" tween="sine" easing="out" center="210,85"/></animation>
+						<control type="image">
+							<width>280</width>
+							<height>170</height>
+							<texture>$PARAM[cartao]</texture>
+						</control>
+						<control type="image">
+							<left>-5</left>
+							<top>-5</top>
+							<width>290</width>
+							<height>180</height>
+							<texture border="24">aura/contorno.png</texture>
+							<animation effect="fade" start="0" end="100" time="120">Focus</animation>
+							<animation effect="fade" start="100" end="0" time="120">Unfocus</animation>
+							<visible>Control.HasFocus($PARAM[list_id])</visible>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>10</top>
+							<width>80</width>
+							<height>36</height>
+							<font>font20_title</font>
+							<textcolor>B0FFFFFF</textcolor>
+							<label>$INFO[ListItem.ChannelNumberLabel]</label>
+						</control>
+						<control type="textbox">
+							<left>16</left>
+							<top>22</top>
+							<width>248</width>
+							<height>130</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>$PARAM[fonte]</font>
+							<shadowcolor>40000000</shadowcolor>
+							<label>[B]$INFO[ListItem.Label][/B]</label>
+						</control>
+						<control type="image">
+							<left>240</left>
+							<top>18</top>
+							<width>18</width>
+							<height>18</height>
+							<texture colordiffuse="FFFF5A5A">aura/ponto.png</texture>
+							<visible>ListItem.IsPlaying</visible>
+						</control>
+					</control>
+				</focusedlayout>
+				<content sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]" target="$PARAM[target]" limit="$PARAM[item_limit]">$PARAM[content_path]</content>
+			</control>
+		</definition>
+	</include>
+	<variable name="AuraCanalVar">
+		<value condition="String.EndsWith(ListItem.ChannelNumberLabel,1) | String.EndsWith(ListItem.ChannelNumberLabel,7)">aura/canal1.png</value>
+		<value condition="String.EndsWith(ListItem.ChannelNumberLabel,2) | String.EndsWith(ListItem.ChannelNumberLabel,8)">aura/canal2.png</value>
+		<value condition="String.EndsWith(ListItem.ChannelNumberLabel,3) | String.EndsWith(ListItem.ChannelNumberLabel,9)">aura/canal3.png</value>
+		<value condition="String.EndsWith(ListItem.ChannelNumberLabel,4) | String.EndsWith(ListItem.ChannelNumberLabel,0)">aura/canal4.png</value>
+		<value condition="String.EndsWith(ListItem.ChannelNumberLabel,5)">aura/canal5.png</value>
+		<value>aura/canal6.png</value>
+	</variable>
+	<variable name="AuraFilmeVar">
+		<value condition="String.EndsWith(ListItem.CurrentItem,1) | String.EndsWith(ListItem.CurrentItem,7)">aura/canal3.png</value>
+		<value condition="String.EndsWith(ListItem.CurrentItem,2) | String.EndsWith(ListItem.CurrentItem,8)">aura/canal1.png</value>
+		<value condition="String.EndsWith(ListItem.CurrentItem,3) | String.EndsWith(ListItem.CurrentItem,9)">aura/canal6.png</value>
+		<value condition="String.EndsWith(ListItem.CurrentItem,4) | String.EndsWith(ListItem.CurrentItem,0)">aura/canal5.png</value>
+		<value condition="String.EndsWith(ListItem.CurrentItem,5)">aura/canal2.png</value>
+		<value>aura/canal4.png</value>
+	</variable>
+	<variable name="AuraDicaFilmeVar">
+		<value condition="Control.HasFocus(5050)">Aperte OK para assistir agora</value>
+		<value>Escolha um filme aqui embaixo</value>
+	</variable>
+	<variable name="AuraDestaqueVar">
+		<value condition="Control.HasFocus(12200)">$INFO[Container(12200).ListItem.Label]</value>
+		<value>$INFO[Container(12100).ListItem.Label]</value>
+	</variable>
+	<variable name="AuraDicaVar">
+		<value condition="Control.HasFocus(12100) | Control.HasFocus(12200)">Aperte OK para assistir agora</value>
+		<value>Escolha um canal aqui embaixo</value>
+	</variable>
 	<include name="WidgetListPVR">
 		<param name="item_treshold">0</param>
 		<param name="icon">$INFO[ListItem.Icon]</param>
@@ -440,11 +628,11 @@
 					<control type="group">
 						<left>70</left>
 						<control type="image">
-							<width>319</width>
-							<height>340</height>
-							<texture>dialogs/dialog-bg-nobo.png</texture>
-							<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
-							<bordersize>20</bordersize>
+							<left>20</left>
+							<top>20</top>
+							<width>279</width>
+							<height>300</height>
+							<texture border="24">aura/cartao.png</texture>
 						</control>
 						<control type="image">
 							<top>43</top>
@@ -531,17 +719,18 @@
 							<effect type="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="240,100" />
 						</animation>
 						<control type="image">
-							<width>319</width>
-							<height>340</height>
-							<texture>dialogs/dialog-bg-nobo.png</texture>
-							<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
-							<bordersize>20</bordersize>
+							<left>20</left>
+							<top>20</top>
+							<width>279</width>
+							<height>300</height>
+							<texture border="24">aura/cartao.png</texture>
 						</control>
 						<control type="image">
-							<width>319</width>
-							<height>340</height>
-							<texture colordiffuse="button_focus">colors/grey.png</texture>
-							<bordersize>20</bordersize>
+							<left>20</left>
+							<top>20</top>
+							<width>279</width>
+							<height>300</height>
+							<texture border="24" colordiffuse="button_focus">aura/branco.png</texture>
 							<include>Animation_FocusTextureFade</include>
 						</control>
 						<control type="image">
@@ -648,11 +837,11 @@
 						<control type="image">
 							<left>0</left>
 							<top>20</top>
-							<width>254</width>
-							<height>280</height>
-							<texture>dialogs/dialog-bg-nobo.png</texture>
-							<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
-							<bordersize>20</bordersize>
+							<left>20</left>
+							<top>20</top>
+							<width>214</width>
+							<height>240</height>
+							<texture border="24">aura/cartao.png</texture>
 						</control>
 						<control type="image">
 							<left>60</left>
@@ -699,19 +888,20 @@
 						<control type="image">
 							<left>0</left>
 							<top>20</top>
-							<width>254</width>
-							<height>280</height>
-							<texture>dialogs/dialog-bg-nobo.png</texture>
-							<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
-							<bordersize>20</bordersize>
+							<left>20</left>
+							<top>20</top>
+							<width>214</width>
+							<height>240</height>
+							<texture border="24">aura/cartao.png</texture>
 						</control>
 						<control type="image">
 							<left>0</left>
 							<top>20</top>
-							<width>254</width>
-							<height>280</height>
-							<texture colordiffuse="button_focus">colors/grey.png</texture>
-							<bordersize>20</bordersize>
+							<left>20</left>
+							<top>20</top>
+							<width>214</width>
+							<height>240</height>
+							<texture border="24" colordiffuse="button_focus">aura/branco.png</texture>
 							<include>Animation_FocusTextureFade</include>
 						</control>
 						<control type="image">
@@ -964,11 +1154,11 @@
 			<control type="image" id="700$PARAM[item_id]1">
 				<left>50</left>
 				<top>100</top>
-				<width>1820</width>
-				<height>920</height>
-				<texture>dialogs/dialog-bg-nobo.png</texture>
-				<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
-				<bordersize>20</bordersize>
+				<left>20</left>
+				<top>20</top>
+				<width>1780</width>
+				<height>880</height>
+				<texture border="24">aura/cartao.png</texture>
 			</control>
 			<control type="image" id="700$PARAM[item_id]2">
 				<left>120</left>

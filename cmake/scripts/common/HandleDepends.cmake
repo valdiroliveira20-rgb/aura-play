@@ -269,6 +269,9 @@ function(add_addon_depends addon searchpath)
               message(AUTHOR_WARNING "${dir}/${id}.sha256 is missing")
             endif()
 
+            # zlib.net retira do ar as versoes antigas; o espelho guarda o mesmo arquivo (conferido pelo sha256)
+            string(REPLACE "https://www.zlib.net/zlib-" "https://mirrors.kodi.tv/build-deps/sources/zlib-" url "${url}")
+
             externalproject_add(${id}
                                 URL ${url}
                                 ${URL_HASH_COMMAND}

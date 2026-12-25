@@ -212,31 +212,7 @@
 				<include>FullScreenDimensions</include>
 				<animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
 			</control>
-			<control type="group">
-				<depth>DepthMax</depth>
-				<centerleft>50%</centerleft>
-				<centertop>50%</centertop>
-				<width>80</width>
-				<height>80</height>
-				<control type="image">
-					<centerleft>50%</centerleft>
-					<centertop>50%</centertop>
-					<width>80</width>
-					<height>80</height>
-					<aspectratio>keep</aspectratio>
-					<animation effect="rotate" end="-45" center="auto" time="200" delay="600" loop="true" reversible="false" condition="true">Conditional</animation>
-					<texture colordiffuse="button_focus">spinner.png</texture>
-				</control>
-				<control type="image">
-					<centerleft>50%</centerleft>
-					<centertop>50%</centertop>
-					<width>50</width>
-					<height>50</height>
-					<aspectratio>keep</aspectratio>
-					<animation effect="rotate" end="45" center="auto" time="200" delay="600" loop="true" reversible="false" condition="true">Conditional</animation>
-					<texture flipx="true" colordiffuse="button_focus">spinner.png</texture>
-				</control>
-			</control>
+			<include>AuraCarregando</include>
 		</control>
 	</controls>
 </window>
