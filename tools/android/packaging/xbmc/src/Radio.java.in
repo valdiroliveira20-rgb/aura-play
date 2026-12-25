@@ -1,0 +1,193 @@
+package @APP_PACKAGE@;
+
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.View;
+import android.view.WindowManager;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+
+/**
+ * Radio AD Pombal dentro do Aura Play: abre a propria pagina da radio (Ouvir e Assistir).
+ * Tudo o que mudar no painel da radio aparece aqui sem atualizar o aplicativo.
+ */
+public class Radio extends Activity
+{
+  private static final String SITE = "adpombal.com.br";
+  private static final String ENDERECO = "https://" + SITE + "/radio";
+  private static final String SEM_INTERNET =
+      "<html><meta name='viewport' content='width=device-width'><body style='background:#041022;color:#fff;"
+      + "font-family:sans-serif;text-align:center;padding-top:20vh'><h2>A r&aacute;dio n&atilde;o abriu</h2>"
+      + "<p>Confira a internet e tente de novo.</p><p><a autofocus href='" + ENDERECO
+      + "' style='display:inline-block;background:#378add;color:#fff;padding:14px 28px;border-radius:12px;"
+      + "text-decoration:none'>Tentar de novo</a></p></body></html>";
+
+  private WebView mPagina;
+  private boolean mTv;
+
+  @Override
+  protected void onCreate(Bundle savedInstanceState)
+  {
+    super.onCreate(savedInstanceState);
+    getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    mTv = getPackageManager().hasSystemFeature(PackageManager.FEATURE_LEANBACK)
+        || getPackageManager().hasSystemFeature("amazon.hardware.fire_tv");
+
+    try
+    {
+      mPagina = new WebView(this);
+    }
+    catch (RuntimeException e)
+    {
+      // Aparelho sem o componente de paginas do Android: tenta o navegador.
+      abrirFora(Uri.parse(ENDERECO));
+      finish();
+      return;
+    }
+
+    mPagina.setBackgroundColor(Color.rgb(4, 16, 34));
+    WebSettings ajustes = mPagina.getSettings();
+    ajustes.setJavaScriptEnabled(true);
+    ajustes.setDomStorageEnabled(true);
+    ajustes.setMediaPlaybackRequiresUserGesture(false);
+    ajustes.setAllowFileAccess(false);
+    ajustes.setAllowContentAccess(false);
+
+    mPagina.setWebViewClient(new WebViewClient()
+    {
+      @Override
+      public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest pedido)
+      {
+        return pedido.isForMainFrame() && sairDaRadio(pedido.getUrl());
+      }
+
+      @Override
+      @SuppressWarnings("deprecation")
+      public boolean shouldOverrideUrlLoading(WebView view, String url)
+      {
+        return sairDaRadio(Uri.parse(url));
+      }
+
+      @Override
+      public void onReceivedError(WebView view, WebResourceRequest pedido, WebResourceError erro)
+      {
+        if (pedido.isForMainFrame())
+          view.loadDataWithBaseURL(null, SEM_INTERNET, "text/html", "utf-8", null);
+      }
+    });
+
+    setContentView(mPagina);
+    mPagina.loadUrl(endereco());
+    mPagina.requestFocus();
+  }
+
+  private String endereco()
+  {
+    return mTv ? ENDERECO + "?tv=1" : ENDERECO;
+  }
+
+  /** A radio fica nesta tela; WhatsApp, Instagram e outros sites abrem no aplicativo deles. */
+  private boolean sairDaRadio(Uri uri)
+  {
+    String site = uri.getHost();
+    if (site != null && (site.equals(SITE) || site.endsWith("." + SITE)))
+    {
+      if (mTv && "/radio".equals(uri.getPath()) && uri.getQueryParameter("tv") == null)
+      {
+        mPagina.loadUrl(endereco());
+        return true;
+      }
+      return false;
+    }
+    abrirFora(uri);
+    return true;
+  }
+
+  private void abrirFora(Uri uri)
+  {
+    String tipo = uri.getScheme();
+    if (!"https".equals(tipo) && !"http".equals(tipo) && !"whatsapp".equals(tipo) && !"tel".equals(tipo))
+      return;
+    try
+    {
+      startActivity(new Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+    }
+    catch (ActivityNotFoundException e)
+    {
+      // Aparelho sem aplicativo para esse endereco: fica na radio.
+    }
+  }
+
+  private void pagina(String comando)
+  {
+    if (mPagina != null)
+      mPagina.evaluateJavascript(comando, null);
+  }
+
+  @Override
+  public void onWindowFocusChanged(boolean comFoco)
+  {
+    super.onWindowFocusChanged(comFoco);
+    if (comFoco && mPagina != null)
+      mPagina.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+          | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+  }
+
+  /** Voltar fecha o video ampliado; sem video ampliado, volta para o Aura Play. */
+  @Override
+  public void onBackPressed()
+  {
+    if (mPagina == null)
+    {
+      finish();
+      return;
+    }
+    mPagina.evaluateJavascript(
+        "(function(){if(!document.body||!document.body.classList.contains('video-expandido'))return false;"
+        + "var b=document.querySelector('#r-video-expandir');if(!b)return false;b.click();return true})()",
+        resposta -> {
+          if (!"true".equals(resposta))
+            finish();
+        });
+  }
+
+  @Override
+  protected void onStart()
+  {
+    super.onStart();
+    if (mPagina != null)
+    {
+      mPagina.onResume();
+      pagina("window.__tvRetomar&&window.__tvRetomar()");
+    }
+  }
+
+  @Override
+  protected void onStop()
+  {
+    // Sair da tela para todo o som, como no aplicativo da radio.
+    pagina("window.__tvPararTudo&&window.__tvPararTudo()");
+    if (mPagina != null)
+      mPagina.onPause();
+    super.onStop();
+  }
+
+  @Override
+  protected void onDestroy()
+  {
+    if (mPagina != null)
+    {
+      mPagina.destroy();
+      mPagina = null;
+    }
+    super.onDestroy();
+  }
+}

@@ -18,6 +18,7 @@ Para publicar o instalador, marque **Publicar**. Isso exige a chave definitiva d
 | Leitor de canais | `auraplay/preparar_leitor.py` |
 | Qualidade automática | `auraplay/corrigir_qualidade.py` |
 | Capas dos filmes | `auraplay/capas` (o endereço vai em `tvg-logo`) |
+| Rádio AD Pombal (abre adpombal.com.br/radio) | `tools/android/packaging/xbmc/src/Radio.java.in` |
 | Tela inicial | `addons/skin.estuary/xml/Home.xml` |
 | Cores | `addons/skin.estuary/colors/defaults.xml` |
 | Nome e versão | `version.txt` |

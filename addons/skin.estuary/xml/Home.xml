@@ -564,7 +564,80 @@
 					<include content="Visible_Right_Delayed">
 						<param name="id" value="radio"/>
 					</include>
+					<control type="group">
+						<left>70</left>
+						<top>15</top>
+						<visible>System.Platform.Android</visible>
+						<control type="button" id="13100">
+							<width>1780</width>
+							<height>370</height>
+							<label></label>
+							<texturefocus>aura/destaque.png</texturefocus>
+							<texturenofocus>aura/destaque.png</texturenofocus>
+							<onclick>PlayerControl(Stop)</onclick>
+							<onclick>StartAndroidActivity(app.auraplay.tv,android.intent.action.VIEW,,,268435456,,,,app.auraplay.tv.Radio)</onclick>
+							<onup>9000</onup>
+							<ondown>13001</ondown>
+							<onleft>noop</onleft>
+							<onright>noop</onright>
+						</control>
+						<control type="image">
+							<left>-6</left>
+							<top>-6</top>
+							<width>1792</width>
+							<height>382</height>
+							<texture border="24">aura/contorno.png</texture>
+							<visible>Control.HasFocus(13100)</visible>
+						</control>
+						<control type="image">
+							<left>60</left>
+							<top>55</top>
+							<width>260</width>
+							<height>260</height>
+							<aspectratio>keep</aspectratio>
+							<texture>aura/radio-adpombal.png</texture>
+						</control>
+						<control type="image">
+							<left>380</left>
+							<top>60</top>
+							<width>150</width>
+							<height>46</height>
+							<texture colordiffuse="FFE24B4A">aura/selo.png</texture>
+						</control>
+						<control type="label">
+							<left>380</left>
+							<top>60</top>
+							<width>150</width>
+							<height>46</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>font20_title</font>
+							<label>[B]AO VIVO[/B]</label>
+						</control>
+						<control type="label">
+							<left>380</left>
+							<top>125</top>
+							<width>850</width>
+							<height>100</height>
+							<aligny>center</aligny>
+							<font>font45_title</font>
+							<label>[B]Rádio AD Pombal[/B]</label>
+						</control>
+						<control type="label">
+							<left>380</left>
+							<top>240</top>
+							<width>850</width>
+							<height>50</height>
+							<aligny>center</aligny>
+							<font>font14</font>
+							<textcolor>D0FFFFFF</textcolor>
+							<label>Ouça os louvores ou assista aos vídeos</label>
+						</control>
+					</control>
 					<control type="grouplist" id="13001">
+						<top>400</top>
+						<height>570</height>
+						<visible>PVR.HasRadioChannels</visible>
 						<include>WidgetGroupListCommon</include>
 						<pagecontrol>13010</pagecontrol>
 						<include content="WidgetListCategories" condition="System.HasPVRAddon">
@@ -1065,10 +1138,12 @@
 						<item>
 							<label>$LOCALIZE[19021]</label>
 							<property name="menu_id">$NUMBER[13000]</property>
-							<onclick>ActivateWindow(RadioChannels)</onclick>
+							<onclick condition="System.Platform.Android">PlayerControl(Stop)</onclick>
+							<onclick condition="System.Platform.Android">StartAndroidActivity(app.auraplay.tv,android.intent.action.VIEW,,,268435456,,,,app.auraplay.tv.Radio)</onclick>
+							<onclick condition="!System.Platform.Android">ActivateWindow(RadioChannels)</onclick>
 							<thumb>icons/sidemenu/radio.png</thumb>
 							<property name="id">radio</property>
-							<visible>!Skin.HasSetting(HomeMenuNoRadioButton) + PVR.HasRadioChannels</visible>
+							<visible>!Skin.HasSetting(HomeMenuNoRadioButton) + [PVR.HasRadioChannels | System.Platform.Android]</visible>
 						</item>
 						<item>
 							<label>$LOCALIZE[3]</label>
