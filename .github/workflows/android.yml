@@ -1,0 +1,134 @@
+name: Aura Play para Android
+
+on:
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: Publicar o instalador para download
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android
+  cancel-in-progress: true
+
+jobs:
+  montar:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { host: arm-linux-androideabi, abi: armeabi-v7a }
+          - { host: aarch64-linux-android, abi: arm64-v8a }
+    env:
+      SDK: /usr/local/lib/android/sdk
+      NDK: /usr/local/lib/android/sdk/ndk/21.4.7075529
+      PREFIXO: /home/runner/xbmc-depends
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Preparar a maquina
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/share/swift /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          sudo rm -rf "$SDK"/ndk/*
+          sudo apt-get update -q
+          sudo apt-get install -yq autoconf automake libtool bison build-essential curl flex gawk git gperf lib32stdc++6 lib32z1 lib32z1-dev libcurl4-openssl-dev unzip zip zlib1g-dev
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;33.0.1" "ndk;21.4.7075529" > /dev/null
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          df -h /
+
+      - name: Configurar
+        run: |
+          cd tools/depends
+          ./bootstrap
+          ./configure --host=${{ matrix.host }} --disable-debug --with-tarballs="$HOME/tarballs" --with-sdk-path="$SDK" --with-ndk-path="$NDK" --prefix="$PREFIXO"
+
+      - id: cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.PREFIXO }}
+          key: depends-${{ matrix.abi }}-${{ hashFiles('tools/depends/**') }}
+
+      - name: Montar as pecas de base
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: make -C tools/depends -j"$(nproc)" || make -C tools/depends -j1
+
+      - uses: actions/cache/save@v6
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: ${{ env.PREFIXO }}
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+
+      - name: Montar o leitor de canais
+        run: |
+          make -C tools/depends/target/binary-addons ADDONS="pvr.iptvsimple"
+          python3 auraplay/preparar_leitor.py "$PREFIXO/${{ matrix.host }}-21-release/share/kodi/addons/pvr.iptvsimple"
+
+      - name: Montar o Aura Play
+        run: |
+          make -C tools/depends/target/cmakebuildsys BUILD_DIR="$HOME/montagem"
+          make -C "$HOME/montagem" -j"$(nproc)"
+
+      - name: Gerar o instalador
+        run: |
+          mkdir -p "$HOME/.android"
+          keytool -genkeypair -keystore "$HOME/.android/debug.keystore" -alias androiddebugkey -dname "CN=Aura Play teste" -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000
+          make -C "$HOME/montagem" apk
+          ls -la auraplayapp-*.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: parte-${{ matrix.abi }}
+          path: auraplayapp-${{ matrix.abi }}-release.apk
+          if-no-files-found: error
+
+  juntar:
+    needs: montar
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CHAVE: ${{ secrets.AURA_CHAVE }}
+      SENHA: ${{ secrets.AURA_SENHA }}
+      PUBLICAR: ${{ inputs.publicar }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: partes
+          merge-multiple: true
+      - name: Juntar e assinar
+        run: |
+          BT=$(ls -d /usr/local/lib/android/sdk/build-tools/3[4-6]* | sort -V | tail -1)
+          python3 auraplay/juntar_apk.py partes/*armeabi-v7a*.apk partes/*arm64-v8a*.apk junto.apk
+          "$BT/zipalign" -p -f 4 junto.apk AuraPlay.apk
+          if [ -n "$CHAVE" ]; then
+            echo "$CHAVE" | base64 -d > chave.jks
+          elif [ "$PUBLICAR" = "true" ]; then
+            echo "Falta a chave definitiva: sem ela as atualizacoes nao instalam por cima."; exit 1
+          else
+            export SENHA=teste-local
+            keytool -genkeypair -keystore chave.jks -storetype PKCS12 -alias auraplay -dname "CN=Aura Play teste" -storepass "$SENHA" -keyalg RSA -keysize 2048 -validity 10000
+          fi
+          "$BT/apksigner" sign --ks chave.jks --ks-key-alias auraplay --ks-pass env:SENHA --min-sdk-version 21 AuraPlay.apk
+          rm -f chave.jks
+          "$BT/apksigner" verify --min-sdk-version 21 AuraPlay.apk
+          "$BT/aapt2" dump badging AuraPlay.apk | grep -E "^package|application-label:|native-code|launchable|leanback"
+          sha256sum AuraPlay.apk | tee AuraPlay.apk.sha256
+      - uses: actions/upload-artifact@v7
+        with:
+          name: AuraPlay
+          path: |
+            AuraPlay.apk
+            AuraPlay.apk.sha256
+      - name: Publicar
+        if: inputs.publicar
+        run: gh release create "v21.3.${{ github.run_number }}" AuraPlay.apk AuraPlay.apk.sha256 --target "$GITHUB_SHA" --title "Aura Play" --notes "Instalador para celular, TV Box, TV com Android e Fire TV Stick com Android."

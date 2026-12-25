@@ -347,7 +347,7 @@ msgstr "Opções do Canal"
 
 msgctxt "#31098"
 msgid "Select your Kodi user profile[CR]to login and continue"
-msgstr "Selecione seu perfil de usuário no Kodi[CR]para logar e continuar"
+msgstr "Selecione seu perfil de usuário no Aura Play[CR]para logar e continuar"
 
 #. viewtype name
 msgctxt "#31099"
@@ -428,7 +428,7 @@ msgstr "Entrar no navegador de addons"
 
 msgctxt "#31119"
 msgid "You do not have any add-ons installed yet. Visit our add-on browser to browse through our collection and improve your Kodi experience."
-msgstr "Você ainda não tem nenhum add-on instalado. Visite nosso navegador de add-ons para navegar por nossa coleção de addons e aprimorar sua experiência no Kodi."
+msgstr "Você ainda não tem nenhum add-on instalado. Visite nosso navegador de add-ons para navegar por nossa coleção de addons e aprimorar sua experiência no Aura Play."
 
 msgctxt "#31120"
 msgid "You did not set up a weather provider yet. In order to view weather information, choose a weather provider and set up your location."

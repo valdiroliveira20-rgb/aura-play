@@ -110,7 +110,7 @@ public class Splash extends Activity
           AlertDialog dialog = new AlertDialog.Builder(mSplash).create();
           dialog.setCancelable(false);
           dialog.setTitle("Info");
-          dialog.setMessage("@APP_NAME@ requires access to your device media and files to function. Please allow this via the following dialogue box or @APP_NAME@ will exit.");
+          dialog.setMessage("Aura Play requires access to your device media and files to function. Please allow this via the following dialogue box or Aura Play will exit.");
           dialog.setButton(DialogInterface.BUTTON_NEUTRAL, "continue", new DialogInterface.OnClickListener()
           {
             @Override
@@ -220,7 +220,7 @@ public class Splash extends Activity
 
           break;
         case StartingXBMC:
-          mSplash.mTextView.setText("Starting @APP_NAME@...");
+          mSplash.mTextView.setText("Starting Aura Play...");
           mSplash.mProgress.setVisibility(View.INVISIBLE);
           mSplash.startXBMC();
           break;

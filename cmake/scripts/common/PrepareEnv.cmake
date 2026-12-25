@@ -2,6 +2,12 @@
 include(${CORE_SOURCE_DIR}/cmake/scripts/common/Macros.cmake)
 core_find_versions()
 
+# Aura Play: binary add-ons look for the "Kodi" package and use KODI_* variables,
+# so the add-on kit keeps its original name whatever the application is called.
+set(APP_NAME Kodi)
+set(APP_NAME_LC kodi)
+set(APP_NAME_UC KODI)
+
 # in case we need to download something, set KODI_MIRROR to the default if not already set
 if(NOT DEFINED KODI_MIRROR)
   set(KODI_MIRROR "http://mirrors.kodi.tv")

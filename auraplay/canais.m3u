@@ -1,0 +1,13 @@
+#EXTM3U
+# Rascunho. Enderecos lidos nos sites das proprias emissoras em 25/12/2026.
+# Antes de distribuir: confirmar com cada emissora a exibicao em aplicativo de terceiros.
+#EXTINF:-1 tvg-id="tvbrasil" tvg-chno="1" group-title="Canais publicos",TV Brasil
+https://tvbrasil-stream.ebc.com.br/index.m3u8
+#EXTINF:-1 tvg-id="canalgov" tvg-chno="2" group-title="Noticias e governo",Canal Gov
+https://canalgov-stream.ebc.com.br/index.m3u8
+#EXTINF:-1 tvg-id="tvcamara" tvg-chno="3" group-title="Noticias e governo",TV Câmara
+https://stream3.camara.gov.br/tv1/manifest.m3u8
+#EXTINF:-1 tvg-id="tvcultura" tvg-chno="4" group-title="Canais publicos",TV Cultura
+https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8
+#EXTINF:-1 tvg-id="rittv" tvg-chno="5" group-title="Religiosos",RIT TV
+https://stream.ecast.com.br/rit-tv/index.m3u8

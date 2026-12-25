@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+	<onload condition="!Skin.HasSetting(AuraPlayMenuReady)">Skin.SetBool(HomeMenuNoTVShowButton)</onload>
+	<onload condition="!Skin.HasSetting(AuraPlayMenuReady)">Skin.SetBool(HomeMenuNoMusicButton)</onload>
+	<onload condition="!Skin.HasSetting(AuraPlayMenuReady)">Skin.SetBool(HomeMenuNoMusicVideoButton)</onload>
+	<onload condition="!Skin.HasSetting(AuraPlayMenuReady)">Skin.SetBool(HomeMenuNoGamesButton)</onload>
+	<onload condition="!Skin.HasSetting(AuraPlayMenuReady)">Skin.SetBool(HomeMenuNoPicturesButton)</onload>
+	<onload condition="!Skin.HasSetting(AuraPlayMenuReady)">Skin.SetBool(HomeMenuNoWeatherButton)</onload>
+	<onload condition="!Skin.HasSetting(AuraPlayMenuReady)">Skin.SetBool(AuraPlayMenuReady)</onload>
 	<onload>ReplaceWindow($INFO[System.StartupWindow])</onload>
 	<controls />
 </window>

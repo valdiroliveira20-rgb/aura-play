@@ -38,6 +38,7 @@
   <addon>repository.xbmc.org</addon>
   <addon>resource.images.weathericons.default</addon>
   <addon>resource.language.en_gb</addon>
+  <addon>resource.language.pt_br</addon>
   <addon>resource.uisounds.kodi</addon>
   <addon>screensaver.xbmc.builtin.black</addon>
   <addon>screensaver.xbmc.builtin.dim</addon>
@@ -54,5 +55,6 @@
   <addon>xbmc.webinterface</addon>
   <addon optional="true">inputstream.adaptive</addon>
   <addon optional="true">peripheral.joystick</addon>
+  <addon optional="true">pvr.iptvsimple</addon>
   <addon optional="true">service.xbmc.versioncheck</addon>
 </addons>

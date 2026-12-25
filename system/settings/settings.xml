@@ -1815,7 +1815,7 @@
         </setting>
         <setting id="pvrmanager.preselectplayingchannel" type="boolean" label="19269" help="36214">
           <level>1</level>
-          <default>false</default>
+          <default>true</default>
           <control type="toggle" />
         </setting>
         <setting id="pvrmenu.displaychannelinfo" type="integer" label="19178" help="36212">
@@ -1837,12 +1837,12 @@
         </setting>
         <setting id="pvrplayback.confirmchannelswitch" type="boolean" label="19281" help="36231">
           <level>1</level>
-          <default>true</default>
+          <default>false</default>
           <control type="toggle" />
         </setting>
         <setting id="pvrplayback.channelentrytimeout" type="integer" label="19073" help="36232">
           <level>2</level>
-          <default>0</default>
+          <default>500</default>
           <constraints>
             <minimum>0</minimum>
             <step>250</step>
@@ -3973,7 +3973,7 @@
       <group id="1" label="14218">
         <setting id="locale.language" type="addon" label="248" help="36114">
           <level>0</level>
-          <default>resource.language.en_gb</default>
+          <default>resource.language.pt_br</default>
           <constraints>
             <addontype>kodi.resource.language</addontype>
           </constraints>
@@ -4013,7 +4013,7 @@
       <group id="2" label="14270">
         <setting id="locale.country" type="string" label="14271" help="36115">
           <level>0</level>
-          <default>USA (12h)</default>
+          <default>Brazil</default>
           <constraints>
             <options>regions</options>
           </constraints>
