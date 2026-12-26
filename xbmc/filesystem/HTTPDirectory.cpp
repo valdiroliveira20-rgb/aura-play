@@ -32,7 +32,17 @@ bool CHTTPDirectory::GetDirectory(const CURL& url, CFileItemList &items)
 {
   CCurlFile http;
 
-  const std::string& strBasePath = url.GetFileName();
+  // Links are relative to the folder: "site/files" without the final slash is still the folder "files",
+  // while "site/files/index.html" lists the folder "files".
+  std::string strBasePath = url.GetFileName();
+  if (!strBasePath.empty() && strBasePath.back() != '/')
+  {
+    const size_t slash = strBasePath.rfind('/') + 1; // 0 when there is no slash
+    if (strBasePath.find('.', slash) == std::string::npos)
+      strBasePath += '/';
+    else
+      strBasePath.erase(slash);
+  }
 
   if(!http.Open(url))
   {
@@ -156,6 +166,12 @@ bool CHTTPDirectory::GetDirectory(const CURL& url, CFileItemList &items)
         pos = strLinkBase.find_first_of("+;");
       }
 
+      // "./name" is the same relative path as "name" (RFC 3986, 5.2.4). Servers must use it when the name
+      // has a colon, and many hand-made file lists use it for every link.
+      // On Windows the equivalent change is applied by auraplay/corrigir_pastas.py.
+      if (StringUtils::StartsWith(strLinkBase, "./"))
+        strLinkBase.erase(0, 2);
+
       std::string strLinkTemp = strLinkBase;
 
       URIUtils::RemoveSlashAtEnd(strLinkTemp);
@@ -165,16 +181,9 @@ bool CHTTPDirectory::GetDirectory(const CURL& url, CFileItemList &items)
           StringUtils::StartsWith(strLinkTemp, strNameTemp.substr(0, strNameTemp.length() - 3)))
         strName = strNameTemp = strLinkTemp;
 
-      /* "./name" is the same relative path as "name" (RFC 3986 § 5.2.4). Servers must use it when the
-       * name has a colon, and many hand-made file lists use it for every link.
-       * On Windows the same change is applied by auraplay/corrigir_pastas.py.
-       */
-      auto NameMatchesLink([](const std::string& name, const std::string& link) -> bool
-      { return (name == link) || (std::string{"./"}.append(name) == link); });
-
       // we detect http directory items by its display name and its stripped link
       // if same, we consider it as a valid item.
-      if (strLinkTemp != ".." && strLinkTemp != "" && NameMatchesLink(strNameTemp, strLinkTemp))
+      if (strLinkTemp != ".." && strLinkTemp != "" && strNameTemp == strLinkTemp)
       {
         CFileItemPtr pItem(new CFileItem(strNameTemp));
         pItem->SetProperty("IsHTTPDirectory", true);

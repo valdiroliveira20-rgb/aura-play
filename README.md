@@ -27,6 +27,7 @@ Para lançar uma versão: aumente `version.txt`, rode **Aura Play para Android**
 |---|---|
 | Canais | `auraplay/canais.m3u` |
 | Leitor de canais | `auraplay/preparar_leitor.py` |
+| Arquivos das pastas https | `xbmc/filesystem/HTTPDirectory.cpp` e `auraplay/corrigir_pastas.py` (Windows) |
 | Qualidade automática | `auraplay/corrigir_qualidade.py` |
 | Capas dos filmes | `auraplay/capas` (o endereço vai em `tvg-logo`) |
 | Rádio AD Pombal (abre adpombal.com.br/radio) | `tools/android/packaging/xbmc/src/Radio.java.in` |
