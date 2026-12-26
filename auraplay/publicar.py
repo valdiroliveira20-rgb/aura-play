@@ -1,8 +1,10 @@
-"""Publica uma versao: sobe os arquivos e atualiza a lista que todos os aparelhos consultam.
+"""Publica uma versao e atualiza a lista que todos os aparelhos consultam (auraplay/instalador.json).
 
-uso: python publicar.py <pasta com AuraPlay-64.apk, AuraPlay-32.apk, AuraPlay-todos.apk> <AuraPlay-PC.zip> <windows.json> <AuraPlay-Instalador.apk> <codigo> <etiqueta>
-Precisa do gh com acesso de escrita (GH_TOKEN). Depois, envie auraplay/instalador.json para a main: e isso que
-dispara a atualizacao nos aparelhos. O teste "Atualizacao automatica" roda sozinho em seguida.
+uso: python publicar.py android <pasta dos APKs> <AuraPlay-Instalador.apk> <codigo> <etiqueta>
+     python publicar.py windows <AuraPlay-PC.zip> <windows.json> <codigo> <etiqueta>
+
+O android roda dentro do GitHub (fluxo "Publicar"). Precisa do gh com escrita. Enviar a lista para a main e o que
+dispara a atualizacao nos aparelhos; o teste "Atualizacao automatica" roda sozinho em seguida.
 """
 import hashlib
 import json
@@ -15,36 +17,35 @@ sys.path.insert(0, str(pathlib.Path(__file__).with_name("instalador") / "teste")
 from versao_anterior import troca
 
 REPO = "valdiroliveira20-rgb/aura-play"
-pasta, pc, windows, instalador, codigo, etiqueta = sys.argv[1:]
-pasta, pc, codigo = pathlib.Path(pasta), pathlib.Path(pc), int(codigo)
+modo, origem, extra, codigo, etiqueta = sys.argv[1:]
+origem, extra, codigo = pathlib.Path(origem), pathlib.Path(extra), int(codigo)
 arquivo = pathlib.Path(__file__).with_name("instalador.json")
 lista = json.loads(arquivo.read_text(encoding="utf-8"))
-w = json.loads(pathlib.Path(windows).read_text(encoding="utf-8"))
 endereco = f"https://github.com/{REPO}/releases/download/{etiqueta}/"
 
 
-def sha(f):
-    return hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+def gh(*a):
+    subprocess.run(["gh", *a, "-R", REPO], check=True)
 
 
-assert codigo > lista["codigo"], "a versao nova precisa ter numero maior"
-assert pc.name == "AuraPlay-PC.zip" and w["endereco"] == endereco + pc.name and w["codigo"] == codigo
-assert w["sha256"] == sha(pc) and w["tamanho"] == pc.stat().st_size
+def pacote(f, **mais):
+    return {"endereco": endereco + f.name, "tamanho": f.stat().st_size, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), **mais}
 
-# Numero diferente do publicado faria os aparelhos reinstalarem sem parar.
-for f in pasta.glob("AuraPlay-*.apk"):
-    with zipfile.ZipFile(f) as z:
-        assert troca(z.read("AndroidManifest.xml")) == codigo, f"{f.name} nao e a versao {codigo}: aumente o version.txt e monte de novo"
-with zipfile.ZipFile(pc) as z:
-    assert z.read("AuraPlay/versao-auraplay.txt") == str(codigo).encode()
 
-apks = {"arm64-v8a": ("AuraPlay-64.apk", 420000000), "armeabi-v7a": ("AuraPlay-32.apk", 350000000)}
-lista.update(codigo=codigo, windows=w, pacotes={
-    abi: {"endereco": endereco + n, "tamanho": (pasta / n).stat().st_size, "sha256": sha(pasta / n), "espaco": e}
-    for abi, (n, e) in apks.items()})
-subidos = [str(pasta / n) for n in ("AuraPlay-64.apk", "AuraPlay-32.apk", "AuraPlay-todos.apk")] + [str(pc), instalador]
-subprocess.run(["gh", "release", "create", etiqueta, *subidos, "-R", REPO, "--latest=false", "--target", "main", "--title",
-                f"Aura Play {etiqueta.lstrip('v')}", "--notes", "Celular, TV Box, TV com Android, Fire TV Stick com Android e computador com Windows.\n\n"
-                "Use o AuraPlay-Instalador.apk: ele reconhece o aparelho e baixa o arquivo certo. Depois, o Aura Play se atualiza sozinho."], check=True)
+if modo == "android":
+    assert codigo > lista["codigo"], "a versao nova precisa ter numero maior"
+    apks = [origem / f"AuraPlay-{n}.apk" for n in ("64", "32", "todos")]
+    for f in apks:  # numero diferente do publicado faria os aparelhos reinstalarem sem parar
+        with zipfile.ZipFile(f) as z:
+            assert troca(z.read("AndroidManifest.xml")) == codigo, f"{f.name} nao e a versao {codigo}"
+    lista.update(codigo=codigo, pacotes={"arm64-v8a": pacote(apks[0], espaco=420000000), "armeabi-v7a": pacote(apks[1], espaco=350000000)})
+    gh("release", "create", etiqueta, *map(str, apks), str(extra), "--latest=false", "--target", "main", "--title", f"Aura Play {etiqueta[1:]}",
+       "--notes", "Celular, TV Box, TV com Android, Fire TV Stick com Android e computador com Windows.\n\nNo Android, use o "
+       "AuraPlay-Instalador.apk: ele reconhece o aparelho e baixa o arquivo certo. Depois, o Aura Play se atualiza sozinho.")
+else:
+    w = json.loads(extra.read_text(encoding="utf-8"))
+    assert w["codigo"] == codigo and w == {**w, **pacote(origem)}, "o pacote nao e o que foi assinado"
+    gh("release", "upload", etiqueta, str(origem))
+    lista["windows"] = w
 arquivo.write_text(json.dumps(lista, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-print("publicado:", endereco)
+print(arquivo.read_text(encoding="utf-8"))
