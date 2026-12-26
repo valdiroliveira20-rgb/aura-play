@@ -1,0 +1,119 @@
+"""Prova, num aparelho Android ligado ao adb, que as pastas https mostram os arquivos.
+
+uso: python pasta_https.py <AuraPlay.apk>
+"""
+import http.server
+import json
+import pathlib
+import socket
+import subprocess
+import sys
+import threading
+import time
+
+APP = "app.auraplay.tv"
+PAGINAS = {
+    # do jeito das paginas de repositorio feitas a mao
+    "/ponto/": '<table><tr><td><a href="../index.html">Início</a></td><td>-</td></tr>'
+               '<tr><td><a href="./One.repo-1.15.zip">One.repo-1.15.zip</a></td><td>18/12/2025</td></tr>'
+               '<tr><td><a href="./com%20espaco.txt">com espaco.txt</a></td><td>-</td></tr>'
+               '<tr><td><a href="./a:b.txt">a:b.txt</a></td><td>-</td></tr>'
+               '<tr><td><a href="./sub/">sub/</a></td><td>-</td></tr></table>',
+    # do jeito que os servidores escrevem
+    "/comum/": '<pre><a href="../">../</a>\n<a href="normal.txt">normal.txt</a>  26-Dec-2026 10:00  123\n'
+               '<a href="pasta/">pasta/</a>  26-Dec-2026 10:00  -\n</pre>',
+}
+PORTA = 8899
+RAIZ = f"http://127.0.0.1:{PORTA}"
+ESPERADO = {
+    f"{RAIZ}/ponto": {"com espaco.txt": f"{RAIZ}/ponto/com%20espaco.txt", "a:b.txt": f"{RAIZ}/ponto/a:b.txt", "sub": f"{RAIZ}/ponto/sub/", "One.repo-1.15.zip": None},
+    f"{RAIZ}/ponto/": {"com espaco.txt": f"{RAIZ}/ponto/com%20espaco.txt", "a:b.txt": f"{RAIZ}/ponto/a:b.txt", "sub": f"{RAIZ}/ponto/sub/", "One.repo-1.15.zip": None},
+    f"{RAIZ}/comum/": {"normal.txt": f"{RAIZ}/comum/normal.txt", "pasta": f"{RAIZ}/comum/pasta/"},
+}
+
+
+class Site(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        c = self.path if self.path.endswith("/") else self.path + "/"
+        if c not in PAGINAS:
+            return self.send_error(404)
+        corpo = PAGINAS[c].encode()
+        self.send_response(200 if c == self.path else 301)
+        if c != self.path:
+            self.send_header("Location", c)
+            corpo = b""
+            self.send_header("Content-Length", "0")
+        self.send_header("Content-Type", "text/html; charset=UTF-8")
+        self.end_headers()
+        self.wfile.write(corpo)
+
+    do_HEAD = do_GET
+
+    def log_message(self, *a):
+        pass
+
+
+def adb(*a, certo=True):
+    r = subprocess.run(["adb", *a], capture_output=True, text=True)
+    if certo and r.returncode:
+        raise SystemExit(f"adb {a}: {r.stdout}{r.stderr}")
+    return r.stdout
+
+
+def rpc(metodo, **p):
+    with socket.create_connection(("127.0.0.1", 9090), 5) as c:
+        c.settimeout(30)
+        c.sendall(json.dumps(dict(jsonrpc="2.0", id=7, method=metodo, params=p)).encode())
+        b = ""
+        while True:
+            parte = c.recv(65536).decode()
+            if not parte:
+                raise OSError("fechou")
+            b += parte
+            while b:
+                try:
+                    o, n = json.JSONDecoder().raw_decode(b)
+                except ValueError:
+                    break
+                b = b[n:]
+                if o.get("id") == 7:
+                    return o.get("result", o.get("error"))
+
+
+def abre():
+    adb("shell", "am", "start", "-W", "-n", f"{APP}/.Splash")
+    fim = time.time() + 300
+    while time.time() < fim:
+        try:
+            if rpc("JSONRPC.Ping") == "pong":
+                return
+        except (OSError, ValueError):
+            pass
+        time.sleep(3)
+    raise SystemExit("o Aura Play nao respondeu\n" + adb("logcat", "-d", "-t", "80", certo=False))
+
+
+threading.Thread(target=http.server.ThreadingHTTPServer(("127.0.0.1", PORTA), Site).serve_forever, daemon=True).start()
+adb("reverse", f"tcp:{PORTA}", f"tcp:{PORTA}")
+adb("forward", "tcp:9090", "tcp:9090")
+adb("install", "-r", sys.argv[1])
+for p in ("RECORD_AUDIO", "WRITE_EXTERNAL_STORAGE", "READ_EXTERNAL_STORAGE", "READ_MEDIA_VIDEO", "READ_MEDIA_AUDIO", "READ_MEDIA_IMAGES"):
+    adb("shell", "pm", "grant", APP, f"android.permission.{p}", certo=False)
+adb("shell", "appops", "set", APP, "MANAGE_EXTERNAL_STORAGE", "allow", certo=False)
+abre()
+achado = adb("shell", f"find /sdcard/Android/data/{APP} -type d -name userdata 2>/dev/null", certo=False).split()
+print("dados:", achado)
+adb("shell", "am", "force-stop", APP)
+fontes = "".join(f'<source><name>f{i}</name><path pathversion="1">{u}</path><allowsharing>true</allowsharing></source>' for i, u in enumerate(ESPERADO))
+pathlib.Path("sources.xml").write_text(f'<sources><files><default pathversion="1"></default>{fontes}</files></sources>')
+adb("push", "sources.xml", achado[0] + "/sources.xml")
+abre()
+falhas = 0
+for pasta, quero in ESPERADO.items():
+    r = rpc("Files.GetDirectory", directory=pasta, media="files")
+    veio = {f["label"]: f["file"] for f in r.get("files") or []}
+    # o conteudo de um zip aparece como pasta zip://; basta ele estar na lista
+    ok = set(veio) == set(quero) and all(v is None or veio[k] == v for k, v in quero.items())
+    print("ok" if ok else "FALHOU", pasta, veio or r)
+    falhas += not ok
+sys.exit(1 if falhas else 0)
