@@ -1,0 +1,89 @@
+name: Instalador pequeno
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ["auraplay/instalador/**", "auraplay/instalador.json", ".github/workflows/instalador.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instalador-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SDK: /usr/local/lib/android/sdk
+
+jobs:
+  montar:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Montar
+        env:
+          CHAVE_B64: ${{ secrets.AURA_CHAVE }}
+          SENHA_CHAVE: ${{ secrets.AURA_SENHA }}
+          CODIGO: ${{ github.run_number }}
+        run: |
+          export JAVA_HOME=$JAVA_HOME_17_X64 PATH=$JAVA_HOME_17_X64/bin:$PATH CHAVE=$RUNNER_TEMP/chave.jks
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" > /dev/null
+          if [ -n "$CHAVE_B64" ]; then
+            echo "$CHAVE_B64" | base64 -d > "$CHAVE"; export SENHA=$SENHA_CHAVE
+          else
+            export SENHA=teste-local
+            keytool -genkeypair -keystore "$CHAVE" -storetype PKCS12 -alias auraplay -dname "CN=Aura Play teste" -storepass "$SENHA" -keyalg RSA -keysize 2048 -validity 10000
+          fi
+          bash auraplay/instalador/montar.sh AuraPlay-Instalador.apk
+          bash auraplay/instalador/montar.sh teste.apk "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/auraplay/instalador.json"
+          rm -f "$CHAVE"
+          test "$(stat -c %s AuraPlay-Instalador.apk)" -lt 20000000
+          sha256sum AuraPlay-Instalador.apk | tee AuraPlay-Instalador.apk.sha256
+      - uses: actions/upload-artifact@v7
+        with:
+          name: AuraPlay-Instalador
+          path: AuraPlay-Instalador.apk*
+      - uses: actions/upload-artifact@v7
+        with:
+          name: teste
+          path: teste.apk
+
+  testar:
+    needs: montar
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Android 11: esta imagem tambem roda programas de celular (ARM), entao o teste vai ate o fim.
+          - { api: 30, alvo: google_apis, modo: completo }
+          # Android 5.1 e 7.0: confere a conexao segura em aparelho antigo.
+          - { api: 22, alvo: default, modo: abre }
+          - { api: 24, alvo: default, modo: abre }
+          - { api: 34, alvo: google_apis, modo: completo }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: teste
+      - name: Liberar aceleracao
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.alvo }}
+          arch: x86_64
+          disk-size: 6000M
+          ram-size: 3072M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash auraplay/instalador/teste/aparelho.sh teste.apk ${{ matrix.modo }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: telas-${{ matrix.api }}
+          path: telas
+          if-no-files-found: ignore
