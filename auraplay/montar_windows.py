@@ -11,6 +11,7 @@ import sys
 import zipfile
 from ctypes import wintypes
 
+from corrigir_pastas import corrigir
 from corrigir_qualidade import ajustes
 
 aqui = pathlib.Path(__file__).resolve().parent
@@ -56,6 +57,7 @@ d = exe.read_bytes()
 antes = b"\0" * 8 + b"Kodi" + b"\0" * 8 + b"20"
 assert d.count(antes) == 1, d.count(antes)
 exe.write_bytes(d.replace(antes, b"\0" * 8 + b"AuraPlay" + b"\0" * 4 + b"20"))
+corrigir(exe)
 
 # Icone e descricao do arquivo.
 k = ctypes.WinDLL("kernel32", use_last_error=True)
