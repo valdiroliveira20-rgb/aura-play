@@ -16,6 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         api: [30, 34]
+        vez: [1, 2, 3]   # abrir uma vez so nao mostra falha que as vezes acontece
     steps:
       - uses: actions/checkout@v7
       - env:
@@ -34,3 +35,9 @@ jobs:
           ram-size: 3072M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: python3 auraplay/testes/pasta_https.py apk/AuraPlay-64.apk
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: tela-${{ matrix.api }}-${{ matrix.vez }}
+          path: telas
+          if-no-files-found: ignore

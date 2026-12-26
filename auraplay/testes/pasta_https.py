@@ -114,7 +114,13 @@ def abre():
         except (OSError, ValueError):
             pass
         time.sleep(3)
-    raise SystemExit("o Aura Play nao respondeu\n" + adb("logcat", "-d", "-t", "80", certo=False))
+    print("o Aura Play nao respondeu; processo:", adb("shell", "pidof", APP, certo=False).strip() or "nenhum")
+    print("QUEDA", adb("logcat", "-b", "crash", "-d", "-t", "60", certo=False))
+    print("TELA", *[x.strip()[:200] for x in adb("shell", "dumpsys", "activity", "activities", certo=False).splitlines() if "ResumedActivity" in x])
+    print("SISTEMA", *[x[:220] for x in adb("logcat", "-d", certo=False).splitlines() if APP in x or "AuraPlay" in x or "lowmemory" in x][-60:], sep="\n")
+    print("REGISTRO", adb("shell", f"tail -n 40 /data/media/0/Android/data/{APP}/files/.auraplay/temp/auraplay.log", certo=False))
+    subprocess.run("mkdir -p telas; adb exec-out screencap -p > telas/erro.png", shell=True)
+    raise SystemExit(1)
 
 
 threading.Thread(target=http.server.ThreadingHTTPServer(("127.0.0.1", PORTA), Site).serve_forever, daemon=True).start()
