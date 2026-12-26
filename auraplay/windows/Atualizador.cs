@@ -65,20 +65,16 @@ static class Atualizador
     static void Trabalhar()
     {
         Apagar(antigo);
-        if (File.Exists(pronta) && long.Parse(File.ReadAllText(pronta)) <= Instalada())
+        if (File.Exists(pronta) && Pronta() <= Instalada())
             Limpar();
-        // Ao ligar o computador: instala antes de a pessoa abrir, sem esperar a internet.
-        if (File.Exists(pronta) && !Aberto())
-        {
-            Trocar();
-            return;
-        }
 
-        // Enquanto o Aura Play estiver aberto, procura de tempos em tempos; fechado, instala e termina.
-        // Sem internet, tenta de novo em 10 minutos.
+        // Aberto: procura de tempos em tempos (sem internet, em 10 minutos). Fechado: instala e termina.
+        // Ao ligar o computador ja ha versao pronta: instala antes de tudo, sem esperar a internet.
         var proxima = DateTime.UtcNow.AddSeconds(Aberto() ? 20 : 0);
-        do
+        for (; ;)
         {
+            if (!Aberto() && Pronta() > 0 && (Trocar() || !Aberto()))
+                return;
             if (DateTime.UtcNow >= proxima)
             {
                 try
@@ -94,11 +90,26 @@ static class Atualizador
             }
             for (int i = 0; i < 20 && Aberto(); i++)
                 Thread.Sleep(500);
+            if (!Aberto() && Pronta() == 0)
+                return;
         }
-        while (Aberto());
+    }
 
-        if (File.Exists(pronta))
-            Trocar();
+    /// Versao baixada e conferida, ou 0. Anotacao estragada por queda de energia conta como nenhuma.
+    static long Pronta()
+    {
+        long v;
+        return File.Exists(pronta) && long.TryParse(File.ReadAllText(pronta).Trim(), out v) && v > 0 ? v : 0;
+    }
+
+    /// Grava de verdade no disco: depois de uma queda de energia o arquivo esta inteiro ou nao existe.
+    static void Gravar(Stream de, string para)
+    {
+        using (var s = new FileStream(para, FileMode.Create, FileAccess.Write))
+        {
+            de.CopyTo(s);
+            s.Flush(true);
+        }
     }
 
     // ------------------------------------------------------------ procurar e baixar
@@ -121,7 +132,7 @@ static class Atualizador
 
         if (codigo <= Instalada())
             return;
-        if (File.Exists(pronta) && long.Parse(File.ReadAllText(pronta)) == codigo)
+        if (Pronta() == codigo)
             return;
         if (!Assinado("AuraPlay-Windows " + codigo + " " + tamanho + " " + sha, (string)w["assinatura"]))
             throw new InvalidDataException("assinatura da lista nao confere");
@@ -143,7 +154,7 @@ static class Atualizador
             throw new InvalidDataException("o arquivo veio com defeito");
         }
         Preparar();
-        File.WriteAllText(pronta, codigo.ToString());
+        Gravar(new MemoryStream(Encoding.ASCII.GetBytes(codigo.ToString())), pronta);
         File.Delete(pacote);
         File.Delete(dono);
         // Quem desliga o computador sem fechar o Aura Play recebe a versao nova ao ligar de novo.
@@ -223,7 +234,8 @@ static class Atualizador
                 if (nome != Versao && Igual(item, Path.Combine(raiz, nome)))
                     continue;
                 Directory.CreateDirectory(Path.GetDirectoryName(destino));
-                item.ExtractToFile(destino);
+                using (var e = item.Open())
+                    Gravar(e, destino);
             }
         if (!File.Exists(Path.Combine(novo, Versao)))
             throw new InvalidDataException("pacote incompleto");
@@ -245,11 +257,11 @@ static class Atualizador
             }
     }
 
-    static void Trocar()
+    /// Devolve false se foi desfeita.
+    static bool Trocar()
     {
         // Se faltar energia no meio, ao ligar o computador continua de onde parou.
         MarcarAoLigar(true);
-        var feitos = new List<string>();
         var nomes = new List<string>();
         foreach (var f in Directory.GetFiles(novo, "*", SearchOption.AllDirectories))
             nomes.Add(f.Substring(novo.Length + 1));
@@ -258,20 +270,15 @@ static class Atualizador
         nomes.Add(Versao);
 
         var sobras = Sobras();
+        var feitos = new List<string>();
         try
         {
-            foreach (var nome in sobras)
-            {
-                Mover(Path.Combine(raiz, nome), Path.Combine(antigo, nome));
-                feitos.Add(nome);
-            }
             foreach (var nome in nomes)
             {
-                string atual = Path.Combine(raiz, nome);
-                if (File.Exists(atual))
-                    Mover(atual, Path.Combine(antigo, nome));
+                if (Aberto())
+                    throw new IOException("o Aura Play foi aberto durante a troca");
                 feitos.Add(nome);
-                Mover(Path.Combine(novo, nome), atual);
+                Colocar(Path.Combine(novo, nome), Path.Combine(raiz, nome), Path.Combine(antigo, nome));
             }
         }
         catch (Exception e)
@@ -279,17 +286,41 @@ static class Atualizador
             Anotar("a troca falhou e foi desfeita: " + e.Message);
             for (int i = feitos.Count - 1; i >= 0; i--)
             {
-                string nome = feitos[i], atual = Path.Combine(raiz, nome), velho = Path.Combine(antigo, nome);
-                if (!sobras.Contains(nome) && File.Exists(atual) && !File.Exists(Path.Combine(novo, nome)))
-                    Mover(atual, Path.Combine(novo, nome));
+                string n = Path.Combine(novo, feitos[i]), atual = Path.Combine(raiz, feitos[i]), velho = Path.Combine(antigo, feitos[i]);
                 if (File.Exists(velho))
-                    Mover(velho, atual);
+                    Colocar(velho, atual, n);
+                else if (File.Exists(atual) && !File.Exists(n))
+                    Mover(atual, n);
             }
-            return;
+            return false;
+        }
+        foreach (var nome in sobras)
+        {
+            try
+            {
+                File.Delete(Path.Combine(raiz, nome));
+            }
+            catch (Exception e)
+            {
+                Anotar("sobrou " + nome + ": " + e.Message);
+            }
         }
         Anotar("atualizado para " + Instalada());
         Limpar();
         Apagar(antigo);
+        return true;
+    }
+
+    /// Troca de uma vez so: em nenhum instante o arquivo fica faltando.
+    static void Colocar(string de, string atual, string copia)
+    {
+        if (!File.Exists(atual))
+        {
+            Mover(de, atual);
+            return;
+        }
+        Directory.CreateDirectory(Path.GetDirectoryName(copia));
+        Insistir(() => File.Replace(de, atual, copia, true));
     }
 
     /// Arquivos que a versao anterior trazia e a nova nao traz mais.
@@ -313,14 +344,17 @@ static class Atualizador
     static void Mover(string de, string para)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(para));
-        // Antivirus costuma segurar arquivo recem-criado por um instante.
+        Insistir(() => File.Move(de, para));
+    }
+
+    /// Antivirus costuma segurar arquivo recem-criado por um instante.
+    static void Insistir(Action acao)
+    {
         for (int vez = 0; ; vez++)
         {
             try
             {
-                if (File.Exists(para))
-                    File.Delete(para);
-                File.Move(de, para);
+                acao();
                 return;
             }
             catch (Exception e)

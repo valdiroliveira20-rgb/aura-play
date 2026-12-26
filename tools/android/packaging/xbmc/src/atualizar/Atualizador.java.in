@@ -45,6 +45,7 @@ public class Atualizador extends JobService
   private static volatile boolean sNaTela;
 
   private static volatile Baixador sBaixador;
+  private static volatile boolean sTelaBaixa;
 
   // ---------------------------------------------------------------- chamado pelo Aura Play
 
@@ -179,8 +180,15 @@ public class Atualizador extends JobService
     return true;
   }
 
-  /** A pessoa abriu a tela de atualizar: ela assume o download do ponto em que esta. */
-  static void parar()
+  /** Enquanto a pessoa baixa pela tela, a busca em segundo plano nao disputa o mesmo download. */
+  static void telaAssume(boolean sim)
+  {
+    sTelaBaixa = sim;
+    if (sim)
+      parar();
+  }
+
+  private static void parar()
   {
     Baixador b = sBaixador;
     if (b != null)
@@ -213,7 +221,8 @@ public class Atualizador extends JobService
       }
       Baixador b = new Baixador(this, versao, null, estado);
       sBaixador = b;
-      b.run();
+      if (!sTelaBaixa)
+        b.run();
       sBaixador = null;
       if (!b.completo())
         return false;

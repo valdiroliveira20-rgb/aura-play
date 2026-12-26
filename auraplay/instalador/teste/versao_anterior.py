@@ -9,7 +9,8 @@ import zipfile
 VERSION_CODE = 0x0101021B
 
 
-def troca(d, codigo):
+def troca(d, codigo=None):
+    """Sem codigo, so devolve o numero que esta la."""
     d, p, ids = bytearray(d), 8, []
     while p < len(d):
         tipo, cab, tam = struct.unpack_from("<HHI", d, p)
@@ -21,6 +22,8 @@ def troca(d, codigo):
                 a = p + 16 + inicio + i * passo
                 nome = struct.unpack_from("<I", d, a + 4)[0]
                 if nome < len(ids) and ids[nome] == VERSION_CODE:
+                    if codigo is None:
+                        return struct.unpack_from("<I", d, a + 16)[0]
                     struct.pack_into("<I", d, a + 16, codigo)
                     return bytes(d)
         p += tam

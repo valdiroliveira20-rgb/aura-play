@@ -9,6 +9,10 @@ import json
 import pathlib
 import subprocess
 import sys
+import zipfile
+
+sys.path.insert(0, str(pathlib.Path(__file__).with_name("instalador") / "teste"))
+from versao_anterior import troca
 
 REPO = "valdiroliveira20-rgb/aura-play"
 pasta, pc, windows, instalador, codigo, etiqueta = sys.argv[1:]
@@ -26,6 +30,13 @@ def sha(f):
 assert codigo > lista["codigo"], "a versao nova precisa ter numero maior"
 assert pc.name == "AuraPlay-PC.zip" and w["endereco"] == endereco + pc.name and w["codigo"] == codigo
 assert w["sha256"] == sha(pc) and w["tamanho"] == pc.stat().st_size
+
+# Numero diferente do publicado faria os aparelhos reinstalarem sem parar.
+for f in pasta.glob("AuraPlay-*.apk"):
+    with zipfile.ZipFile(f) as z:
+        assert troca(z.read("AndroidManifest.xml")) == codigo, f"{f.name} nao e a versao {codigo}: aumente o version.txt e monte de novo"
+with zipfile.ZipFile(pc) as z:
+    assert z.read("AuraPlay/versao-auraplay.txt") == str(codigo).encode()
 
 apks = {"arm64-v8a": ("AuraPlay-64.apk", 420000000), "armeabi-v7a": ("AuraPlay-32.apk", 350000000)}
 lista.update(codigo=codigo, windows=w, pacotes={

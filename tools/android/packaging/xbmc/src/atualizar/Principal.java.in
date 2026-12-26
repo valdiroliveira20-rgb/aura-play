@@ -163,6 +163,8 @@ public class Principal extends Activity
   {
     if (mBaixador != null)
       mBaixador.cancelar();
+    if (mProprio)
+      Atualizador.telaAssume(false);
     unregisterReceiver(mReceptor);
     super.onDestroy();
   }
@@ -220,6 +222,9 @@ public class Principal extends Activity
       comecar();
     else if (instalado >= versao.codigo)
     {
+      // A lista pode ter voltado atras: esquece a versao que nao existe mais.
+      if (mProprio)
+        mEstado.limpar();
       mostrar("Tudo certo", "O Aura Play já está instalado e atualizado.", aparelho(), Integer.MIN_VALUE);
       botoes("Abrir o Aura Play", this::abrirAplicativo, "Instalar de novo", this::comecar);
     }
@@ -275,7 +280,7 @@ public class Principal extends Activity
     botoes(null, null, "Cancelar", this::cancelar);
 
     if (mProprio)
-      Atualizador.parar();
+      Atualizador.telaAssume(true);
     mBaixador = new Baixador(this, mVersao, new Baixador.Ouvinte()
     {
       @Override
@@ -331,6 +336,8 @@ public class Principal extends Activity
     if (mBaixador != null)
       mBaixador.cancelar();
     mBaixador = null;
+    if (mProprio)
+      Atualizador.telaAssume(false);
     semTelaLigada();
     pronto(mVersao);
   }

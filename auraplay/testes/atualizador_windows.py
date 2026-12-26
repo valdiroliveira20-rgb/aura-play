@@ -138,8 +138,22 @@ def energia():
         roda("energia")
     # como se a energia caisse no meio: metade dos arquivos ja trocada
     os.replace(d / "atualizacao/novo/addons/um/muda.txt", d / "addons/um/muda.txt")
-    os.replace(d / "sai.txt", d / "atualizacao/perdido.txt")
     roda("energia"); nova(d)
+
+
+def anotacao_estragada():
+    d, j = monta("estragada"); lista("estragada", j)
+    (d / "atualizacao").mkdir(); (d / "atualizacao/pronta.txt").write_bytes(bytes(7))
+    roda("estragada"); nova(d)
+
+
+def aberto_na_troca():
+    d, j = monta("natroca"); lista("natroca", j)
+    with open(d / "grande.bin", "rb"):  # segura a troca o bastante para a pessoa abrir de novo
+        p = inicia("natroca"); time.sleep(3)
+        app = subprocess.Popen([str(d / "AuraPlay.exe")])
+        time.sleep(3); velha(d)
+    app.wait(); p.wait(50); nova(d)
 
 
 def aberto():
@@ -156,9 +170,9 @@ def servidor_fora():
     d, j = monta("fora"); lista("fora", dict(j, endereco=URL + "nao-existe.zip")); assert roda("fora") == 0; velha(d)
 
 
-casos = [normal, corte, assinatura_falsa, defeito, travado, energia, aberto, servidor_fora]
+casos = [anotacao_estragada, aberto_na_troca, normal, corte, assinatura_falsa, defeito, travado, energia, aberto, servidor_fora]
 ruim = 0
-with ThreadPoolExecutor(4) as t:
+with ThreadPoolExecutor(5) as t:
     for f, r in [(f, t.submit(f)) for f in casos]:
         try:
             r.result(); print("ok    ", f.__name__)
