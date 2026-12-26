@@ -3,6 +3,7 @@
 uso: python pasta_https.py <AuraPlay.apk>
 """
 import http.server
+import io
 import json
 import pathlib
 import socket
@@ -10,6 +11,7 @@ import subprocess
 import sys
 import threading
 import time
+import zipfile
 
 APP = "app.auraplay.tv"
 PAGINAS = {
@@ -24,6 +26,12 @@ PAGINAS = {
                '<a href="pasta/">pasta/</a>  26-Dec-2026 10:00  -\n</pre>',
 }
 PORTA = 8899
+# o Aura Play abre o zip para listar; se ele nao existir de verdade, some da pasta
+_zip = io.BytesIO()
+with zipfile.ZipFile(_zip, "w") as z:
+    z.writestr("exemplo/leia.txt", "teste")
+    z.writestr("exemplo/outro.txt", "teste")
+ZIP = _zip.getvalue()
 RAIZ = f"http://127.0.0.1:{PORTA}"
 ESPERADO = {
     f"{RAIZ}/ponto": {"com espaco.txt": f"{RAIZ}/ponto/com%20espaco.txt", "a:b.txt": f"{RAIZ}/ponto/a:b.txt", "sub": f"{RAIZ}/ponto/sub/", "One.repo-1.15.zip": None},
@@ -34,6 +42,22 @@ ESPERADO = {
 
 class Site(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
+        if self.path.endswith("/One.repo-1.15.zip"):
+            i, f = 0, len(ZIP) - 1
+            faixa = self.headers.get("Range", "")
+            if faixa.startswith("bytes="):
+                a, b = faixa[6:].split("-")
+                i, f = (int(a), min(int(b), f) if b else f) if a else (max(0, len(ZIP) - int(b)), f)
+            self.send_response(206 if faixa else 200)
+            if faixa:
+                self.send_header("Content-Range", f"bytes {i}-{f}/{len(ZIP)}")
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Type", "application/zip")
+            self.send_header("Content-Length", str(f - i + 1))
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(ZIP[i:f + 1])
+            return
         c = self.path if self.path.endswith("/") else self.path + "/"
         if c not in PAGINAS:
             return self.send_error(404)
