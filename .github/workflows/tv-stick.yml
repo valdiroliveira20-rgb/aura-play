@@ -1,0 +1,61 @@
+name: Instala no TV Stick
+
+# Fire OS 5, 6, 7 e 8 usam Android 5.1, 7.1, 9 e 11. O emulador so roda ARM a partir do 11; nos outros a instalacao
+# tem que passar por leitura e assinatura e parar so no processador.
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/tv-stick.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  testar:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [22, 25, 28, 30]
+    steps:
+      - name: Baixar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sSLf -o publicado.apk https://github.com/$GITHUB_REPOSITORY/releases/latest/download/AuraPlay.apk
+          gh run download 51977564477 -R $GITHUB_REPOSITORY -n AuraPlay --dir novo
+          cp novo/AuraPlay-32.apk novo32.apk
+          BT=$(ls -d /usr/local/lib/android/sdk/build-tools/3[4-6]* | sort -V | tail -1)
+          for f in publicado novo32; do echo "== $f"; "$BT/apksigner" verify -v --min-sdk-version 21 $f.apk | head -8; "$BT/zipalign" -c -p 4 $f.apk && echo alinhado
+            "$BT/aapt2" dump badging $f.apk | grep -E "^package|sdkVersion|uses-feature|native"; "$BT/aapt2" dump xmltree --file AndroidManifest.xml $f.apk | grep -E "extractNativeLibs|debuggable|testOnly" || true; done
+          cat > t.sh <<'S'
+          adb shell getprop ro.product.cpu.abilist; adb shell df /data | tail -1
+          for f in publicado novo32; do
+            echo "=== $f"; adb install --abi armeabi-v7a $f.apk 2>&1 | tail -3 || true
+            adb shell dumpsys package app.auraplay.tv | grep -E "primaryCpuAbi|versionCode" || true
+            adb shell du -sh /data/app 2>/dev/null || true
+            if adb shell pm path app.auraplay.tv | grep -q package; then
+              for p in RECORD_AUDIO WRITE_EXTERNAL_STORAGE READ_EXTERNAL_STORAGE; do adb shell pm grant app.auraplay.tv android.permission.$p; done
+              adb logcat -c; adb shell am start -W -n app.auraplay.tv/.Splash; sleep 90; adb exec-out screencap -p > $f.png; adb shell pidof app.auraplay.tv && echo ABERTO || adb logcat -d | grep -E "AndroidRuntime|DEBUG|auraplay" | tail -40
+              adb uninstall app.auraplay.tv
+            fi
+          done
+          S
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.api == 30 && 'google_apis' || 'default' }}
+          arch: ${{ matrix.api == 30 && 'x86_64' || 'x86' }}
+          disk-size: 6000M
+          ram-size: 2048M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash t.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: stick-${{ matrix.api }}
+          path: "*.png"
+          if-no-files-found: ignore
