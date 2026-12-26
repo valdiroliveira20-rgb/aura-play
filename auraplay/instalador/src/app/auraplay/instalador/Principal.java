@@ -26,6 +26,7 @@ import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.StatFs;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.view.Gravity;
 import android.view.View;
@@ -54,6 +55,9 @@ public class Principal extends Activity
   /** Antes do Android 13, so quem tem esta permissao (o proprio instalador) manda o aviso. */
   private static final String INTERNO = "app.auraplay.instalador.INTERNO";
 
+  private static final String CONTINUAR = "continuar";
+  private static final int CONSULTAS = 4;
+
   private static final int FUNDO = Color.rgb(4, 16, 34);
   private static final int AZUL = Color.rgb(55, 138, 221);
   private static final int AZUL_CLARO = Color.rgb(133, 183, 235);
@@ -73,6 +77,7 @@ public class Principal extends Activity
   private boolean mNaFrente;
   private boolean mEsperandoPermissao;
   private boolean mEsperandoRemocao;
+  private boolean mContinuar;
   /** Confirmacao do Android que chegou com o instalador em segundo plano. */
   private Intent mConfirmacao;
 
@@ -100,7 +105,16 @@ public class Principal extends Activity
       registerReceiver(mReceptor, filtro, INTERNO, null);
 
     limparSessoes();
+    // Alguns Androids fecham o aplicativo quando a permissao e dada: ao voltar, continua sozinho.
+    mContinuar = salvo != null && salvo.getBoolean(CONTINUAR);
     consultar();
+  }
+
+  @Override
+  protected void onSaveInstanceState(Bundle salvo)
+  {
+    super.onSaveInstanceState(salvo);
+    salvo.putBoolean(CONTINUAR, mEsperandoPermissao || mEsperandoRemocao);
   }
 
   @Override
@@ -149,13 +163,23 @@ public class Principal extends Activity
     mostrar("Aura Play", "Reconhecendo o seu aparelho…", null, -1);
     botoes(null, null, null, null);
     new Thread(() -> {
-      try
+      // Logo depois de ligar o aparelho a internet pode demorar alguns segundos.
+      for (int vez = 1; vez <= CONSULTAS && !isDestroyed(); vez++)
       {
-        Versao versao = Versao.consultar(this);
-        naTela(() -> pronto(versao));
-      }
-      catch (IOException | JSONException e)
-      {
+        try
+        {
+          Versao versao = Versao.consultar(this);
+          naTela(() -> pronto(versao));
+          return;
+        }
+        catch (IOException | JSONException e)
+        {
+          if (vez < CONSULTAS)
+          {
+            SystemClock.sleep(2000L * vez);
+            continue;
+          }
+        }
         naTela(() -> {
           mostrar("Sem conexão", "Não consegui falar com o servidor do Aura Play. Confira a internet e a data do aparelho.",
               null, Integer.MIN_VALUE);
@@ -177,7 +201,11 @@ public class Principal extends Activity
     }
 
     long instalado = codigoInstalado();
-    if (instalado >= versao.codigo)
+    boolean continuar = mContinuar;
+    mContinuar = false;
+    if (continuar && podeInstalar() && instalado < versao.codigo)
+      comecar();
+    else if (instalado >= versao.codigo)
     {
       mostrar("Tudo certo", "O Aura Play já está instalado e atualizado.", aparelho(), Integer.MIN_VALUE);
       botoes("Abrir o Aura Play", this::abrirAplicativo, "Instalar de novo", this::comecar);
@@ -185,7 +213,7 @@ public class Principal extends Activity
     else
     {
       mostrar(instalado < 0 ? "Aura Play" : "Nova versão do Aura Play", "TV, filmes, rádio e vídeos no seu aparelho.",
-          aparelho() + "  ·  download de " + mega(versao.tamanho), Integer.MIN_VALUE);
+          aparelho() + "  ·  " + mega(versao.tamanho), Integer.MIN_VALUE);
       botoes(instalado < 0 ? "Instalar" : "Atualizar", this::comecar, null, null);
     }
   }
