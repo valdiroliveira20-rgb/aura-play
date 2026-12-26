@@ -283,6 +283,7 @@
 		<param name="additional_tvshow_items">false</param>
 		<param name="visible">true</param>
 		<param name="browse">auto</param>
+		<param name="sempre">false</param>
 		<definition>
 			<include content="CategoryLabel">
 				<param name="label">$PARAM[widget_header]</param>
@@ -302,7 +303,7 @@
 					<param name="list_id" value="$PARAM[list_id]"/>
 				</include>
 				<visible>$PARAM[visible]</visible>
-				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating</visible>
+				<visible>Integer.IsGreater(Container($PARAM[list_id]).NumItems,0) | Container($PARAM[list_id]).IsUpdating | $PARAM[sempre]</visible>
 				<itemlayout width="310" height="340">
 					<control type="group">
 						<left>70</left>

@@ -1,0 +1,388 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Meus links: a pessoa escolhe um endereco, o Aura Play reconhece e toca."""
+import hashlib
+import http.client
+import json
+import os
+import ssl
+import sys
+import time
+import urllib.error
+import urllib.request
+import uuid
+import zlib
+from urllib.parse import parse_qsl, quote, urlencode, urlsplit
+
+import xbmc
+import xbmcaddon
+import xbmcgui
+import xbmcplugin
+import xbmcvfs
+
+from resources.lib import reconhecer as r
+
+ADDON = xbmcaddon.Addon()
+NOME = "Meus links"
+BASE = sys.argv[0]
+ALCA = int(sys.argv[1]) if len(sys.argv) > 1 else -1
+PASTA = xbmcvfs.translatePath(ADDON.getAddonInfo("profile"))
+ARQUIVO = os.path.join(PASTA, "links.json")
+MEDIA = os.path.join(xbmcvfs.translatePath(ADDON.getAddonInfo("path")), "resources", "media")
+ICONES = {"adicionar": "adicionar.png", "video": "DefaultVideo.png", "hls": "DefaultPVRChannels.png",
+          "dash": "DefaultPVRChannels.png", "audio": "DefaultAudio.png", "imagem": "DefaultPicture.png",
+          "lista": "DefaultPVRChannels.png", "podcast": "DefaultMusicSongs.png", "pasta": "DefaultFolder.png",
+          "pagina": "DefaultNetwork.png"}
+TIPOS = {"video": "Vídeo", "hls": "Transmissão", "dash": "Transmissão", "audio": "Áudio", "imagem": "Imagem",
+         "lista": "Lista de canais", "podcast": "Podcast", "pasta": "Pasta", "pagina": "Página"}
+AMOSTRA = 256 * 1024
+MAXIMO = 32 * 1024 * 1024
+VALIDADE = 3600
+
+
+# ------------------------------------------------------------------ guardados
+
+def carregar():
+    try:
+        with open(ARQUIVO, encoding="utf-8") as f:
+            return [x for x in json.load(f) if x.get("id") and x.get("url")]
+    except FileNotFoundError:
+        return []
+    except (ValueError, OSError, AttributeError) as e:
+        # Nao apaga um arquivo que nao deu para ler: guarda ao lado e recomeca.
+        xbmc.log("[%s] links.json: %r" % (NOME, e), xbmc.LOGERROR)
+        try:
+            os.replace(ARQUIVO, ARQUIVO + ".defeito")
+        except OSError:
+            pass
+        return []
+
+
+def guardar(links):
+    os.makedirs(PASTA, exist_ok=True)
+    with open(ARQUIVO + ".novo", "w", encoding="utf-8") as f:
+        json.dump(links, f, ensure_ascii=False, indent=1)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(ARQUIVO + ".novo", ARQUIVO)
+    # A tela inicial mostra os mesmos links e se atualiza por este sinal.
+    xbmcgui.Window(10000).setProperty("aura_links", str(time.time()))
+
+
+def achar(links, ident):
+    return next((x for x in links if x["id"] == ident), None)
+
+
+# ------------------------------------------------------------------ internet
+
+class SemResposta(Exception):
+    """O texto e o que a pessoa le na tela."""
+
+
+def baixar(url, maximo, prazo=60):
+    """Devolve (dados, endereco final, tipo informado pelo site). Certificado sempre conferido."""
+    limpo, _, junto = url.partition("|")
+    cabecalhos = {"User-Agent": xbmc.getUserAgent(), "Accept": "*/*", "Icy-MetaData": "0"}
+    cabecalhos.update(parse_qsl(junto))
+    raizes = xbmcvfs.translatePath("special://xbmc/system/certs/cacert.pem")
+    seguro = ssl.create_default_context(cafile=raizes if os.path.exists(raizes) else None)
+    fim = time.time() + prazo
+    try:
+        with urllib.request.urlopen(urllib.request.Request(quote(limpo, safe="%/:=&?~#+!$,;'@()*[]"), headers=cabecalhos),
+                                    timeout=15, context=seguro) as f:
+            partes, total = [], 0
+            while total < maximo and time.time() < fim:
+                b = f.read1(min(65536, maximo - total))
+                if not b:
+                    break
+                partes.append(b)
+                total += len(b)
+            dados = b"".join(partes)
+            if dados[:2] == b"\x1f\x8b":
+                dados = zlib.decompressobj(31).decompress(dados, maximo)
+            return dados, f.geturl(), f.headers.get_content_type()
+    except urllib.error.HTTPError as e:
+        raise SemResposta({401: "O site pede usuário e senha.", 403: "O site não permite abrir este endereço em aplicativos.",
+                           404: "Este endereço não existe mais no site."}.get(e.code, "O site respondeu com o erro %d." % e.code))
+    except http.client.BadStatusLine as e:
+        if str(e).startswith(("ICY 200", "'ICY 200")):
+            return b"", limpo, "audio/mpeg"  # radio no formato antigo (Shoutcast)
+        raise SemResposta("O site respondeu de um jeito que não reconheço.")
+    except urllib.error.URLError as e:
+        if isinstance(e.reason, ssl.SSLError):
+            raise SemResposta("O site não tem um certificado de segurança válido. Confira também a data do aparelho.")
+        raise SemResposta("O site não respondeu. Confira se o endereço está certo e se a internet está funcionando.")
+    except (OSError, ValueError, zlib.error, http.client.HTTPException):
+        raise SemResposta("A conexão caiu enquanto o endereço era lido. Tente de novo.")
+
+
+def conteudo(link, renovar=False):
+    """Lista ou podcast completo, guardado por uma hora; sem internet, vale a ultima copia."""
+    os.makedirs(PASTA, exist_ok=True)
+    copia = os.path.join(PASTA, hashlib.sha256(link["url"].encode()).hexdigest()[:24] + ".copia")
+    existe = os.path.exists(copia)
+    if existe and not renovar and 0 <= time.time() - os.path.getmtime(copia) < VALIDADE:
+        with open(copia, "rb") as f:
+            return f.read()
+    try:
+        dados, final, _ = baixar(link["url"], MAXIMO)
+    except SemResposta as e:
+        xbmc.log("[%s] %s" % (NOME, e), xbmc.LOGWARNING)
+        dados = b""
+    if dados:
+        # Enderecos curtos dentro da lista contam a partir de onde ela realmente esta.
+        dados = final.encode() + b"\n" + dados
+        with open(copia + ".novo", "wb") as f:
+            f.write(dados)
+        os.replace(copia + ".novo", copia)
+        return dados
+    if existe:
+        with open(copia, "rb") as f:
+            return f.read()
+    return b""
+
+
+def itens_de(link, renovar=False):
+    base, _, dados = conteudo(link, renovar).partition(b"\n")
+    texto = r.texto_de(dados)
+    ler = {"lista": r.ler_lista, "podcast": r.ler_podcast, "pagina": r.achar_na_pagina}[link["tipo"]]
+    return ler(texto, base.decode() or link["url"])
+
+
+# ------------------------------------------------------------------ telas
+
+def endereco(**p):
+    return BASE + "?" + urlencode(p)
+
+
+def icone(tipo):
+    nome = ICONES.get(tipo, "DefaultVideo.png")
+    return nome if nome.startswith("Default") else os.path.join(MEDIA, nome)
+
+
+def item_adicionar():
+    li = xbmcgui.ListItem("Adicionar link")
+    li.setArt({"icon": icone("adicionar"), "thumb": icone("adicionar")})
+    li.setProperty("IsPlayable", "false")
+    return endereco(acao="adicionar"), li, False
+
+
+def tocavel(nome, url, tipo, logo="", ajustes=None):
+    """Item que o Kodi toca direto, com o modulo certo para cada transmissao."""
+    ajustes = dict(ajustes or {})
+    cabecalho = {k[10:]: ajustes.pop(k) for k in list(ajustes) if k.startswith("cabecalho:")}
+    limpo, _, junto = url.partition("|")
+    cabecalho.update(parse_qsl(junto))
+    tipo = tipo or r.pela_extensao(limpo)
+    if tipo == "dash" and "inputstream" not in ajustes:
+        ajustes["inputstream"] = "inputstream.adaptive"
+    li = xbmcgui.ListItem(nome)
+    if ajustes.get("inputstream"):
+        for k in ("manifest_headers", "stream_headers"):
+            if cabecalho:
+                ajustes.setdefault("inputstream.adaptive." + k, urlencode(cabecalho))
+        url = limpo
+    else:
+        url = limpo + ("|" + urlencode(cabecalho) if cabecalho else "")
+    mime = ajustes.pop("mimetype", {"hls": "application/vnd.apple.mpegurl", "dash": "application/dash+xml"}.get(tipo, ""))
+    if mime:
+        li.setMimeType(mime)
+        li.setContentLookup(False)
+    for k, v in ajustes.items():
+        li.setProperty(k, v)
+    if tipo == "audio":
+        li.getMusicInfoTag().setTitle(nome)
+    elif tipo != "imagem":
+        li.getVideoInfoTag().setTitle(nome)
+    li.setArt({"icon": logo or icone(tipo), "thumb": logo or icone(tipo)})
+    li.setProperty("IsPlayable", "true")
+    return url, li, False
+
+
+def item_guardado(link):
+    tipo = link.get("tipo")
+    if tipo in r.MIDIA:
+        u, li, pasta = tocavel(link["nome"], link["url"], tipo)
+    elif tipo == "pasta":
+        u, li, pasta = link["url"], xbmcgui.ListItem(link["nome"]), True
+    else:
+        u, li, pasta = endereco(acao="abrir", id=link["id"]), xbmcgui.ListItem(link["nome"]), True
+    if pasta:
+        li.setArt({"icon": icone(tipo), "thumb": icone(tipo)})
+        li.getVideoInfoTag().setTitle(link["nome"])
+    li.setLabel2(TIPOS.get(tipo, ""))
+    menu = [("Mudar o nome", "RunPlugin(%s)" % endereco(acao="nome", id=link["id"])),
+            ("Corrigir o endereço", "RunPlugin(%s)" % endereco(acao="corrigir", id=link["id"])),
+            ("Remover link", "RunPlugin(%s)" % endereco(acao="remover", id=link["id"]))]
+    if tipo in ("lista", "podcast", "pagina"):
+        menu.insert(0, ("Atualizar agora", "RunPlugin(%s)" % endereco(acao="renovar", id=link["id"])))
+    li.addContextMenuItems(menu)
+    return u, li, pasta
+
+
+def mostrar(itens, titulo=NOME, guardar_em_disco=False):
+    xbmcplugin.setPluginCategory(ALCA, titulo)
+    xbmcplugin.addDirectoryItems(ALCA, itens, len(itens))
+    xbmcplugin.addSortMethod(ALCA, xbmcplugin.SORT_METHOD_UNSORTED)
+    if len(itens) > 20:
+        xbmcplugin.addSortMethod(ALCA, xbmcplugin.SORT_METHOD_LABEL_IGNORE_THE)
+    xbmcplugin.endOfDirectory(ALCA, cacheToDisc=guardar_em_disco)
+
+
+def inicio(so_guardados):
+    guardados = [item_guardado(x) for x in carregar()]
+    mostrar(guardados if so_guardados else [item_adicionar()] + guardados)
+
+
+def abrir(ident, grupo):
+    link = achar(carregar(), ident)
+    if not link:
+        xbmcplugin.endOfDirectory(ALCA, succeeded=False)
+        return
+    itens = itens_de(link)
+    if not itens:
+        xbmcplugin.endOfDirectory(ALCA, succeeded=False)
+        if link["tipo"] == "pagina":
+            so_pagina(link["url"])
+        else:
+            xbmcgui.Dialog().ok(link["nome"], "Este link não respondeu ou está vazio agora. Confira a internet e tente de novo.")
+        return
+    grupos = {}
+    for x in itens:
+        grupos[x["grupo"]] = grupos.get(x["grupo"], 0) + 1
+    if grupo is None and len(grupos) > 1:
+        linhas = []
+        for g, n in grupos.items():
+            li = xbmcgui.ListItem(g or "Sem grupo")
+            li.setLabel2(str(n))
+            li.setArt({"icon": "DefaultFolder.png", "thumb": "DefaultFolder.png"})
+            linhas.append((endereco(acao="abrir", id=ident, grupo=g), li, True))
+        mostrar(linhas, link["nome"], True)
+        return
+    padrao = "audio" if link["tipo"] == "podcast" else None
+    mostrar([tocavel(x["nome"], x["url"], r.pela_extensao(x["url"]) or padrao, x["logo"], x["ajustes"])
+             for x in itens if grupo is None or x["grupo"] == grupo], grupo or link["nome"], True)
+
+
+# ------------------------------------------------------------------ acoes
+
+def so_pagina(url):
+    """Pagina sem video aberto: o caminho honesto e abrir no navegador."""
+    if xbmcgui.Dialog().yesno("Página sem vídeo direto", "Este endereço é uma página da internet e não entrega o vídeo "
+                              "para outros aplicativos. Quer abrir no navegador?", nolabel="Agora não", yeslabel="Abrir"):
+        if xbmc.getCondVisibility("System.Platform.Android"):
+            xbmc.executebuiltin('StartAndroidActivity("","android.intent.action.VIEW","","%s")' % url.replace('"', "%22"))
+        else:
+            import webbrowser
+            webbrowser.open(url)
+
+
+def pedir_endereco(atual):
+    texto = xbmcgui.Dialog().input("Endereço do vídeo, canal ou lista", atual or "https://")
+    if not texto or texto.strip().lower() in ("https://", "http://"):
+        return None
+    try:
+        return r.arrumar(texto)
+    except r.Invalido:
+        xbmcgui.Dialog().ok("Endereço incompleto", "Confira se está inteiro. Exemplo: https://site.com.br/video.mp4")
+        return None
+
+
+def examinar(url):
+    """Devolve (tipo, amostra, itens); tipo None quando nao abriu ou nao foi reconhecido."""
+    if urlsplit(url).scheme not in r.WEB:
+        return "video", b"", None
+    espera = xbmcgui.DialogProgress()
+    espera.create(NOME, "Reconhecendo o endereço…")
+    try:
+        espera.update(20)
+        dados, _, informado = baixar(url, AMOSTRA, 20)
+        if espera.iscanceled():
+            return "cancelado", b"", None
+        tipo = r.reconhecer(url, dados, informado)
+        itens = None
+        if tipo in ("lista", "podcast", "pagina"):
+            espera.update(60, "Lendo o conteúdo…")
+            itens = itens_de({"url": url, "tipo": tipo}, True)
+            if espera.iscanceled():
+                return "cancelado", b"", None
+        return tipo, dados, itens
+    finally:
+        espera.close()
+
+
+def adicionar(antigo=None):
+    url = pedir_endereco(antigo and antigo["url"])
+    if not url:
+        return
+    links = carregar()
+    repetido = next((x for x in links if x["url"] == url and (not antigo or x["id"] != antigo["id"])), None)
+    if repetido:
+        xbmcgui.Dialog().notification(NOME, "Já está guardado como " + repetido["nome"], xbmcgui.NOTIFICATION_INFO)
+        return
+    try:
+        tipo, dados, itens = examinar(url)
+    except SemResposta as e:
+        xbmcgui.Dialog().ok("O endereço não abriu", str(e))
+        return
+    if tipo == "cancelado":
+        return
+    if tipo is None:
+        xbmcgui.Dialog().ok("Formato não reconhecido", "O endereço abriu, mas não encontrei vídeo, áudio, canal ou lista nele.")
+        return
+    if tipo == "pagina" and not itens:
+        so_pagina(url)
+        return
+    if tipo in ("lista", "podcast") and not itens:
+        xbmcgui.Dialog().ok("Lista vazia", "O endereço abriu, mas não há nada para tocar nele.")
+        return
+    nome = antigo["nome"] if antigo else xbmcgui.Dialog().input("Nome para este link", r.nome_sugerido(url, dados)).strip()
+    nome = nome or r.nome_sugerido(url, dados)
+    links = carregar()
+    if antigo and achar(links, antigo["id"]):
+        achar(links, antigo["id"]).update(url=url, tipo=tipo)
+    else:
+        links.append({"id": uuid.uuid4().hex, "nome": nome, "url": url, "tipo": tipo})
+    guardar(links)
+    achou = TIPOS[tipo] + (" com %d %s" % (len(itens), "itens" if len(itens) != 1 else "item") if itens else "")
+    xbmcgui.Dialog().notification(nome, achou + ". Link guardado.", xbmcgui.NOTIFICATION_INFO)
+    xbmc.executebuiltin("Container.Refresh")
+
+
+def mudar(acao, ident):
+    links = carregar()
+    link = achar(links, ident)
+    if not link:
+        return
+    if acao == "corrigir":
+        adicionar(link)
+        return
+    if acao == "renovar":
+        n = len(itens_de(link, True))
+        xbmcgui.Dialog().notification(link["nome"], "Atualizado: %d itens" % n if n else "Não respondeu agora", xbmcgui.NOTIFICATION_INFO)
+    elif acao == "nome":
+        nome = xbmcgui.Dialog().input("Nome para este link", link["nome"]).strip()
+        if not nome or nome == link["nome"]:
+            return
+        link["nome"] = nome
+        guardar(links)
+    elif acao == "remover":
+        if not xbmcgui.Dialog().yesno("Remover link", "Remover “%s” dos seus links?" % link["nome"], nolabel="Manter", yeslabel="Remover"):
+            return
+        guardar([x for x in links if x["id"] != ident])
+    xbmc.executebuiltin("Container.Refresh")
+
+
+def principal():
+    p = dict(parse_qsl(sys.argv[2][1:] if len(sys.argv) > 2 else "", keep_blank_values=True))
+    acao = p.get("acao")
+    if acao == "adicionar":
+        adicionar()
+    elif acao == "abrir":
+        abrir(p.get("id"), p.get("grupo"))
+    elif acao in ("nome", "corrigir", "remover", "renovar"):
+        mudar(acao, p.get("id"))
+    else:
+        inicio(acao == "guardados")
+
+
+principal()

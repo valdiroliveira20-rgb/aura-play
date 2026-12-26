@@ -3,7 +3,7 @@ name: Instalador pequeno
 on:
   workflow_dispatch:
   push:
-    paths: ["auraplay/instalador/**", "auraplay/instalador.json", ".github/workflows/instalador.yml"]
+    paths: ["auraplay/instalador/**", "auraplay/testes/**", "addons/plugin.video.auraplay.links/**", "auraplay/instalador.json", ".github/workflows/instalador.yml"]
 
 permissions:
   contents: read
@@ -21,6 +21,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+      - run: python3 -m unittest discover -s auraplay/testes
       - name: Montar
         env:
           CHAVE_B64: ${{ secrets.AURA_CHAVE }}

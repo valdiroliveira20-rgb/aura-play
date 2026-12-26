@@ -567,7 +567,7 @@
 					<control type="group">
 						<left>70</left>
 						<top>15</top>
-						<visible>System.Platform.Android</visible>
+						<visible>System.Platform.Android | System.Platform.Windows</visible>
 						<control type="button" id="13100">
 							<width>1780</width>
 							<height>370</height>
@@ -575,7 +575,8 @@
 							<texturefocus>aura/destaque.png</texturefocus>
 							<texturenofocus>aura/destaque.png</texturenofocus>
 							<onclick>PlayerControl(Stop)</onclick>
-							<onclick>StartAndroidActivity(app.auraplay.tv,android.intent.action.VIEW,,,268435456,,,,app.auraplay.tv.Radio)</onclick>
+							<onclick condition="System.Platform.Android">StartAndroidActivity(app.auraplay.tv,android.intent.action.VIEW,,,268435456,,,,app.auraplay.tv.Radio)</onclick>
+							<onclick condition="System.Platform.Windows">System.Exec(Radio.exe)</onclick>
 							<onup>9000</onup>
 							<ondown>13001</ondown>
 							<onleft>noop</onleft>
@@ -703,6 +704,80 @@
 					<include content="WidgetScrollbar" condition="Skin.HasSetting(touchmode)">
 						<param name="scrollbar_id" value="13010"/>
 					</include>
+				</control>
+				<control type="group" id="23000">
+					<visible>String.IsEqual(Container(9000).ListItem.Property(id),links)</visible>
+					<include content="Visible_Right_Delayed">
+						<param name="id" value="links"/>
+					</include>
+					<control type="group">
+						<left>70</left>
+						<top>15</top>
+						<control type="button" id="23100">
+							<width>1780</width>
+							<height>370</height>
+							<label>Adicionar link</label>
+							<font></font>
+							<textcolor>00FFFFFF</textcolor>
+							<focusedcolor>00FFFFFF</focusedcolor>
+							<shadowcolor>00000000</shadowcolor>
+							<texturefocus>aura/destaque.png</texturefocus>
+							<texturenofocus>aura/destaque.png</texturenofocus>
+							<onclick>RunPlugin(plugin://plugin.video.auraplay.links/?acao=adicionar)</onclick>
+							<onup>9000</onup>
+							<ondown>23001</ondown>
+							<onleft>noop</onleft>
+							<onright>noop</onright>
+						</control>
+						<control type="image">
+							<left>-6</left>
+							<top>-6</top>
+							<width>1792</width>
+							<height>382</height>
+							<texture border="24">aura/contorno.png</texture>
+							<visible>Control.HasFocus(23100)</visible>
+						</control>
+						<control type="image">
+							<left>60</left>
+							<top>55</top>
+							<width>260</width>
+							<height>260</height>
+							<aspectratio>keep</aspectratio>
+							<texture>aura/links.png</texture>
+						</control>
+						<control type="label">
+							<left>380</left>
+							<top>95</top>
+							<width>1000</width>
+							<height>100</height>
+							<aligny>center</aligny>
+							<font>font45_title</font>
+							<label>[B]Adicionar link[/B]</label>
+						</control>
+						<control type="label">
+							<left>380</left>
+							<top>210</top>
+							<width>1000</width>
+							<height>50</height>
+							<aligny>center</aligny>
+							<font>font14</font>
+							<textcolor>D0FFFFFF</textcolor>
+							<label>Digite um endereço https: vídeo, canal, lista ou podcast</label>
+						</control>
+					</control>
+					<control type="grouplist" id="23001">
+						<top>400</top>
+						<height>570</height>
+						<include>WidgetGroupListCommon</include>
+						<include content="WidgetListCategories">
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=guardados&amp;vez=$INFO[Window(Home).Property(aura_links)]"/>
+							<param name="widget_header" value="Meus links"/>
+							<param name="widget_target" value="videos"/>
+							<param name="list_id" value="23200"/>
+							<!-- Lista vazia escondida nunca se atualiza: esta fica pronta para o primeiro link. -->
+							<param name="sempre" value="true"/>
+						</include>
+					</control>
 				</control>
 				<control type="group" id="14000">
 					<visible>String.IsEqual(Container(9000).ListItem.Property(id),favorites)</visible>
@@ -1063,7 +1138,7 @@
 				<control type="list" id="9000">
 					<left>300</left>
 					<top>15</top>
-					<width>990</width>
+					<width>994</width>
 					<height>90</height>
 					<orientation>horizontal</orientation>
 					<onfocus>ClearProperty(listposition,home)</onfocus>
@@ -1072,27 +1147,27 @@
 					<onup>noop</onup>
 					<ondown>SetFocus($INFO[Container(9000).ListItem.Property(menu_id)])</ondown>
 					<scrolltime tween="cubic" easing="out">300</scrolltime>
-					<focusedlayout width="165" height="90">
+					<focusedlayout width="142" height="90">
 						<control type="image">
-							<left>8</left>
+							<left>5</left>
 							<top>10</top>
-							<width>149</width>
+							<width>132</width>
 							<height>66</height>
 							<texture colordiffuse="button_focus" border="30">aura/pilula.png</texture>
 							<visible>Control.HasFocus(9000) + !System.HasActiveModalDialog</visible>
 						</control>
 						<control type="image">
-							<left>8</left>
+							<left>5</left>
 							<top>10</top>
-							<width>149</width>
+							<width>132</width>
 							<height>66</height>
 							<texture colordiffuse="30FFFFFF" border="30">aura/pilula.png</texture>
 							<visible>!Control.HasFocus(9000)</visible>
 						</control>
 						<control type="label">
-							<left>8</left>
+							<left>5</left>
 							<top>10</top>
-							<width>149</width>
+							<width>132</width>
 							<height>66</height>
 							<align>center</align>
 							<aligny>center</aligny>
@@ -1101,11 +1176,11 @@
 							<shadowcolor>text_shadow</shadowcolor>
 						</control>
 					</focusedlayout>
-					<itemlayout width="165" height="90">
+					<itemlayout width="142" height="90">
 						<control type="label">
-							<left>8</left>
+							<left>5</left>
 							<top>10</top>
-							<width>149</width>
+							<width>132</width>
 							<height>66</height>
 							<align>center</align>
 							<aligny>center</aligny>
@@ -1138,12 +1213,20 @@
 						<item>
 							<label>$LOCALIZE[19021]</label>
 							<property name="menu_id">$NUMBER[13000]</property>
-							<onclick condition="System.Platform.Android">PlayerControl(Stop)</onclick>
+							<onclick condition="System.Platform.Android | System.Platform.Windows">PlayerControl(Stop)</onclick>
 							<onclick condition="System.Platform.Android">StartAndroidActivity(app.auraplay.tv,android.intent.action.VIEW,,,268435456,,,,app.auraplay.tv.Radio)</onclick>
-							<onclick condition="!System.Platform.Android">ActivateWindow(RadioChannels)</onclick>
+							<onclick condition="System.Platform.Windows">System.Exec(Radio.exe)</onclick>
+							<onclick condition="!System.Platform.Android + !System.Platform.Windows">ActivateWindow(RadioChannels)</onclick>
 							<thumb>icons/sidemenu/radio.png</thumb>
 							<property name="id">radio</property>
-							<visible>!Skin.HasSetting(HomeMenuNoRadioButton) + [PVR.HasRadioChannels | System.Platform.Android]</visible>
+							<visible>!Skin.HasSetting(HomeMenuNoRadioButton) + [PVR.HasRadioChannels | System.Platform.Android | System.Platform.Windows]</visible>
+						</item>
+						<item>
+							<label>Links</label>
+							<property name="menu_id">$NUMBER[23000]</property>
+							<onclick>ActivateWindow(Videos,plugin://plugin.video.auraplay.links/,return)</onclick>
+							<thumb>icons/sidemenu/links.png</thumb>
+							<property name="id">links</property>
 						</item>
 						<item>
 							<label>$LOCALIZE[3]</label>

@@ -109,9 +109,9 @@ public class Splash extends Activity
         case CheckingPermissionsInfo:
           AlertDialog dialog = new AlertDialog.Builder(mSplash).create();
           dialog.setCancelable(false);
-          dialog.setTitle("Info");
-          dialog.setMessage("Aura Play requires access to your device media and files to function. Please allow this via the following dialogue box or Aura Play will exit.");
-          dialog.setButton(DialogInterface.BUTTON_NEUTRAL, "continue", new DialogInterface.OnClickListener()
+          dialog.setTitle("Falta uma permiss\u00e3o");
+          dialog.setMessage("O Aura Play precisa de acesso aos arquivos e m\u00eddias do aparelho para funcionar. Na pr\u00f3xima tela, toque em Permitir.");
+          dialog.setButton(DialogInterface.BUTTON_NEUTRAL, "Continuar", new DialogInterface.OnClickListener()
           {
             @Override
             public void onClick(DialogInterface dialog, int which)
@@ -122,7 +122,7 @@ public class Splash extends Activity
           dialog.show();
           break;
         case RecordAudioPermission:
-          mSplash.mTextView.setText("Asking for permissions...");
+          mSplash.mTextView.setText("Pedindo as permiss\u00f5es\u2026");
           mSplash.mProgress.setVisibility(View.INVISIBLE);
 
           requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},
@@ -154,7 +154,7 @@ public class Splash extends Activity
             sendEmptyMessage(CheckExternalStorage);
           else
           {
-            mErrorMsg = "Permission denied!! Exiting...";
+            mErrorMsg = "Sem a permiss\u00e3o, o Aura Play n\u00e3o consegue abrir.";
             sendEmptyMessage(InError);
             break;
           }
@@ -162,7 +162,7 @@ public class Splash extends Activity
         case Checking:
           break;
         case Clearing:
-          mSplash.mTextView.setText("Clearing cache...");
+          mSplash.mTextView.setText("Limpando arquivos antigos\u2026");
           mSplash.mProgress.setVisibility(View.INVISIBLE);
           break;
         case Caching:
@@ -188,11 +188,11 @@ public class Splash extends Activity
           }
           break;
         case WaitingStorageChecked:
-          mSplash.mTextView.setText("Waiting for external storage...");
+          mSplash.mTextView.setText("Aguardando o armazenamento\u2026");
           mSplash.mProgress.setVisibility(View.INVISIBLE);
           break;
         case StorageChecked:
-          mSplash.mTextView.setText("External storage OK...");
+          mSplash.mTextView.setText("Armazenamento pronto\u2026");
           mExternalStorageChecked = true;
           mSplash.stopWatchingExternalStorage();
           if (mSplash.mCachingDone)
@@ -350,13 +350,13 @@ public class Splash extends Activity
       catch (FileNotFoundException e1)
       {
         e1.printStackTrace();
-        mErrorMsg = "Cannot find package.";
+        mErrorMsg = "N\u00e3o encontrei o aplicativo instalado.";
         return -1;
       }
       catch (IOException e)
       {
         e.printStackTrace();
-        mErrorMsg = "Cannot read package.";
+        mErrorMsg = "N\u00e3o consegui ler o aplicativo instalado.";
         File obb = new File(sPackagePath);
         obb.delete();
         return -1;
@@ -373,7 +373,7 @@ public class Splash extends Activity
       switch (mState)
       {
         case Caching:
-          mSplash.mTextView.setText("Preparing for first run. Please wait...");
+          mSplash.mTextView.setText("Preparando para o primeiro uso. Aguarde\u2026");
           mSplash.mProgress.setVisibility(View.VISIBLE);
           mSplash.mProgress.setProgress(value);
           break;

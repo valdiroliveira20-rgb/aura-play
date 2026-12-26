@@ -117,7 +117,6 @@ jobs:
         run: |
           BT=$(ls -d /usr/local/lib/android/sdk/build-tools/3[4-6]* | sort -V | tail -1)
           python3 auraplay/juntar_apk.py partes/*armeabi-v7a*.apk partes/*arm64-v8a*.apk junto.apk
-          "$BT/zipalign" -p -f 4 junto.apk AuraPlay.apk
           if [ -n "$CHAVE" ]; then
             echo "$CHAVE" | base64 -d > chave.jks
           elif [ "$PUBLICAR" = "true" ]; then
@@ -126,17 +125,24 @@ jobs:
             export SENHA=teste-local
             keytool -genkeypair -keystore chave.jks -storetype PKCS12 -alias auraplay -dname "CN=Aura Play teste" -storepass "$SENHA" -keyalg RSA -keysize 2048 -validity 10000
           fi
-          "$BT/apksigner" sign --ks chave.jks --ks-key-alias auraplay --ks-pass env:SENHA --min-sdk-version 21 AuraPlay.apk
-          rm -f chave.jks
-          "$BT/apksigner" verify --min-sdk-version 21 AuraPlay.apk
-          "$BT/aapt2" dump badging AuraPlay.apk | grep -E "^package|application-label:|native-code|launchable|leanback"
-          sha256sum AuraPlay.apk | tee AuraPlay.apk.sha256
+          # Um para todos os aparelhos e um para cada processador: o instalador pequeno baixa so o que serve.
+          assina() {
+            "$BT/zipalign" -p -f 4 "$1" "$2"
+            "$BT/apksigner" sign --ks chave.jks --ks-key-alias auraplay --ks-pass env:SENHA --min-sdk-version 21 "$2"
+            "$BT/apksigner" verify --min-sdk-version 21 "$2"
+            "$BT/aapt2" dump badging "$2" | grep -E "^package|application-label:|native-code|launchable|leanback"
+            sha256sum "$2" | tee "$2.sha256"
+          }
+          assina junto.apk AuraPlay-todos.apk
+          assina partes/*arm64-v8a*.apk AuraPlay-64.apk
+          assina partes/*armeabi-v7a*.apk AuraPlay-32.apk
+          rm -f chave.jks *.idsig
       - uses: actions/upload-artifact@v7
         with:
           name: AuraPlay
           path: |
-            AuraPlay.apk
-            AuraPlay.apk.sha256
+            AuraPlay-*.apk
+            AuraPlay-*.apk.sha256
       - name: Publicar
         if: inputs.publicar
-        run: gh release create "v21.3.${{ github.run_number }}" AuraPlay.apk AuraPlay.apk.sha256 --target "$GITHUB_SHA" --title "Aura Play" --notes "Instalador para celular, TV Box, TV com Android e Fire TV Stick com Android."
+        run: gh release create "v21.3.${{ github.run_number }}" AuraPlay-*.apk AuraPlay-*.sha256 --latest=false --target "$GITHUB_SHA" --title "Aura Play" --notes "Instalador para celular, TV Box, TV com Android e Fire TV Stick com Android."

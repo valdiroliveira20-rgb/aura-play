@@ -30,10 +30,12 @@ espera 20 "Falta uma permissão"; foto 2-permissao
 toca "Abrir a permissão"; sleep 4; foto 3-ajuste-do-android
 adb shell appops set app.auraplay.instalador REQUEST_INSTALL_PACKAGES allow
 adb shell input keyevent BACK
-espera 20 "Baixando"; sleep 1; foto 4-baixando
-# Internet cai no meio: tem que continuar sozinho.
-adb shell svc wifi disable; adb shell svc data disable; sleep 12; foto 5-sem-internet
-adb shell svc wifi enable; adb shell svc data enable
+espera 20 "Baixando.*|Do you want.*"; foto 4-baixando
+# Internet cai no meio: tem que continuar sozinho. (Se o download ja acabou, nao ha o que cortar.)
+if arvore | grep -q "Baixando"; then
+  adb shell svc wifi disable; adb shell svc data disable; sleep 12; foto 5-sem-internet
+  adb shell svc wifi enable; adb shell svc data enable
+fi
 espera 400 "Install|Update|Do you want"; foto 6-confirmacao
 toca "Install|Update"
 espera 240 "Aura Play instalado"; sleep 1; foto 7-instalado

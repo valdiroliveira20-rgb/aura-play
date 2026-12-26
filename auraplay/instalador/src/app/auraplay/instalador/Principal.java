@@ -11,6 +11,7 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageInstaller;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.ClipDrawable;
@@ -65,6 +66,8 @@ public class Principal extends Activity
 
   private final Handler mTela = new Handler(Looper.getMainLooper());
 
+  private LinearLayout mCentro;
+  private ImageView mIcone;
   private TextView mTitulo;
   private TextView mMensagem;
   private TextView mDetalhe;
@@ -212,7 +215,7 @@ public class Principal extends Activity
     }
     else
     {
-      mostrar(instalado < 0 ? "Aura Play" : "Nova versão do Aura Play", "TV, filmes, rádio e vídeos no seu aparelho.",
+      mostrar(instalado < 0 ? "Aura Play" : "Nova versão do Aura Play", "TV, filmes, rádio e vídeos",
           aparelho() + "  ·  " + mega(versao.tamanho), Integer.MIN_VALUE);
       botoes(instalado < 0 ? "Instalar" : "Atualizar", this::comecar, null, null);
     }
@@ -256,7 +259,7 @@ public class Principal extends Activity
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     mostrar("Baixando o Aura Play", "Pode deixar esta tela aberta. Se a internet cair, continuo de onde parou.",
         "0 de " + mega(mVersao.tamanho), 0);
-    botoes("Cancelar", this::cancelar, null, null);
+    botoes(null, null, "Cancelar", this::cancelar);
 
     mBaixador = new Baixador(this, mVersao, new Baixador.Ouvinte()
     {
@@ -322,10 +325,10 @@ public class Principal extends Activity
     mBaixador = null;
     mostrar("Quase lá", "Confirme a instalação na tela do Android.", null, -1);
     // Se a pessoa sair da confirmacao sem responder, tem como voltar.
-    botoes("Recomeçar", () -> {
+    botoes(null, null, "Recomeçar", () -> {
       limparSessoes();
       comecar();
-    }, null, null);
+    });
     // O Android preenche o resultado neste aviso, por isso ele precisa aceitar mudancas.
     int marcas = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
     PendingIntent aviso = PendingIntent.getBroadcast(this, sessao, new Intent(RESULTADO).setPackage(getPackageName()), marcas);
@@ -519,6 +522,8 @@ public class Principal extends Activity
     botao(mSegundo, dois, acaoDois);
     if (um != null)
       mPrincipal.requestFocus();
+    else if (dois != null)
+      mSegundo.requestFocus();
   }
 
   private static void botao(Button b, String texto, Runnable acao)
@@ -539,25 +544,23 @@ public class Principal extends Activity
     LinearLayout centro = new LinearLayout(this);
     centro.setOrientation(LinearLayout.VERTICAL);
     centro.setGravity(Gravity.CENTER);
-    centro.setPadding(dp(24), dp(32), dp(24), dp(32));
+    mCentro = centro;
     rolagem.addView(centro, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-    int largura = Math.min(dp(400), Math.min(getResources().getDisplayMetrics().widthPixels,
-        getResources().getDisplayMetrics().heightPixels) - dp(48));
-
     ImageView icone = new ImageView(this);
+    mIcone = icone;
     icone.setImageResource(R.drawable.ic_launcher);
     icone.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-    centro.addView(icone, medidas(dp(88), dp(88), 0));
+    centro.addView(icone);
 
     mTitulo = texto(26, TEXTO);
     mTitulo.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-    centro.addView(mTitulo, medidas(largura, ViewGroup.LayoutParams.WRAP_CONTENT, 24));
+    centro.addView(mTitulo);
 
     mMensagem = texto(16, Color.argb(204, 255, 255, 255));
     mMensagem.setLineSpacing(0, 1.25f);
     mMensagem.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-    centro.addView(mMensagem, medidas(largura, ViewGroup.LayoutParams.WRAP_CONTENT, 8));
+    centro.addView(mMensagem);
 
     mBarra = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
     mBarra.setMax(1000);
@@ -567,16 +570,46 @@ public class Principal extends Activity
     trilho.setId(1, android.R.id.progress);
     mBarra.setProgressDrawable(trilho);
     mBarra.setIndeterminateTintList(ColorStateList.valueOf(AZUL));
-    centro.addView(mBarra, medidas(largura, dp(6), 28));
+    centro.addView(mBarra);
 
     mDetalhe = texto(14, AZUL_CLARO);
-    centro.addView(mDetalhe, medidas(largura, ViewGroup.LayoutParams.WRAP_CONTENT, 14));
+    centro.addView(mDetalhe);
 
     mPrincipal = criarBotao(AZUL, Color.WHITE);
-    centro.addView(mPrincipal, medidas(largura, dp(52), 28));
+    centro.addView(mPrincipal);
     mSegundo = criarBotao(Color.argb(26, 255, 255, 255), TEXTO);
-    centro.addView(mSegundo, medidas(largura, dp(52), 12));
+    centro.addView(mSegundo);
+    ajustarTela();
     return rolagem;
+  }
+
+  /** Celular deitado tem pouca altura: tudo encolhe para o botao continuar a vista. */
+  private void ajustarTela()
+  {
+    Configuration c = getResources().getConfiguration();
+    boolean baixa = c.screenHeightDp < 480;
+    int largura = dp(Math.min(baixa ? 460 : 400, c.screenWidthDp - 48));
+    int texto = ViewGroup.LayoutParams.WRAP_CONTENT;
+    int icone = dp(baixa ? 52 : 88);
+    int botao = dp(baixa ? 46 : 52);
+    int margem = dp(baixa ? 10 : 32);
+    mCentro.setPadding(dp(24), margem, dp(24), margem);
+    mIcone.setLayoutParams(medidas(icone, icone, 0));
+    mTitulo.setTextSize(baixa ? 22 : 26);
+    mTitulo.setLayoutParams(medidas(largura, texto, baixa ? 8 : 24));
+    mMensagem.setTextSize(baixa ? 14 : 16);
+    mMensagem.setLayoutParams(medidas(largura, texto, baixa ? 4 : 8));
+    mBarra.setLayoutParams(medidas(largura, dp(6), baixa ? 14 : 28));
+    mDetalhe.setLayoutParams(medidas(largura, texto, baixa ? 6 : 14));
+    mPrincipal.setLayoutParams(medidas(largura, botao, baixa ? 14 : 28));
+    mSegundo.setLayoutParams(medidas(largura, botao, 12));
+  }
+
+  @Override
+  public void onConfigurationChanged(Configuration nova)
+  {
+    super.onConfigurationChanged(nova);
+    ajustarTela();
   }
 
   private TextView texto(int tamanho, int cor)

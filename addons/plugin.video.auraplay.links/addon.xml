@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="plugin.video.auraplay.links" name="Meus links" version="1.0.0" provider-name="Aura Play">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="principal.py">
+    <provides>video</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="pt_BR">Assista pelo endereço que você escolher</summary>
+    <summary lang="en_GB">Play any address you choose</summary>
+    <description lang="pt_BR">Guarde endereços https e o Aura Play reconhece o que há em cada um: vídeo, áudio, transmissão ao vivo, lista de canais, podcast ou página com vídeo. Use só conteúdos próprios, livres ou autorizados.</description>
+    <description lang="en_GB">Save https addresses and Aura Play works out what is there: video, audio, live stream, channel list, podcast or a page with video.</description>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <source>https://github.com/valdiroliveira20-rgb/aura-play</source>
+    <assets>
+      <icon>resources/media/icone.png</icon>
+    </assets>
+  </extension>
+</addon>
