@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
 	<defaultcontrol>9000</defaultcontrol>
-	<onload condition="System.Platform.Windows">System.Exec(Atualizador.exe)</onload>
+	<onload condition="System.Platform.Windows">RunScript(special://xbmc/system/abrir_atualizador.py)</onload>
 	<backgroundcolor>background</backgroundcolor>
 	<controls>
 		<control type="button" id="20000">

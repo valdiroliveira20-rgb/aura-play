@@ -220,14 +220,29 @@ static class Atualizador
                 string destino = Path.GetFullPath(Path.Combine(novo, nome));
                 if (Protegido(nome) || !destino.StartsWith(novo + "\\", StringComparison.OrdinalIgnoreCase))
                     continue;
+                if (nome != Versao && Igual(item, Path.Combine(raiz, nome)))
+                    continue;
                 Directory.CreateDirectory(Path.GetDirectoryName(destino));
                 item.ExtractToFile(destino);
-                string atual = Path.Combine(raiz, nome);
-                if (nome != Versao && File.Exists(atual) && new FileInfo(atual).Length == item.Length && Sha(atual) == Sha(destino))
-                    File.Delete(destino);
             }
         if (!File.Exists(Path.Combine(novo, Versao)))
             throw new InvalidDataException("pacote incompleto");
+    }
+
+    static bool Igual(ZipArchiveEntry item, string atual)
+    {
+        if (!File.Exists(atual) || new FileInfo(atual).Length != item.Length)
+            return false;
+        using (var a = new BufferedStream(item.Open(), 65536))
+        using (var b = new BufferedStream(File.Open(atual, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete), 65536))
+            for (int x; ;)
+            {
+                x = a.ReadByte();
+                if (x != b.ReadByte())
+                    return false;
+                if (x < 0)
+                    return true;
+            }
     }
 
     static void Trocar()

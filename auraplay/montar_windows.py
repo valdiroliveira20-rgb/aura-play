@@ -30,6 +30,7 @@ for a in (projeto / "addons").iterdir():
 shutil.copytree(projeto / "addons/skin.estuary/media/aura", saida / "addons/skin.estuary/media/aura", dirs_exist_ok=True)
 for nome in ("addon-manifest.xml", "settings/settings.xml"):
     shutil.copy2(projeto / "system" / nome, saida / "system" / nome)
+shutil.copy2(aqui / "windows/abrir_atualizador.py", saida / "system/abrir_atualizador.py")
 shutil.copytree(projeto / "media", saida / "media", dirs_exist_ok=True)
 shutil.copy2(projeto / "privacy-policy.txt", saida / "privacy-policy.txt")
 shutil.copy2(projeto / "LICENSE.md", saida / "LICENSE.md")

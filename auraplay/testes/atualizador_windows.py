@@ -31,7 +31,10 @@ class Servidor(http.server.BaseHTTPRequestHandler):
         pass
 
     def do_GET(self):
-        d = (base / "srv" / self.path[1:]).read_bytes()
+        f = base / "srv" / self.path[1:]
+        if not f.exists():
+            return self.send_error(404)
+        d = f.read_bytes()
         de = int(self.headers["Range"][6:].split("-")[0]) if self.headers.get("Range") else 0
         self.send_response(206 if de else 200)
         self.send_header("Content-Length", str(len(d) - de))
