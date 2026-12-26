@@ -188,7 +188,12 @@ public class TvUtil
   {
     JobScheduler scheduler =
             (JobScheduler) context.getSystemService(Context.JOB_SCHEDULER_SERVICE);
-    scheduler.cancelAll();
+    // So as tarefas de canais: a busca de versao nova continua com o aplicativo fechado.
+    for (JobInfo job : scheduler.getAllPendingJobs())
+    {
+      if (!job.getService().getClassName().endsWith(".atualizar.Atualizador"))
+        scheduler.cancel(job.getId());
+    }
   }
 
   /**

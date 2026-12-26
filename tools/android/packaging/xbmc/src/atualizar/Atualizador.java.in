@@ -1,0 +1,275 @@
+package @APP_PACKAGE@.atualizar;
+
+import android.app.PendingIntent;
+import android.app.job.JobInfo;
+import android.app.job.JobParameters;
+import android.app.job.JobScheduler;
+import android.app.job.JobService;
+import android.content.BroadcastReceiver;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageInstaller;
+import android.content.pm.PackageManager;
+import android.media.AudioManager;
+import android.net.ConnectivityManager;
+import android.os.Build;
+import android.os.Environment;
+import android.os.StatFs;
+import android.util.Log;
+
+import org.json.JSONException;
+
+import java.io.IOException;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/**
+ * Mantem o Aura Play atualizado sozinho.
+ *
+ * Procura versao nova algumas vezes por dia e baixa em segundo plano, sem gastar internet movel.
+ * Android 12 ou mais novo: instala sozinho quando o aparelho esta parado. Antes disso o Android
+ * exige que a pessoa confirme, e a confirmacao aparece na proxima abertura do aplicativo.
+ */
+public class Atualizador extends JobService
+{
+  static final String TAG = "AuraPlayAtualizador";
+  static final long HORA = 60 * 60 * 1000L;
+  static final long DIA = 24 * HORA;
+
+  private static final int PERIODICO = 731001;
+  private static final int AGORA = 731002;
+  private static final int INSTALAR = 731003;
+
+  private static final AtomicBoolean sOcupado = new AtomicBoolean();
+  private static volatile boolean sNaTela;
+
+  private static volatile Baixador sBaixador;
+
+  // ---------------------------------------------------------------- chamado pelo Aura Play
+
+  /** Deixa as buscas marcadas. Pode ser chamado sempre: nao repete o que ja esta marcado. */
+  public static void agendar(Context contexto)
+  {
+    try
+    {
+      marcar(contexto);
+    }
+    catch (RuntimeException e)
+    {
+      Log.w(TAG, "agendar", e);
+    }
+  }
+
+  private static void marcar(Context contexto)
+  {
+    JobScheduler agenda = (JobScheduler) contexto.getSystemService(Context.JOB_SCHEDULER_SERVICE);
+    boolean marcado = false;
+    for (JobInfo j : agenda.getAllPendingJobs())
+      marcado |= j.getId() == PERIODICO;
+    if (!marcado)
+      agenda.schedule(tarefa(contexto, PERIODICO).setPeriodic(8 * HORA).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+          .setPersisted(true).build());
+    // Ao abrir, procura logo, mas da tempo de a tela inicial carregar primeiro.
+    agenda.schedule(tarefa(contexto, AGORA).setMinimumLatency(30 * 1000L)
+        .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).build());
+  }
+
+  /** O Aura Play esta aberto na frente da pessoa: nada de trocar a versao agora. */
+  public static void naTela(boolean sim)
+  {
+    sNaTela = sim;
+  }
+
+  /** Na abertura: ha uma versao nova que depende da pessoa? */
+  public static boolean precisaMostrar(Context contexto)
+  {
+    try
+    {
+      Estado e = new Estado(contexto);
+      if (e.codigo() <= instalado(contexto))
+      {
+        if (e.codigo() != 0)
+          e.limpar();
+        return false;
+      }
+      if (e.adiado())
+        return false;
+      if (e.pronta())
+        return !silencioso(contexto) || e.pedir() || e.idade() > 2 * DIA;
+      return !podeInstalar(contexto) || e.idade() > 3 * DIA;
+    }
+    catch (RuntimeException e)
+    {
+      // A atualizacao nunca pode impedir o Aura Play de abrir.
+      Log.w(TAG, "precisaMostrar", e);
+      return false;
+    }
+  }
+
+  // ---------------------------------------------------------------- regras
+
+  static long instalado(Context contexto)
+  {
+    try
+    {
+      PackageInfo info = contexto.getPackageManager().getPackageInfo(contexto.getPackageName(), 0);
+      return Build.VERSION.SDK_INT >= 28 ? info.getLongVersionCode() : info.versionCode;
+    }
+    catch (PackageManager.NameNotFoundException e)
+    {
+      return Long.MAX_VALUE;
+    }
+  }
+
+  static boolean podeInstalar(Context contexto)
+  {
+    return Build.VERSION.SDK_INT < 26 || contexto.getPackageManager().canRequestPackageInstalls();
+  }
+
+  static boolean silencioso(Context contexto)
+  {
+    return Build.VERSION.SDK_INT >= 31 && podeInstalar(contexto);
+  }
+
+  static PendingIntent aviso(Context contexto, int sessao, Intent destino)
+  {
+    // O Android preenche o resultado neste aviso, por isso ele precisa aceitar mudancas.
+    int marcas = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
+    return PendingIntent.getBroadcast(contexto, sessao, destino, marcas);
+  }
+
+  private static JobInfo.Builder tarefa(Context contexto, int id)
+  {
+    return new JobInfo.Builder(id, new ComponentName(contexto, Atualizador.class));
+  }
+
+  // ---------------------------------------------------------------- trabalho
+
+  @Override
+  public boolean onStartJob(JobParameters tarefa)
+  {
+    if (!sOcupado.compareAndSet(false, true))
+      return false;
+    new Thread(() -> {
+      boolean repetir = false;
+      try
+      {
+        repetir = tarefa.getJobId() == INSTALAR ? !instalar() : !procurar();
+      }
+      catch (IOException | JSONException | RuntimeException e)
+      {
+        Log.w(TAG, "tarefa " + tarefa.getJobId(), e);
+        repetir = tarefa.getJobId() != PERIODICO;
+      }
+      finally
+      {
+        sOcupado.set(false);
+        jobFinished(tarefa, repetir);
+      }
+    }, "atualizador").start();
+    return true;
+  }
+
+  @Override
+  public boolean onStopJob(JobParameters tarefa)
+  {
+    // O que ja foi baixado fica guardado e a proxima vez continua dali.
+    parar();
+    return true;
+  }
+
+  /** A pessoa abriu a tela de atualizar: ela assume o download do ponto em que esta. */
+  static void parar()
+  {
+    Baixador b = sBaixador;
+    if (b != null)
+      b.cancelar();
+  }
+
+  /** Devolve false quando vale a pena tentar de novo mais tarde. */
+  private boolean procurar() throws IOException, JSONException
+  {
+    Estado estado = new Estado(this);
+    Versao versao = Versao.consultar(this);
+    if (!versao.compativel() || versao.codigo <= instalado(this))
+    {
+      Log.i(TAG, "ja esta na versao mais nova");
+      if (estado.codigo() != 0)
+        estado.limpar();
+      return true;
+    }
+    estado.encontrou(versao.codigo);
+    Log.i(TAG, "versao nova: " + versao.codigo);
+
+    if (!estado.pronta())
+    {
+      ConnectivityManager rede = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+      if (!podeInstalar(this) || rede.isActiveNetworkMetered()
+          || new StatFs(Environment.getDataDirectory().getPath()).getAvailableBytes() < versao.espaco)
+      {
+        Log.i(TAG, "download adiado: permissao, internet movel ou espaco");
+        return true;
+      }
+      Baixador b = new Baixador(this, versao, null, estado);
+      sBaixador = b;
+      b.run();
+      sBaixador = null;
+      if (!b.completo())
+        return false;
+      Log.i(TAG, "versao nova pronta para instalar");
+    }
+
+    if (silencioso(this) && !estado.pedir())
+      ((JobScheduler) getSystemService(JOB_SCHEDULER_SERVICE)).schedule(
+          tarefa(this, INSTALAR).setRequiresDeviceIdle(true).setPersisted(true).build());
+    return true;
+  }
+
+  private boolean instalar() throws IOException
+  {
+    Estado estado = new Estado(this);
+    if (!estado.pronta() || !silencioso(this))
+      return true;
+    AudioManager som = (AudioManager) getSystemService(AUDIO_SERVICE);
+    if (sNaTela || som.isMusicActive())
+    {
+      // Tarefa de aparelho parado nao aceita repeticao automatica: marca outra.
+      ((JobScheduler) getSystemService(JOB_SCHEDULER_SERVICE)).schedule(
+          tarefa(this, INSTALAR).setRequiresDeviceIdle(true).setMinimumLatency(HORA).setPersisted(true).build());
+      return true;
+    }
+    int id = estado.sessao();
+    Log.i(TAG, "instalando a versao " + estado.codigo());
+    try (PackageInstaller.Session s = getPackageManager().getPackageInstaller().openSession(id))
+    {
+      s.commit(aviso(this, id, new Intent(this, Resultado.class)).getIntentSender());
+    }
+    return true;
+  }
+
+  /** Resultado da instalacao sem tela. Quando da certo, o Android ja trocou o aplicativo. */
+  public static class Resultado extends BroadcastReceiver
+  {
+    @Override
+    public void onReceive(Context contexto, Intent intent)
+    {
+      if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(intent.getAction()))
+      {
+        Log.i(TAG, "atualizado para " + instalado(contexto));
+        new Estado(contexto).limpar();
+        agendar(contexto);
+        return;
+      }
+      int estado = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
+      if (estado == PackageInstaller.STATUS_SUCCESS)
+        return;
+      Log.w(TAG, "resultado " + estado + ": " + intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE));
+      Estado e = new Estado(contexto);
+      if (estado != PackageInstaller.STATUS_PENDING_USER_ACTION)
+        e.descartar();
+      // Este aparelho quer a confirmacao da pessoa: aparece na proxima abertura.
+      e.marcarPedir();
+    }
+  }
+}

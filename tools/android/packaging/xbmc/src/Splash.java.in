@@ -1,5 +1,8 @@
 package @APP_PACKAGE@;
 
+import @APP_PACKAGE@.atualizar.Atualizador;
+import @APP_PACKAGE@.atualizar.Principal;
+
 import static android.content.pm.PackageManager.FEATURE_LEANBACK;
 import static android.content.pm.PackageManager.PERMISSION_GRANTED;
 
@@ -648,6 +651,14 @@ public class Splash extends Activity
         startXBMC();
         return;
       }
+
+    // Versao nova que depende da pessoa. Quem abriu um video por outro aplicativo nao e interrompido.
+    if (getIntent().getData() == null && Atualizador.precisaMostrar(this))
+    {
+      startActivity(new Intent(this, Principal.class));
+      finish();
+      return;
+    }
 
     mStateMachine.sendEmptyMessage(Checking);
 

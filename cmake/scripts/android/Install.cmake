@@ -38,6 +38,12 @@ set(package_files strings.xml
                   src/Splash.java
                   src/Main.java
                   src/Radio.java
+                  src/atualizar/Atualizador.java
+                  src/atualizar/Baixador.java
+                  src/atualizar/Estado.java
+                  src/atualizar/Principal.java
+                  src/atualizar/Rede.java
+                  src/atualizar/Versao.java
                   src/XBMCBroadcastReceiver.java
                   src/XBMCInputDeviceListener.java
                   src/XBMCJsonRPC.java

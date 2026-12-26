@@ -11,6 +11,13 @@ android=$SDK/platforms/android-34/android.jar
 t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
 
 cp -r "$aqui/res" "$t/res"
+# As telas e o download sao os mesmos da atualizacao automatica do Aura Play.
+modelo=$projeto/tools/android/packaging/xbmc
+cp -r "$modelo/res/raw" "$t/res/"
+mkdir "$t/src"
+for f in "$modelo"/src/atualizar/*.java.in; do
+  sed 's/@APP_PACKAGE@/app.auraplay.instalador/g' "$f" > "$t/src/$(basename "$f" .in)"
+done
 # Icone e banner sao os mesmos do Aura Play.
 for d in "$projeto"/tools/android/packaging/media/drawable-*; do
   mkdir -p "$t/res/$(basename "$d")"
@@ -23,7 +30,7 @@ printf '<?xml version="1.0" encoding="utf-8"?>\n<resources><string name="lista" 
 "$bt/aapt2" link -o "$t/base.apk" -I "$android" --manifest "$aqui/AndroidManifest.xml" --java "$t/gen" \
   --min-sdk-version 21 --target-sdk-version 34 --version-code "${CODIGO:-1}" --version-name "1.${CODIGO:-1}" "$t/res.zip"
 mkdir "$t/classes" "$t/dex"
-javac -Xlint:all,-options,-deprecation,-serial -Werror -encoding UTF-8 -source 8 -target 8 -cp "$android" -d "$t/classes" $(find "$aqui/src" "$t/gen" -name '*.java')
+javac -Xlint:all,-options,-deprecation,-serial -Werror -encoding UTF-8 -source 8 -target 8 -cp "$android" -d "$t/classes" $(find "$t/src" "$t/gen" -name '*.java')
 "$bt/d8" --release --min-api 21 --lib "$android" --output "$t/dex" $(find "$t/classes" -name '*.class')
 (cd "$t/dex" && zip -q "$t/base.apk" classes.dex)
 "$bt/zipalign" -p -f 4 "$t/base.apk" "$saida"

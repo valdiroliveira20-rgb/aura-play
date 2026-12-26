@@ -3,7 +3,7 @@ name: Instalador pequeno
 on:
   workflow_dispatch:
   push:
-    paths: ["auraplay/instalador/**", "auraplay/testes/**", "addons/plugin.video.auraplay.links/**", "auraplay/instalador.json", ".github/workflows/instalador.yml"]
+    paths: ["auraplay/instalador/**", "tools/android/packaging/xbmc/src/atualizar/**", "auraplay/testes/**", "addons/plugin.video.auraplay.links/**", "auraplay/instalador.json", ".github/workflows/instalador.yml"]
 
 permissions:
   contents: read
@@ -64,6 +64,7 @@ jobs:
           - { api: 22, alvo: default, modo: abre }
           - { api: 24, alvo: default, modo: abre }
           - { api: 34, alvo: google_apis, modo: completo }
+          - { api: 30, alvo: google_apis, modo: antiga }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -85,6 +86,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: telas-${{ matrix.api }}
+          name: telas-${{ matrix.api }}-${{ matrix.modo }}
           path: telas
           if-no-files-found: ignore

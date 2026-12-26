@@ -1,5 +1,6 @@
 package @APP_PACKAGE@;
 
+import @APP_PACKAGE@.atualizar.Atualizador;
 import @APP_PACKAGE@.channels.util.TvUtil;
 
 import static android.content.pm.PackageManager.FEATURE_LEANBACK;
@@ -154,6 +155,8 @@ public class Main extends NativeActivity implements Choreographer.FrameCallback
       }
     }
 
+    Atualizador.agendar(this);
+
     // register the InputDeviceListener implementation
     mInputDeviceListener = new XBMCInputDeviceListener();
     InputManager manager = (InputManager) getSystemService(INPUT_SERVICE);
@@ -220,6 +223,7 @@ public class Main extends NativeActivity implements Choreographer.FrameCallback
   public void onStart()
   {
     super.onStart();
+    Atualizador.naTela(true);
 
     Choreographer.getInstance().removeFrameCallback(this);
     Choreographer.getInstance().postFrameCallback(this);
@@ -295,6 +299,13 @@ public class Main extends NativeActivity implements Choreographer.FrameCallback
   {
     super.onActivityResult(requestCode, resultCode, resultData);
     _onActivityResult(requestCode, resultCode, resultData);
+  }
+
+  @Override
+  public void onStop()
+  {
+    Atualizador.naTela(false);
+    super.onStop();
   }
 
   @Override

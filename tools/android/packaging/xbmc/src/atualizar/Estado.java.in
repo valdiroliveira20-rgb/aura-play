@@ -1,0 +1,134 @@
+package @APP_PACKAGE@.atualizar;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.PackageInstaller;
+
+/** O que o Aura Play lembra entre uma abertura e outra sobre a versao nova. */
+final class Estado
+{
+  private static final String CODIGO = "codigo";
+  private static final String DESDE = "desde";
+  private static final String SESSAO = "sessao";
+  private static final String FEITO = "feito";
+  private static final String PRONTA = "pronta";
+  private static final String PEDIR = "pedir";
+  private static final String ADIADO = "adiado";
+
+  private final Context mContexto;
+  private final SharedPreferences mDados;
+
+  Estado(Context contexto)
+  {
+    mContexto = contexto.getApplicationContext();
+    mDados = mContexto.getSharedPreferences("atualizacao", Context.MODE_PRIVATE);
+  }
+
+  /** Versao nova encontrada. Se mudou desde a ultima vez, o download anterior nao serve mais. */
+  void encontrou(long codigo)
+  {
+    if (codigo == mDados.getLong(CODIGO, 0))
+      return;
+    descartar();
+    mDados.edit().clear().putLong(CODIGO, codigo).putLong(DESDE, System.currentTimeMillis()).commit();
+  }
+
+  long codigo()
+  {
+    return mDados.getLong(CODIGO, 0);
+  }
+
+  long idade()
+  {
+    // Relogio que andou para tras (comum em TV sem internet ao ligar) conta como recente.
+    return Math.max(0, System.currentTimeMillis() - mDados.getLong(DESDE, Long.MAX_VALUE));
+  }
+
+  /** Sessao de instalacao ainda valida, ou -1. O Android descarta sozinho as que ficam dias paradas. */
+  int sessao()
+  {
+    int id = mDados.getInt(SESSAO, -1);
+    if (id == -1)
+      return -1;
+    PackageInstaller.SessionInfo info = instalador().getSessionInfo(id);
+    if (info != null && mContexto.getPackageName().equals(info.getInstallerPackageName()))
+      return id;
+    esquecerDownload();
+    return -1;
+  }
+
+  long feito()
+  {
+    return mDados.getLong(FEITO, 0);
+  }
+
+  void guardar(int sessao, long feito)
+  {
+    mDados.edit().putInt(SESSAO, sessao).putLong(FEITO, feito).commit();
+  }
+
+  boolean pronta()
+  {
+    return mDados.getBoolean(PRONTA, false) && sessao() != -1;
+  }
+
+  void marcarPronta()
+  {
+    mDados.edit().putBoolean(PRONTA, true).commit();
+  }
+
+  boolean pedir()
+  {
+    return mDados.getBoolean(PEDIR, false);
+  }
+
+  void marcarPedir()
+  {
+    mDados.edit().putBoolean(PEDIR, true).commit();
+  }
+
+  boolean adiado()
+  {
+    long ate = mDados.getLong(ADIADO, 0);
+    long falta = ate - System.currentTimeMillis();
+    return falta > 0 && falta <= Atualizador.DIA;
+  }
+
+  void adiar()
+  {
+    mDados.edit().putLong(ADIADO, System.currentTimeMillis() + Atualizador.DIA).commit();
+  }
+
+  void descartar()
+  {
+    int id = sessao();
+    if (id != -1)
+    {
+      try
+      {
+        instalador().abandonSession(id);
+      }
+      catch (RuntimeException e)
+      {
+        // Ja encerrada pelo Android.
+      }
+    }
+    esquecerDownload();
+  }
+
+  void limpar()
+  {
+    descartar();
+    mDados.edit().clear().commit();
+  }
+
+  private void esquecerDownload()
+  {
+    mDados.edit().remove(SESSAO).remove(FEITO).remove(PRONTA).commit();
+  }
+
+  private PackageInstaller instalador()
+  {
+    return mContexto.getPackageManager().getPackageInstaller();
+  }
+}

@@ -1,7 +1,9 @@
-package app.auraplay.instalador;
+package @APP_PACKAGE@.atualizar;
 
 import android.content.Context;
 import android.os.Build;
+
+import @APP_PACKAGE@.R;
 
 import org.json.JSONException;
 import org.json.JSONObject;

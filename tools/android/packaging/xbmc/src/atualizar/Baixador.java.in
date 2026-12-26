@@ -1,7 +1,8 @@
-package app.auraplay.instalador;
+package @APP_PACKAGE@.atualizar;
 
 import android.content.Context;
 import android.content.pm.PackageInstaller;
+import android.os.Build;
 import android.os.SystemClock;
 
 import java.io.IOException;
@@ -29,20 +30,32 @@ final class Baixador extends Thread
   }
 
   private static final int TENTATIVAS = 12;
+  private static final long PASSO = 4 * 1024 * 1024;
+  private static final String ARQUIVO = "AuraPlay.apk";
 
   private final Context mContexto;
   private final Versao mVersao;
   private final Ouvinte mOuvinte;
+  /** Quando existe, o download interrompido continua mesmo depois de o aplicativo fechar. */
+  private final Estado mEstado;
+  private volatile boolean mCompleto;
   private volatile boolean mCancelado;
   private volatile HttpURLConnection mConexao;
   private long mFeito;
+  private int mSessao;
 
-  Baixador(Context contexto, Versao versao, Ouvinte ouvinte)
+  Baixador(Context contexto, Versao versao, Ouvinte ouvinte, Estado estado)
   {
     super("download");
     mContexto = contexto.getApplicationContext();
     mVersao = versao;
     mOuvinte = ouvinte;
+    mEstado = estado;
+  }
+
+  boolean completo()
+  {
+    return mCompleto;
   }
 
   void cancelar()
@@ -57,24 +70,63 @@ final class Baixador extends Thread
   @Override
   public void run()
   {
+    if (mEstado == null)
+    {
+      baixar();
+      return;
+    }
+    // A tela e a busca em segundo plano usam a mesma area: uma de cada vez.
+    synchronized (Baixador.class)
+    {
+      if (mCancelado)
+        return;
+      if (mEstado.codigo() == mVersao.codigo && mEstado.pronta())
+      {
+        mCompleto = true;
+        if (mOuvinte != null)
+          mOuvinte.conferido(mEstado.sessao());
+        return;
+      }
+      baixar();
+    }
+  }
+
+  private void baixar()
+  {
     PackageInstaller instalador = mContexto.getPackageManager().getPackageInstaller();
-    int id = -1;
+    int id = mEstado == null ? -1 : mEstado.sessao();
     Falha falha = null;
     try
     {
-      PackageInstaller.SessionParams p = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
-      p.setAppPackageName(Principal.APLICATIVO);
-      p.setSize(mVersao.tamanho);
-      id = instalador.createSession(p);
-      try (PackageInstaller.Session sessao = instalador.openSession(id);
-          OutputStream saida = sessao.openWrite("AuraPlay.apk", 0, mVersao.tamanho))
+      MessageDigest soma = MessageDigest.getInstance("SHA-256");
+      if (id != -1 && !retomar(instalador, id, soma))
       {
-        MessageDigest soma = MessageDigest.getInstance("SHA-256");
-        falha = receber(saida, soma);
-        if (falha == null && !mVersao.sha256.equalsIgnoreCase(hex(soma.digest())))
+        mEstado.descartar();
+        id = -1;
+        soma.reset();
+        mFeito = 0;
+      }
+      if (id == -1)
+      {
+        PackageInstaller.SessionParams p = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+        p.setAppPackageName(Principal.APLICATIVO);
+        p.setSize(mVersao.tamanho);
+        if (Build.VERSION.SDK_INT >= 31)
+          p.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
+        id = instalador.createSession(p);
+        if (mEstado != null)
+          mEstado.guardar(id, 0);
+      }
+      try (PackageInstaller.Session sessao = instalador.openSession(id);
+          OutputStream saida = sessao.openWrite(ARQUIVO, mFeito, mVersao.tamanho))
+      {
+        mSessao = id;
+        falha = receber(sessao, saida, soma);
+        if (falha == null && !mCancelado && !mVersao.sha256.equalsIgnoreCase(hex(soma.digest())))
           falha = Falha.ARQUIVO;
-        if (falha == null)
-          sessao.fsync(saida);
+        sessao.fsync(saida);
+        if (mEstado != null)
+          mEstado.guardar(id, mFeito);
       }
     }
     catch (IOException | RuntimeException e)
@@ -89,20 +141,54 @@ final class Baixador extends Thread
 
     if (mCancelado || falha != null)
     {
-      if (id != -1)
+      // Queda de internet guarda o que ja veio; arquivo errado ou falta de espaco, nao.
+      if (mEstado != null && !mCancelado && falha != Falha.INTERNET)
+        mEstado.descartar();
+      else if (mEstado == null && id != -1)
         descartar(instalador, id);
-      if (!mCancelado)
+      if (!mCancelado && mOuvinte != null)
         mOuvinte.falhou(falha);
       return;
     }
-    mOuvinte.conferido(id);
+    if (mEstado != null)
+      mEstado.marcarPronta();
+    mCompleto = true;
+    if (mOuvinte != null)
+      mOuvinte.conferido(id);
+  }
+
+  /** Refaz a conferencia do pedaco ja baixado. */
+  private boolean retomar(PackageInstaller instalador, int id, MessageDigest soma)
+  {
+    long falta = mEstado.feito();
+    if (falta <= 0 || falta > mVersao.tamanho)
+      return falta == 0;
+    try (PackageInstaller.Session sessao = instalador.openSession(id); InputStream entrada = sessao.openRead(ARQUIVO))
+    {
+      byte[] b = new byte[65536];
+      while (falta > 0 && !mCancelado)
+      {
+        int n = entrada.read(b, 0, (int) Math.min(b.length, falta));
+        if (n <= 0)
+          return false;
+        soma.update(b, 0, n);
+        falta -= n;
+      }
+      mFeito = mEstado.feito();
+      return true;
+    }
+    catch (IOException | RuntimeException e)
+    {
+      return false;
+    }
   }
 
   /** Devolve null quando o arquivo veio inteiro. Lanca IOException so se a gravacao falhar. */
-  private Falha receber(OutputStream saida, MessageDigest soma) throws IOException
+  private Falha receber(PackageInstaller.Session sessao, OutputStream saida, MessageDigest soma) throws IOException
   {
     byte[] b = new byte[65536];
     long avisado = 0;
+    long guardado = mFeito;
     int seguidas = 0;
     while (mFeito < mVersao.tamanho && !mCancelado)
     {
@@ -132,11 +218,17 @@ final class Baixador extends Thread
           gravar(saida, b, inicio, util);
           soma.update(b, inicio, util);
           mFeito += util;
+          if (mEstado != null && mFeito - guardado > PASSO)
+          {
+            guardado = mFeito;
+            sessao.fsync(saida);
+            mEstado.guardar(mSessao, mFeito);
+          }
           long agora = SystemClock.elapsedRealtime();
           if (agora - avisado > 200)
           {
             avisado = agora;
-            mOuvinte.andamento(mFeito, false);
+            avisar(mFeito, false);
           }
         }
       }
@@ -160,11 +252,17 @@ final class Baixador extends Thread
       seguidas = mFeito > antes ? 1 : seguidas + 1;
       if (seguidas > TENTATIVAS)
         return Falha.INTERNET;
-      mOuvinte.andamento(mFeito, true);
+      avisar(mFeito, true);
       SystemClock.sleep(mCancelado ? 0 : Math.min(15000, 1000L * seguidas));
     }
-    mOuvinte.andamento(mFeito, false);
+    avisar(mFeito, false);
     return null;
+  }
+
+  private void avisar(long feito, boolean semInternet)
+  {
+    if (mOuvinte != null)
+      mOuvinte.andamento(feito, semInternet);
   }
 
   private static final class Gravacao extends IOException
@@ -193,7 +291,7 @@ final class Baixador extends Thread
     {
       instalador.abandonSession(id);
     }
-    catch (SecurityException e)
+    catch (RuntimeException e)
     {
       // Ja encerrada pelo Android.
     }

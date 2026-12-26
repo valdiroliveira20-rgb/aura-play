@@ -117,6 +117,9 @@ for nome, l, v in versoes:
 assert k.EndUpdateResourceW(u, False), ctypes.get_last_error()
 
 csc = r"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-subprocess.run([csc, "/nologo", "/target:winexe", "/codepage:65001", f"/out:{saida / 'Radio.exe'}",
-                f"/win32icon:{projeto / 'tools/windows/packaging/media/application.ico'}", str(aqui / "windows/Radio.cs")], check=True)
+icone = f"/win32icon:{projeto / 'tools/windows/packaging/media/application.ico'}"
+for programa in ("Radio", "Atualizador"):
+    subprocess.run([csc, "/nologo", "/target:winexe", "/codepage:65001", f"/out:{saida / (programa + '.exe')}", icone,
+                    "/r:System.Web.Extensions.dll", "/r:System.IO.Compression.dll", "/r:System.IO.Compression.FileSystem.dll",
+                    str(aqui / f"windows/{programa}.cs")], check=True)
 print("pronto:", saida)

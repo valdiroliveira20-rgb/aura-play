@@ -5,4 +5,7 @@
     <string name="search_hint">Aura Play</string>
 
     <string name="suggestion_channel">Suggestions</string>
+
+    <!-- Lista das versoes publicadas: mudou la, todos os aparelhos se atualizam. -->
+    <string name="lista" translatable="false">https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/instalador.json</string>
 </resources>
