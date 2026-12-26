@@ -28,10 +28,10 @@ ALCA = int(sys.argv[1]) if len(sys.argv) > 1 else -1
 PASTA = xbmcvfs.translatePath(ADDON.getAddonInfo("profile"))
 ARQUIVO = os.path.join(PASTA, "links.json")
 MEDIA = os.path.join(xbmcvfs.translatePath(ADDON.getAddonInfo("path")), "resources", "media")
-ICONES = {"adicionar": "adicionar.png", "video": "DefaultVideo.png", "hls": "DefaultPVRChannels.png",
-          "dash": "DefaultPVRChannels.png", "audio": "DefaultAudio.png", "imagem": "DefaultPicture.png",
+ICONES = {"adicionar": "adicionar.png", "video": "video.png", "hls": "DefaultPVRChannels.png",
+          "dash": "DefaultPVRChannels.png", "audio": "DefaultMusicSongs.png", "imagem": "DefaultPicture.png",
           "lista": "DefaultPVRChannels.png", "podcast": "DefaultMusicSongs.png", "pasta": "DefaultFolder.png",
-          "pagina": "DefaultNetwork.png"}
+          "pagina": "pagina.png"}
 TIPOS = {"video": "Vídeo", "hls": "Transmissão", "dash": "Transmissão", "audio": "Áudio", "imagem": "Imagem",
          "lista": "Lista de canais", "podcast": "Podcast", "pasta": "Pasta", "pagina": "Página"}
 AMOSTRA = 256 * 1024
@@ -155,7 +155,7 @@ def endereco(**p):
 
 
 def icone(tipo):
-    nome = ICONES.get(tipo, "DefaultVideo.png")
+    nome = ICONES.get(tipo, "video.png")
     return nome if nome.startswith("Default") else os.path.join(MEDIA, nome)
 
 
