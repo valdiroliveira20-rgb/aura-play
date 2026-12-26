@@ -19,7 +19,7 @@ Para publicar o instalador, marque **Publicar**. Isso exige a chave definitiva d
 
 Todo Aura Play instalado consulta `auraplay/instalador.json` na `main`, baixa a versão nova em segundo plano e confere o arquivo. No Android 12 ou mais novo ela entra sozinha com o aparelho parado; nos anteriores o Android pede uma confirmação ao abrir. No Windows ela entra quando o Aura Play é fechado.
 
-Para lançar uma versão: aumente `version.txt`, rode **Aura Play para Android**, gere o pacote do PC com `auraplay/empacotar_windows.py`, use `auraplay/publicar.py` e envie a lista para a `main`. O teste **Atualizacao automatica** confere a troca em aparelhos emulados.
+Para lançar uma versão: aumente `version.txt`, rode **Aura Play para Android**, depois **Pastas https** com o número da montagem e **Publicar**, que só segue se o teste passou, cria a versão e avisa os aparelhos. No PC, gere o pacote com `auraplay/empacotar_windows.py`, envie com `auraplay/publicar.py windows` e mande a lista para a `main`. O teste **Atualizacao automatica** confere a troca em aparelhos emulados.
 
 ## Onde mudar
 

@@ -5,30 +5,36 @@ on:
     inputs:
       montagem: { description: "Numero da montagem do Aura Play para Android", required: true }
       instalador: { description: "Numero da montagem do Instalador pequeno", required: true }
+      teste: { description: "Numero do teste das pastas https desta montagem", required: true }
       codigo: { description: "Codigo da versao (ex.: 2103001)", required: true }
       etiqueta: { description: "Etiqueta (ex.: v21.3.1)", required: true }
 
 permissions:
   contents: write
-  actions: read
+  actions: write
 
 concurrency: publicar
 
 jobs:
   publicar:
     runs-on: ubuntu-22.04
-    timeout-minutes: 15
+    timeout-minutes: 45
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       MONTAGEM: ${{ inputs.montagem }}
       INSTALADOR: ${{ inputs.instalador }}
+      TESTE: ${{ inputs.teste }}
       CODIGO: ${{ inputs.codigo }}
       ETIQUETA: ${{ inputs.etiqueta }}
       # Impressao da assinatura definitiva: outra faria os aparelhos recusarem a atualizacao.
       ASSINATURA: 0b649932f0cb99b093940aef70bcaa943f9b9671f82e5a9754ed49f07d85ad9b
     steps:
       - uses: actions/checkout@v7
+      - name: So publica se o teste passou
+        run: |
+          gh run watch "$TESTE" -i 15 >/dev/null || true
+          test "$(gh run view "$TESTE" --json conclusion,workflowName -q '.workflowName+" "+.conclusion')" = "Pastas https success"
       - run: |
           gh run download "$MONTAGEM" -n AuraPlay --dir apk
           gh run download "$INSTALADOR" -n AuraPlay-Instalador --dir inst
@@ -42,6 +48,17 @@ jobs:
           cp inst/AuraPlay-Instalador.apk AuraPlay.apk
           gh release view instalador >/dev/null 2>&1 || gh release create instalador --latest=false --target main --title "Instalador do Aura Play" --notes "Reconhece o aparelho e baixa o Aura Play certo para ele. Celular, TV Box, TV com Android e Fire TV Stick com Android."
           gh release upload instalador AuraPlay.apk inst/AuraPlay-Instalador.apk --clobber
+      - name: Avisar os aparelhos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add auraplay/instalador.json
+          git commit -m "Lista: Aura Play $CODIGO para Android"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:refs/heads/main
+          # um envio feito daqui nao dispara os testes sozinho
+          gh workflow run atualizacao.yml --ref main
+          gh workflow run tv-stick.yml --ref main
       - uses: actions/upload-artifact@v7
         with:
           name: lista
