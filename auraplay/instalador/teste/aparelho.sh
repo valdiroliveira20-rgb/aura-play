@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Testa o instalador num aparelho Android de verdade (emulado): toca nos botoes como uma pessoa.
-# uso: aparelho.sh <instalador.apk> <completo|abre|antiga>
+# uso: aparelho.sh <instalador.apk> <completo|abre|antiga|espaco>
+# espaco: TV Stick cheio; o instalador diz quanto falta e segue depois de liberar.
 # antiga: o aparelho ja tem uma versao com outra assinatura, que precisa sair antes.
 set -uo pipefail
 apk=$1; modo=$2;
@@ -16,6 +17,20 @@ adb logcat -c
 adb shell am start -W -n app.auraplay.instalador/.atualizar.Principal
 if [ "$modo" = abre ]; then   # Android antigo: prova o https; o processador emulado nao e ARM.
   espera 60 "Instalar|Aparelho não compatível"; foto antigo; exit 0
+fi
+if [ "$modo" = espaco ]; then
+  livre(){ adb shell df -k /data | tail -1 | awk '{print int($4/1024)}'; }
+  enche(){ adb shell fallocate -l $(( ($(livre) - $1) * 1024 * 1024 )) /data/local/tmp/cheio; echo "livre: $(livre) MB"; }
+  adb root; sleep 5; adb wait-for-device; enche 550
+  adb shell appops set app.auraplay.instalador REQUEST_INSTALL_PACKAGES allow
+  adb shell am start -W -n app.auraplay.instalador/.atualizar.Principal
+  espera 60 "Instalar"; toca "Instalar"
+  espera 20 "Pouco espaço livre"; foto 1-pouco-espaco; arvore | grep -oE 'text="Libere mais [0-9]+ MB'
+  pede=$(arvore | grep -oE 'Libere mais [0-9]+' | grep -oE '[0-9]+')
+  # Libera exatamente o que a tela pediu: tem que bastar.
+  adb shell rm /data/local/tmp/cheio; enche $((550 + pede)); toca "Verificar de novo"
+  espera 400 "Do you want.*"; toca "Install|Update"
+  espera 240 "Aura Play instalado"; foto 2-instalado; echo "livre: $(livre) MB"; exit 0
 fi
 if [ "$modo" = antiga ]; then
   adb shell appops set app.auraplay.instalador REQUEST_INSTALL_PACKAGES allow

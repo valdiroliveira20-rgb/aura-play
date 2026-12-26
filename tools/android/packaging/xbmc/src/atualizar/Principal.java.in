@@ -22,10 +22,8 @@ import android.graphics.drawable.StateListDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.StatFs;
 import android.os.SystemClock;
 import android.provider.Settings;
 import android.view.Gravity;
@@ -238,11 +236,15 @@ public class Principal extends Activity
 
   private void comecar()
   {
-    long livre = new StatFs(Environment.getDataDirectory().getPath()).getAvailableBytes();
-    if (livre < mVersao.espaco)
+    long falta = mVersao.espaco - Atualizador.espacoUtil(this);
+    // Pedaco que ja foi baixado nao precisa de espaco de novo.
+    if (mProprio && mEstado.sessao() != -1)
+      falta -= mEstado.feito();
+    if (falta > 0)
     {
-      mostrar("Pouco espaço livre", "O aparelho tem " + mega(livre) + " livres e o Aura Play precisa de cerca de "
-          + mega(mVersao.espaco) + ". Remova aplicativos que não usa e volte aqui.", null, Integer.MIN_VALUE);
+      mostrar("Pouco espaço livre", "Libere mais " + mega(arredonda(falta)) + " para instalar o Aura Play. "
+          + "O Android guarda uma parte do espaço só para ele, por isso o livre que aparece nos ajustes não basta. "
+          + "Remova aplicativos que não usa e volte aqui.", null, Integer.MIN_VALUE);
       botoes("Verificar de novo", this::comecar, "Liberar espaço",
           () -> abrirAjuste(new Intent(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS)));
       return;
@@ -555,6 +557,12 @@ public class Principal extends Activity
       if (!isFinishing() && !isDestroyed())
         acao.run();
     });
+  }
+
+  /** Para cima, de 10 em 10 MB, com folga para o que muda enquanto a pessoa libera. */
+  private static long arredonda(long bytes)
+  {
+    return (bytes / 10000000 + 2) * 10000000;
   }
 
   private static String mega(long bytes)

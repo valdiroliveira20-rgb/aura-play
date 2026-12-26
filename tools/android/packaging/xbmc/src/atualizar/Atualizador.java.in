@@ -17,6 +17,7 @@ import android.net.ConnectivityManager;
 import android.os.Build;
 import android.os.Environment;
 import android.os.StatFs;
+import android.os.storage.StorageManager;
 import android.util.Log;
 
 import org.json.JSONException;
@@ -128,6 +129,28 @@ public class Atualizador extends JobService
     return Build.VERSION.SDK_INT < 26 || contexto.getPackageManager().canRequestPackageInstalls();
   }
 
+  /**
+   * Espaco que o Android aceita usar para instalar. E menos que o "livre" dos ajustes: ele guarda uma reserva de
+   * 5% (no maximo 500 MB) e recusa a instalacao que encostar nela. Em TV Stick essa e a falha mais comum.
+   */
+  static long espacoUtil(Context contexto)
+  {
+    if (Build.VERSION.SDK_INT >= 26)
+    {
+      try
+      {
+        // Ja conta o que o Android consegue liberar sozinho dos arquivos temporarios.
+        return contexto.getSystemService(StorageManager.class).getAllocatableBytes(StorageManager.UUID_DEFAULT);
+      }
+      catch (IOException | RuntimeException e)
+      {
+        Log.w(TAG, "espaco", e);
+      }
+    }
+    StatFs disco = new StatFs(Environment.getDataDirectory().getPath());
+    return Math.max(0, disco.getAvailableBytes() - Math.min(disco.getTotalBytes() / 20, 500L * 1024 * 1024));
+  }
+
   static boolean silencioso(Context contexto)
   {
     return Build.VERSION.SDK_INT >= 31 && podeInstalar(contexto);
@@ -214,7 +237,7 @@ public class Atualizador extends JobService
     {
       ConnectivityManager rede = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
       if (!podeInstalar(this) || rede.isActiveNetworkMetered()
-          || new StatFs(Environment.getDataDirectory().getPath()).getAvailableBytes() < versao.espaco)
+          || espacoUtil(this) < versao.espaco)
       {
         Log.i(TAG, "download adiado: permissao, internet movel ou espaco");
         return true;
