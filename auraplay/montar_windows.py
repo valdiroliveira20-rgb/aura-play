@@ -30,7 +30,10 @@ for a in (projeto / "addons").iterdir():
 shutil.copytree(projeto / "addons/skin.estuary/media/aura", saida / "addons/skin.estuary/media/aura", dirs_exist_ok=True)
 for nome in ("addon-manifest.xml", "settings/settings.xml"):
     shutil.copy2(projeto / "system" / nome, saida / "system" / nome)
-shutil.copy2(aqui / "windows/atualizar_pc.py", saida / "system/atualizar_pc.py")
+# So no computador: no Android quem atualiza e o proprio aplicativo.
+shutil.copytree(aqui / "windows/service.auraplay.atualizador", saida / "addons/service.auraplay.atualizador")
+manifesto = saida / "system/addon-manifest.xml"
+manifesto.write_text(manifesto.read_text(encoding="utf-8").replace("</addons>", "  <addon>service.auraplay.atualizador</addon>\n</addons>"), encoding="utf-8")
 shutil.copytree(projeto / "media", saida / "media", dirs_exist_ok=True)
 shutil.copy2(projeto / "privacy-policy.txt", saida / "privacy-policy.txt")
 shutil.copy2(projeto / "LICENSE.md", saida / "LICENSE.md")

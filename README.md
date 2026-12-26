@@ -34,7 +34,7 @@ Para lançar uma versão: aumente `version.txt`, rode **Aura Play para Android**
 | Cores | `addons/skin.estuary/colors/defaults.xml` |
 | Nome e versão | `version.txt` |
 | Instalador e atualização no Android | `tools/android/packaging/xbmc/src/atualizar` e `auraplay/instalador` |
-| Atualização no Windows | `auraplay/windows/atualizar_pc.py` |
+| Atualização no Windows | `auraplay/windows/service.auraplay.atualizador` |
 | Links | `addons/plugin.video.auraplay.links` |
 | Receita do instalador | `.github/workflows/android.yml` |
 

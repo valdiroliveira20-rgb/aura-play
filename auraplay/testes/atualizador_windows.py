@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 aqui = pathlib.Path(__file__).resolve().parent.parent
 base, assinatura = pathlib.Path(sys.argv[1]).resolve(), sys.argv[2]
 base.mkdir(parents=True)
-sys.path.insert(0, str(aqui / "windows"))
+sys.path.insert(0, str(aqui / "windows/service.auraplay.atualizador"))
 from atualizar_pc import Atualizador
 
 cortes = {}
@@ -66,7 +66,7 @@ def monta(caso):
     for p in (d, n):
         (p / "addons/um").mkdir(parents=True)
         (p / "AuraPlay.exe").write_bytes(b"programa" * 20000)
-        (p / "system").mkdir(); (p / "system/atualizar_pc.py").write_text("x")
+        (p / "addons/service.auraplay.atualizador").mkdir(); (p / "addons/service.auraplay.atualizador/addon.xml").write_text("x")
         (p / "addons/um/igual.txt").write_text("igual")
         (p / "grande.bin").write_bytes(os.urandom(600000))
     (d / "addons/um/muda.txt").write_text("velho"); (n / "addons/um/muda.txt").write_text("novo")

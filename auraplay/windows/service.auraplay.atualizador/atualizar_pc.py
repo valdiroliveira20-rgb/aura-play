@@ -274,14 +274,8 @@ def principal():
     import ssl
 
     import xbmc
-    import xbmcgui
     import xbmcvfs
 
-    # A tela inicial chama a cada visita: um so por vez.
-    janela = xbmcgui.Window(10000)
-    if janela.getProperty("auraplay.atualizador"):
-        return
-    janela.setProperty("auraplay.atualizador", "1")
     monitor = xbmc.Monitor()
     certificados = ssl.create_default_context(cafile=xbmcvfs.translatePath("special://xbmc/system/certs/cacert.pem"))
     # O endereco alternativo e so para teste: a assinatura continua sendo exigida.

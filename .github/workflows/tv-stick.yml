@@ -28,17 +28,26 @@ jobs:
           BT=$(ls -d /usr/local/lib/android/sdk/build-tools/3[4-6]* | sort -V | tail -1)
           for f in publicado novo32; do echo "== $f"; "$BT/apksigner" verify -v --min-sdk-version 21 $f.apk | head -8; "$BT/zipalign" -c -p 4 $f.apk && echo alinhado
             "$BT/aapt2" dump badging $f.apk | grep -E "^package|sdkVersion|uses-feature|native"; "$BT/aapt2" dump xmltree --file AndroidManifest.xml $f.apk | grep -E "extractNativeLibs|debuggable|testOnly" || true; done
-          cat > t.sh <<'S'
-          adb shell getprop ro.product.cpu.abilist; adb shell df /data | tail -1
+          # Copia sem as pecas do processador: prova leitura, permissoes, recursos e assinatura em qualquer Android.
+          export SENHA=teste-local
+          keytool -genkeypair -keystore k.jks -storetype PKCS12 -alias t -dname "CN=t" -storepass "$SENHA" -keyalg RSA -keysize 2048 -validity 10000
           for f in publicado novo32; do
-            echo "=== $f"; adb install --abi armeabi-v7a $f.apk 2>&1 | tail -3 || true
-            adb shell dumpsys package app.auraplay.tv | grep -E "primaryCpuAbi|versionCode" || true
-            adb shell du -sh /data/app 2>/dev/null || true
-            if adb shell pm path app.auraplay.tv | grep -q package; then
-              for p in RECORD_AUDIO WRITE_EXTERNAL_STORAGE READ_EXTERNAL_STORAGE; do adb shell pm grant app.auraplay.tv android.permission.$p; done
-              adb logcat -c; adb shell am start -W -n app.auraplay.tv/.Splash; sleep 90; adb exec-out screencap -p > $f.png; adb shell pidof app.auraplay.tv && echo ABERTO || adb logcat -d | grep -E "AndroidRuntime|DEBUG|auraplay" | tail -40
-              adb uninstall app.auraplay.tv
-            fi
+            cp $f.apk s.apk; zip -qd s.apk 'lib/*' 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/MANIFEST.MF'
+            "$BT/zipalign" -p -f 4 s.apk $f-semlib.apk; "$BT/apksigner" sign --ks k.jks --ks-key-alias t --ks-pass env:SENHA --min-sdk-version 21 $f-semlib.apk
+          done
+          cat > t.sh <<'S'
+          for f in publicado novo32; do
+            echo "=== leitura $f"; adb install $f-semlib.apk 2>&1 | grep -E "Success|Failure|INSTALL" ; adb uninstall app.auraplay.tv
+          done
+          [ "$1" = 30 ] || exit 0
+          total=$(adb shell df -k /data | tail -1 | awk '{print $2}'); echo "=== espaco total $((total/1024)) MB"
+          adb root; sleep 5; adb wait-for-device
+          for livre in 900 700 550 450 350 250; do
+            tem=$(adb shell df -k /data | tail -1 | awk '{print $4}'); adb shell fallocate -l $(( (tem - livre*1024) * 1024 )) /data/local/tmp/cheio
+            adb push novo32.apk /data/local/tmp/a.apk >/dev/null 2>&1; echo "=== livre $livre MB (com o arquivo ja baixado: $(adb shell df -k /data | tail -1 | awk '{print int($4/1024)}'))"
+            adb shell pm install --abi armeabi-v7a /data/local/tmp/a.apk 2>&1 | grep -oE "Success|INSTALL[A-Z_]+.*|.*not enough.*|.*space.*" | cut -c1-160
+            echo "    depois: $(adb shell df -k /data | tail -1 | awk '{print int($4/1024)}') MB"
+            adb shell pm uninstall app.auraplay.tv >/dev/null 2>&1; adb shell rm -f /data/local/tmp/cheio /data/local/tmp/a.apk; sleep 3
           done
           S
       - run: |
@@ -52,7 +61,7 @@ jobs:
           disk-size: 6000M
           ram-size: 2048M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: bash t.sh
+          script: bash t.sh ${{ matrix.api }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
