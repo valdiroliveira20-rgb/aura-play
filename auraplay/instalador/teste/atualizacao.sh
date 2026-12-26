@@ -22,7 +22,7 @@ echo "instalada: $(versao)"
 adb logcat -c
 adb shell am start -W -n $app/.Splash
 # Ao abrir, ele mesmo marca a busca; ela roda em ate meio minuto depois de a tela inicial subir.
-aguarda 200 "versao nova: $novo"; foto 1-aberto
+aguarda 420 "versao nova: $novo"; foto 1-aberto
 
 if [ "$modo" = permissao ]; then
   adb shell am force-stop $app; adb shell am start -W -n $app/.Splash
@@ -35,8 +35,14 @@ fi
 
 aguarda 400 "pronta para instalar"
 if [ "$modo" = sozinho ]; then   # Android 12 ou mais novo: ninguem toca em nada
-  adb shell input keyevent HOME; sleep 5
-  adb shell cmd jobscheduler run -f $app 731003
+  # Com o Aura Play na tela ele adia a troca; no emulado, abrir e sair da tela leva mais de um minuto.
+  sleep 60; adb shell input keyevent HOME; sleep 20
+  for i in $(seq 12); do
+    adb shell cmd jobscheduler run -f $app 731003; sleep 20
+    diz | grep -q "instalando a versao" && break
+    adb shell dumpsys activity activities | grep -E "app.auraplay.tv/.Main.*|mState=|ResumedActivity" | head -4
+    adb shell dumpsys audio | grep -iE "auraplay|state:started" | head -3
+  done
   trocou 200; aguarda 60 "atualizado para $novo"
 else
   adb shell am force-stop $app; adb shell am start -W -n $app/.Splash

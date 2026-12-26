@@ -14,5 +14,12 @@
       "sha256": "2da355f49b893297014727368c9498028146d404b97bb45c11407f5adaf1d34d",
       "espaco": 350000000
     }
+  },
+  "windows": {
+    "codigo": 2103001,
+    "endereco": "https://github.com/valdiroliveira20-rgb/aura-play/releases/download/v21.3.1/AuraPlay-PC.zip",
+    "tamanho": 67363575,
+    "sha256": "8e9f4e7b526a1c64bc08a57cebadd9a7ad230ab585f9c52dcc9c5872a1973147",
+    "assinatura": "Xu9IuA7gJab+WJi3nOkxwLoWvbCrwVWF2kcrt8HD0wEs8t/9x1Ahq8uDJdpLZtzqe6NZGXYBcSChx0U7Kz0JtDQzDHqpgoQJL03HYoHX6NP5Xe9Fs289Sml/o52S9wyFUd/Vn10iWuqzL0fKQntDvW4+9RRL7d9yDgMXCOLiYvIXW+wwGI+4quXMH5sVEHa49Zur0H+Mt++QjzTxf5z3NLyxKdBdcSTWyFMC6iSoTTbkI4sZldqdR6plu6y/rK6AXygtXNHWEZDIABxHKTXoZyh9rTecOugL88IsUH+bp1JImEYYqWmqpYbBmsIkNMkclf/EvVTpDKGH/IO5LyVvpg=="
   }
 }
