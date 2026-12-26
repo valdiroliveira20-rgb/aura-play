@@ -6,22 +6,19 @@ import http.server
 import json
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import threading
 import time
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 aqui = pathlib.Path(__file__).resolve().parent.parent
 base, assinatura = pathlib.Path(sys.argv[1]).resolve(), sys.argv[2]
 base.mkdir(parents=True)
-CSC = r"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-REFS = [f"/r:System.{n}.dll" for n in ("Web.Extensions", "IO.Compression", "IO.Compression.FileSystem")]
-upd = base / "Atualizador.exe"
-subprocess.run([CSC, "/nologo", "/target:winexe", "/codepage:65001", f"/out:{upd}", *REFS, str(aqui / "windows/Atualizador.cs")], check=True)
-(base / "p.cs").write_text("class P{static void Main(){System.Threading.Thread.Sleep(9000);}}")
-falso = base / "AuraPlay.exe"
-subprocess.run([CSC, "/nologo", "/target:winexe", f"/out:{falso}", str(base / "p.cs")], check=True)
+sys.path.insert(0, str(aqui / "windows"))
+from atualizar_pc import Atualizador
 
 cortes = {}
 
@@ -68,8 +65,8 @@ def monta(caso):
     d, n = base / caso, base / (caso + "-nova")
     for p in (d, n):
         (p / "addons/um").mkdir(parents=True)
-        (p / "AuraPlay.exe").write_bytes(falso.read_bytes())
-        (p / "Atualizador.exe").write_bytes(upd.read_bytes() + (b"" if p == d else b"novo"))
+        (p / "AuraPlay.exe").write_bytes(b"programa" * 20000)
+        (p / "system").mkdir(); (p / "system/atualizar_pc.py").write_text("x")
         (p / "addons/um/igual.txt").write_text("igual")
         (p / "grande.bin").write_bytes(os.urandom(600000))
     (d / "addons/um/muda.txt").write_text("velho"); (n / "addons/um/muda.txt").write_text("novo")
@@ -86,23 +83,26 @@ def lista(caso, j):
     (base / "srv" / (caso + ".json")).write_text(json.dumps({"windows": j}))
 
 
-def inicia(caso):
-    return subprocess.Popen([str(base / caso / "Atualizador.exe")], env=dict(os.environ, AURA_LISTA=URL + caso + ".json"))
-
-
 def roda(caso):
-    return inicia(caso).wait(50)
+    """Uma sessao inteira: abre, procura, fecha."""
+    a = Atualizador(base / caso, URL + caso + ".json", espera=lambda s: time.sleep(0.05))
+    a.iniciar()
+    try:
+        a.procurar()
+    except Exception as e:
+        a.anotar(f"sem atualizar agora: {e}")
+    a.trocar()
 
 
 def nova(d):
     assert le(d / "versao-auraplay.txt") == "2" and le(d / "addons/um/muda.txt") == "novo" and le(d / "entra.txt") == "novo"
     assert not (d / "sai.txt").exists() and le(d / "portable_data/meu.txt") == "meu" and le(d / "addons/um/igual.txt") == "igual"
-    assert (d / "Atualizador.exe").read_bytes().endswith(b"novo") and not (d / "atualizacao/novo").exists()
+    assert not (d / "atualizacao/novo").exists()
 
 
 def velha(d):
     assert le(d / "versao-auraplay.txt") == "1" and le(d / "addons/um/muda.txt") == "velho" and le(d / "sai.txt") == "velho"
-    assert not (d / "entra.txt").exists() and not (d / "Atualizador.exe").read_bytes().endswith(b"novo")
+    assert not (d / "entra.txt").exists()
 
 
 def normal():
@@ -134,11 +134,12 @@ def travado():
 
 def energia():
     d, j = monta("energia"); lista("energia", j)
-    with open(d / "grande.bin", "rb"):
-        roda("energia")
-    # como se a energia caisse no meio: metade dos arquivos ja trocada
+    a = Atualizador(d, URL + "energia.json"); a.procurar()
+    # como se a energia caisse no meio: um arquivo ja trocado e outro fora do lugar
+    a.marca_trocando.write_text("2")
     os.replace(d / "atualizacao/novo/addons/um/muda.txt", d / "addons/um/muda.txt")
-    roda("energia"); nova(d)
+    (d / "atualizacao/antigo").mkdir(); os.replace(d / "grande.bin", d / "atualizacao/antigo/grande.bin")
+    a.iniciar(); nova(d); assert (d / "grande.bin").stat().st_size == 600000
 
 
 def anotacao_estragada():
@@ -147,30 +148,30 @@ def anotacao_estragada():
     roda("estragada"); nova(d)
 
 
-def aberto_na_troca():
-    d, j = monta("natroca"); lista("natroca", j)
-    with open(d / "grande.bin", "rb"):  # segura a troca o bastante para a pessoa abrir de novo
-        p = inicia("natroca"); time.sleep(3)
-        app = subprocess.Popen([str(d / "AuraPlay.exe")])
-        time.sleep(3); velha(d)
-    app.wait(); p.wait(50); nova(d)
+def programa_aberto():
+    """O AuraPlay.exe e trocado enquanto ainda esta rodando."""
+    d, j = monta("rodando"); lista("rodando", j)
+    os.remove(d / "AuraPlay.exe"); shutil.copy(r"C:\Windows\System32\cmd.exe", d / "AuraPlay.exe")
+    p = subprocess.Popen([str(d / "AuraPlay.exe"), "/k"], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL)
+    time.sleep(1); roda("rodando"); assert p.poll() is None; nova(d); assert (d / "AuraPlay.exe").read_bytes()[:8] == b"programa"
+    p.stdin.close(); p.wait(10); roda("rodando"); assert not (d / "atualizacao/antigo").exists()
 
 
-def aberto():
-    d, j = monta("aberto"); lista("aberto", j)
-    app = subprocess.Popen([str(d / "AuraPlay.exe")])
-    p = inicia("aberto"); time.sleep(2)
-    assert inicia("aberto").wait(5) == 0  # segundo atualizador desiste
-    app.wait(); p.wait(50); 
-    # fechou antes da primeira busca: nada muda e a proxima abertura busca
-    velha(d); roda("aberto"); nova(d)
+def escapa():
+    """Nada pode ser gravado fora da pasta nem nos dados da pessoa."""
+    d, j = monta("escapa"); z = base / "srv/escapa.zip"
+    a = Atualizador(d); a.area.mkdir(); shutil.copy(z, a.pacote)
+    with zipfile.ZipFile(a.pacote, "a") as f:
+        for n in ("../fora.txt", "portable_data/meu.txt", "C:/fora.txt", "a/../../fora.txt"):
+            f.writestr("AuraPlay/" + n, "mau")
+    a._preparar(); assert not [x for x in base.rglob("fora.txt")] and not (a.novo / "portable_data").exists()
 
 
 def servidor_fora():
-    d, j = monta("fora"); lista("fora", dict(j, endereco=URL + "nao-existe.zip")); assert roda("fora") == 0; velha(d)
+    d, j = monta("fora"); lista("fora", dict(j, endereco=URL + "nao-existe.zip")); roda("fora"); velha(d)
 
 
-casos = [anotacao_estragada, aberto_na_troca, normal, corte, assinatura_falsa, defeito, travado, energia, aberto, servidor_fora]
+casos = [anotacao_estragada, programa_aberto, escapa, normal, corte, assinatura_falsa, defeito, travado, energia, servidor_fora]
 ruim = 0
 with ThreadPoolExecutor(5) as t:
     for f, r in [(f, t.submit(f)) for f in casos]:

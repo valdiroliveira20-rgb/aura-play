@@ -30,7 +30,7 @@ for a in (projeto / "addons").iterdir():
 shutil.copytree(projeto / "addons/skin.estuary/media/aura", saida / "addons/skin.estuary/media/aura", dirs_exist_ok=True)
 for nome in ("addon-manifest.xml", "settings/settings.xml"):
     shutil.copy2(projeto / "system" / nome, saida / "system" / nome)
-shutil.copy2(aqui / "windows/abrir_atualizador.py", saida / "system/abrir_atualizador.py")
+shutil.copy2(aqui / "windows/atualizar_pc.py", saida / "system/atualizar_pc.py")
 shutil.copytree(projeto / "media", saida / "media", dirs_exist_ok=True)
 shutil.copy2(projeto / "privacy-policy.txt", saida / "privacy-policy.txt")
 shutil.copy2(projeto / "LICENSE.md", saida / "LICENSE.md")
@@ -118,9 +118,6 @@ for nome, l, v in versoes:
 assert k.EndUpdateResourceW(u, False), ctypes.get_last_error()
 
 csc = r"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-icone = f"/win32icon:{projeto / 'tools/windows/packaging/media/application.ico'}"
-for programa in ("Radio", "Atualizador"):
-    subprocess.run([csc, "/nologo", "/target:winexe", "/codepage:65001", f"/out:{saida / (programa + '.exe')}", icone,
-                    "/r:System.Web.Extensions.dll", "/r:System.IO.Compression.dll", "/r:System.IO.Compression.FileSystem.dll",
-                    str(aqui / f"windows/{programa}.cs")], check=True)
+subprocess.run([csc, "/nologo", "/target:winexe", "/codepage:65001", f"/out:{saida / 'Radio.exe'}",
+                f"/win32icon:{projeto / 'tools/windows/packaging/media/application.ico'}", str(aqui / "windows/Radio.cs")], check=True)
 print("pronto:", saida)

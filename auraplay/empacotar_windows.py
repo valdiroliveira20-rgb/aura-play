@@ -24,7 +24,7 @@ for f in sorted(pasta.rglob("*")):
         arquivos[r.as_posix()] = f
 for nome in ("versao-auraplay.txt", "arquivos-auraplay.txt"):
     arquivos.pop(nome, None)
-assert "AuraPlay.exe" in arquivos and "Atualizador.exe" in arquivos
+assert "AuraPlay.exe" in arquivos and "system/atualizar_pc.py" in arquivos
 
 with zipfile.ZipFile(saida, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     for f in sorted(extras.iterdir()):
