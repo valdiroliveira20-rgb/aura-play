@@ -49,6 +49,7 @@ static class Atualizador
                 return 0;
             try
             {
+                Process.GetCurrentProcess().PriorityClass = ProcessPriorityClass.BelowNormal;
                 Directory.CreateDirectory(area);
                 Trabalhar();
                 return 0;
@@ -66,6 +67,12 @@ static class Atualizador
         Apagar(antigo);
         if (File.Exists(pronta) && long.Parse(File.ReadAllText(pronta)) <= Instalada())
             Limpar();
+        // Ao ligar o computador: instala antes de a pessoa abrir, sem esperar a internet.
+        if (File.Exists(pronta) && !Aberto())
+        {
+            Trocar();
+            return;
+        }
 
         // Enquanto o Aura Play estiver aberto, procura de tempos em tempos; fechado, instala e termina.
         // Sem internet, tenta de novo em 10 minutos.
@@ -98,7 +105,7 @@ static class Atualizador
 
     static void Procurar()
     {
-        ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072 | (SecurityProtocolType)12288;
+        ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072;
         string texto;
         // So para teste: a assinatura continua sendo exigida.
         string lista = Environment.GetEnvironmentVariable("AURA_LISTA") ?? Lista;
