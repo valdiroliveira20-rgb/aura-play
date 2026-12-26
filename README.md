@@ -10,6 +10,17 @@ Central de TV, filmes, rádio e vídeos para celular, TV Box, TV com Android e F
 
 Para publicar o instalador, marque **Publicar**. Isso exige a chave definitiva do aplicativo nos segredos `AURA_CHAVE` e `AURA_SENHA`.
 
+## Instalar
+
+- **Celular, TV Box, TV com Android e Fire TV Stick com Android:** `AuraPlay-Instalador.apk`. Ele reconhece o aparelho e baixa o arquivo certo.
+- **Computador com Windows:** `AuraPlay-PC.zip`.
+
+## Atualização automática
+
+Todo Aura Play instalado consulta `auraplay/instalador.json` na `main`, baixa a versão nova em segundo plano e confere o arquivo. No Android 12 ou mais novo ela entra sozinha com o aparelho parado; nos anteriores o Android pede uma confirmação ao abrir. No Windows ela entra quando o Aura Play é fechado.
+
+Para lançar uma versão: aumente `version.txt`, rode **Aura Play para Android**, gere o pacote do PC com `auraplay/empacotar_windows.py`, use `auraplay/publicar.py` e envie a lista para a `main`. O teste **Atualizacao automatica** confere a troca em aparelhos emulados.
+
 ## Onde mudar
 
 | O quê | Arquivo |
@@ -22,6 +33,9 @@ Para publicar o instalador, marque **Publicar**. Isso exige a chave definitiva d
 | Tela inicial | `addons/skin.estuary/xml/Home.xml` |
 | Cores | `addons/skin.estuary/colors/defaults.xml` |
 | Nome e versão | `version.txt` |
+| Instalador e atualização no Android | `tools/android/packaging/xbmc/src/atualizar` e `auraplay/instalador` |
+| Atualização no Windows | `auraplay/windows/Atualizador.cs` |
+| Links | `addons/plugin.video.auraplay.links` |
 | Receita do instalador | `.github/workflows/android.yml` |
 
 A lista `auraplay/canais.m3u` é lida pela internet: o que mudar nela aparece nos aparelhos ao abrir o app, ou em até uma hora, sem reinstalar.

@@ -1,0 +1,70 @@
+name: Atualizacao automatica
+
+# Toda vez que a lista de versoes muda, prova num aparelho que o Aura Play instalado se atualiza.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["auraplay/instalador.json", "auraplay/instalador/teste/**", ".github/workflows/atualizacao.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atualizacao
+  cancel-in-progress: true
+
+jobs:
+  testar:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 34, modo: sozinho }
+          - { api: 31, modo: sozinho }
+          - { api: 30, modo: confirma }
+          - { api: 30, modo: permissao }
+    steps:
+      - uses: actions/checkout@v7
+      - id: v
+        name: Preparar a versao anterior
+        env:
+          CHAVE_B64: ${{ secrets.AURA_CHAVE }}
+          SENHA: ${{ secrets.AURA_SENHA }}
+        run: |
+          BT=$(ls -d /usr/local/lib/android/sdk/build-tools/3[4-6]* | sort -V | tail -1)
+          le() { python3 -c "import json;d=json.load(open('auraplay/instalador.json'));print($1)"; }
+          codigo=$(le "d['codigo']"); echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
+          curl -sSLf -o novo.apk "$(le "d['pacotes']['arm64-v8a']['endereco']")"
+          echo "$(le "d['pacotes']['arm64-v8a']['sha256']")  novo.apk" | sha256sum -c
+          "$BT/aapt2" dump badging novo.apk | grep -q "versionCode='$codigo'"
+          python3 auraplay/instalador/teste/versao_anterior.py novo.apk solto.apk $((codigo - 1))
+          echo "$CHAVE_B64" | base64 -d > chave.jks
+          "$BT/zipalign" -p -f 4 solto.apk antes.apk
+          "$BT/apksigner" sign --ks chave.jks --ks-key-alias auraplay --ks-pass env:SENHA --min-sdk-version 21 antes.apk
+          rm -f chave.jks novo.apk solto.apk
+          # A lista publicada leva alguns minutos para aparecer para todos.
+          for i in $(seq 40); do
+            curl -sf https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/auraplay/instalador.json | grep -q "\"codigo\": $codigo" && break; sleep 15
+          done
+      - name: Liberar aceleracao
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          disk-size: 6000M
+          ram-size: 3072M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash auraplay/instalador/teste/atualizacao.sh antes.apk ${{ steps.v.outputs.codigo }} ${{ matrix.modo }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: telas-${{ matrix.api }}-${{ matrix.modo }}
+          path: telas
+          if-no-files-found: ignore
