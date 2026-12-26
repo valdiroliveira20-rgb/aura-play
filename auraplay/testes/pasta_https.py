@@ -94,6 +94,9 @@ def abre():
 
 
 threading.Thread(target=http.server.ThreadingHTTPServer(("127.0.0.1", PORTA), Site).serve_forever, daemon=True).start()
+adb("root")
+time.sleep(5)
+adb("wait-for-device")
 adb("reverse", f"tcp:{PORTA}", f"tcp:{PORTA}")
 adb("forward", "tcp:9090", "tcp:9090")
 adb("install", "-r", sys.argv[1])
@@ -101,12 +104,15 @@ for p in ("RECORD_AUDIO", "WRITE_EXTERNAL_STORAGE", "READ_EXTERNAL_STORAGE", "RE
     adb("shell", "pm", "grant", APP, f"android.permission.{p}", certo=False)
 adb("shell", "appops", "set", APP, "MANAGE_EXTERNAL_STORAGE", "allow", certo=False)
 abre()
-achado = adb("shell", f"find /sdcard/Android/data/{APP} -type d -name userdata 2>/dev/null", certo=False).split()
+achado = adb("shell", f"find /data/media/0/Android/data/{APP} -type d -name userdata 2>/dev/null", certo=False).split()
 print("dados:", achado)
 adb("shell", "am", "force-stop", APP)
 fontes = "".join(f'<source><name>f{i}</name><path pathversion="1">{u}</path><allowsharing>true</allowsharing></source>' for i, u in enumerate(ESPERADO))
 pathlib.Path("sources.xml").write_text(f'<sources><files><default pathversion="1"></default>{fontes}</files></sources>')
-adb("push", "sources.xml", achado[0] + "/sources.xml")
+destino = achado[0] + "/sources.xml"
+adb("push", "sources.xml", destino, certo=False)
+adb("shell", f"chown $(stat -c %u:%g {achado[0]}) {destino}; chmod 660 {destino}", certo=False)
+assert "f0" in adb("shell", "cat", destino), "as origens nao foram gravadas"
 abre()
 falhas = 0
 for pasta, quero in ESPERADO.items():

@@ -29,7 +29,7 @@ for a in (projeto / "addons").iterdir():
         shutil.copytree(a, destino, dirs_exist_ok=True,
                         ignore=lambda d, n, a=a, soltos=soltos: soltos if pathlib.Path(d) == a else set())
 shutil.copytree(projeto / "addons/skin.estuary/media/aura", saida / "addons/skin.estuary/media/aura", dirs_exist_ok=True)
-for nome in ("addon-manifest.xml", "settings/settings.xml"):
+for nome in ("addon-manifest.xml", "settings/settings.xml", "keymaps/keyboard.xml", "keymaps/remote.xml"):
     shutil.copy2(projeto / "system" / nome, saida / "system" / nome)
 # So no computador: no Android quem atualiza e o proprio aplicativo.
 shutil.copytree(aqui / "windows/service.auraplay.atualizador", saida / "addons/service.auraplay.atualizador")
