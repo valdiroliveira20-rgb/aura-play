@@ -83,7 +83,9 @@ class Listas(unittest.TestCase):
     def test_projeto(self):
         raiz = pathlib.Path(__file__).resolve().parents[1]
         itens = r.ler_lista((raiz / "canais.m3u").read_text("utf-8"), "https://a/")
-        self.assertEqual(len(itens), 11)
+        esperados = (raiz / "canais.m3u").read_text("utf-8").count("#EXTINF")
+        self.assertGreater(esperados, 0)
+        self.assertEqual(len(itens), esperados)
 
     def test_pls(self):
         itens = r.ler_lista("[playlist]\nNumberOfEntries=2\nFile2=https://a/2\nFile1=https://a/1\nTitle1=Um\n", "https://a/")
