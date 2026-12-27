@@ -65,6 +65,8 @@ public class Principal extends Activity
   private static final String INTERNO = "@APP_PACKAGE@.INTERNO";
   private static final String CONTINUAR = "continuar";
   private static final int CONSULTAS = 4;
+  /** Sem a confirmacao do Android, a tela some na hora: da tempo de ler o aviso antes. */
+  private static final long LEITURA = 5000;
 
   private static final int FUNDO = Color.rgb(4, 16, 34);
   private static final int AZUL = Color.rgb(55, 138, 221);
@@ -358,6 +360,17 @@ public class Principal extends Activity
         (Atualizador.silencioso(this) ? "" : "Confirme na tela do Android. ")
         + (mPequeno ? "Esta tela fecha para terminar a instalação. Depois, abra o Aura Play pelo mesmo ícone."
             : "O Aura Play fecha para trocar de versão; depois é só abrir de novo."), null, -1);
+    if (Atualizador.silencioso(this))
+    {
+      botoes(null, null, null, null);
+      mTela.postDelayed(() -> naTela(() -> entregar(sessao)), LEITURA);
+    }
+    else
+      entregar(sessao);
+  }
+
+  private void entregar(int sessao)
+  {
     // Se a pessoa sair da confirmacao sem responder, tem como voltar.
     botoes(null, null, "Recomeçar", () -> {
       mEstado.descartar();

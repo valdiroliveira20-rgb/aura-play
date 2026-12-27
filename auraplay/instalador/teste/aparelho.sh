@@ -61,7 +61,8 @@ espera 20 "Falta uma permissão"; foto 2-permissao
 toca "Abrir a permissão"; sleep 4; foto 3-ajuste-do-android
 adb shell appops set $app REQUEST_INSTALL_PACKAGES allow
 adb shell input keyevent BACK
-espera 20 "Baixando.*|Do you want.*|Quase lá"; foto 4-baixando
+# Com internet rapida e sem confirmacao (Android 12 ou mais novo) a troca pode terminar antes desta leitura.
+[ "$(versao)" -gt 2000000 ] || espera 20 "Baixando.*|Do you want.*|Quase lá"; foto 4-baixando
 # Internet cai no meio: tem que continuar sozinho. (Se o download ja acabou, nao ha o que cortar.)
 if arvore | grep -q "Baixando"; then
   adb shell svc wifi disable; adb shell svc data disable; sleep 12; foto 5-sem-internet
