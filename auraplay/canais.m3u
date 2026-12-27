@@ -1,36 +1,89 @@
 #EXTM3U
-# Rascunho. Enderecos lidos nos sites das proprias emissoras em 25/12/2026.
-# Antes de distribuir: confirmar com cada emissora a exibicao em aplicativo de terceiros.
-#EXTINF:-1 tvg-id="tvbrasil" tvg-chno="1" group-title="Canais públicos",TV Brasil
+# Atualizada em 27/12/2026. Enderecos lidos nos sites das proprias emissoras.
+# A origem oficial do endereco nao substitui a autorizacao de cada emissora para exibicao em aplicativo de terceiros.
+#EXTINF:-1 tvg-id="tvbrasil" tvg-chno="1" group-title="Canais | Abertos",TV Brasil
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.live_delay=44
 https://tvbrasil-stream.ebc.com.br/index.m3u8
-#EXTINF:-1 tvg-id="canalgov" tvg-chno="2" group-title="Notícias e governo",Canal Gov
+#EXTINF:-1 tvg-id="tvcultura" tvg-chno="4" group-title="Canais | Abertos",TV Cultura
+https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8
+#EXTINF:-1 tvg-id="tvers" tvg-chno="6" group-title="Canais | Abertos",TVE RS
+https://streaming.procergs.com.br:8443/tve/smil:tve-s.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="canalrural" tvg-chno="7" group-title="Canais | Abertos",Canal Rural
+https://isaocorp.cloudecast.com/canalrural/index.m3u8
+#EXTINF:-1 tvg-id="canalgov" tvg-chno="2" group-title="Canais | Notícias e Governo",Canal Gov
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.live_delay=44
 https://canalgov-stream.ebc.com.br/index.m3u8
-#EXTINF:-1 tvg-id="tvcamara" tvg-chno="3" group-title="Notícias e governo",TV Câmara
+#EXTINF:-1 tvg-id="tvcamara" tvg-chno="3" group-title="Canais | Notícias e Governo",TV Câmara
 https://stream3.camara.gov.br/tv1/manifest.m3u8
-#EXTINF:-1 tvg-id="tvcultura" tvg-chno="4" group-title="Canais públicos",TV Cultura
-https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8
-#EXTINF:-1 tvg-id="rittv" tvg-chno="5" group-title="Religiosos",RIT TV
+#EXTINF:-1 tvg-id="canaleducacao" tvg-chno="8" group-title="Canais | Educação e Cultura",Canal Educação
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.live_delay=44
+https://canaleducacao-stream.ebc.com.br/index.m3u8
+#EXTINF:-1 tvg-id="tvufop" tvg-chno="9" group-title="Canais | Educação e Cultura",TV UFOP
+https://app.tvufop.com.br/hls/tvufop.m3u8
+#EXTINF:-1 tvg-id="rittv" tvg-chno="5" group-title="Canais | Religiosos",RIT TV
 https://stream.ecast.com.br/rit-tv/index.m3u8
+#EXTINF:-1 tvg-id="tvgideoes" tvg-chno="10" group-title="Canais | Religiosos",TV Gideões
+https://tv01.zas.media:1936/gideoes/gideoes/playlist.m3u8
+#EXTINF:-1 tvg-id="novotempo" tvg-chno="11" group-title="Canais | Religiosos",TV Novo Tempo
+https://streamtv.novotempo.com/CDN-TV-PT/smil:tvnovotempo.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="tvmaanaim" tvg-chno="12" group-title="Canais | Religiosos",TV Maanaim
+https://cpbr.appflux.com.br:2000/hls/maranatalive1/maranatalive1.m3u8
+#EXTINF:-1 tvg-id="paieterno" tvg-chno="13" group-title="Canais | Religiosos",TV Pai Eterno
+https://video09.logicahost.com.br/paieterno/paieterno/playlist.m3u8
+#EXTINF:-1 tvg-id="padrecicero" tvg-chno="14" group-title="Canais | Religiosos",TV Padre Cícero
+https://video01.logicahost.com.br/tvpadrecicero/tvpadrecicero/playlist.m3u8
 # Filmes livres. Licencas e autores em auraplay/CREDITOS.md
-#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/big-buck-bunny.jpg" group-title="Filmes livres",Big Buck Bunny - Blender Foundation
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/big-buck-bunny.jpg" group-title="Filmes | Livres",Big Buck Bunny - Blender Foundation
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/BigBuckBunnyFULLHD60FPS/Big%20Buck%20Bunny%20-%20FULL%20HD%2060FPS.mp4
-#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/sintel.jpg" group-title="Filmes livres",Sintel - Blender Foundation
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/sintel.jpg" group-title="Filmes | Livres",Sintel - Blender Foundation
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/Sintel/sintel-2048-stereo.mp4
-#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/tears-of-steel.jpg" group-title="Filmes livres",Tears of Steel - Blender Foundation
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/tears-of-steel.jpg" group-title="Filmes | Livres",Tears of Steel - Blender Foundation
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/tearsofsteelblendervfxopenmovie800p/Tears%20of%20Steel%20-%20Blender%20VFX%20Open%20Movie%20800p.mp4
-#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/cosmos-laundromat.jpg" group-title="Filmes livres",Cosmos Laundromat - Blender Foundation
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/cosmos-laundromat.jpg" group-title="Filmes | Livres",Cosmos Laundromat - Blender Foundation
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/CosmosLaundromatFirstCycle/Cosmos%20Laundromat%20-%20First%20Cycle%20%281080p%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/elephants-dream.jpg" group-title="Filmes livres",Elephants Dream - Blender Foundation
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/elephants-dream.jpg" group-title="Filmes | Livres",Elephants Dream - Blender Foundation
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/ElephantsDream/ed_1024.mp4
-#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/em-busca-do-ouro.jpg" group-title="Filmes livres",Em Busca do Ouro - Chaplin, 1925 (mudo)
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/em-busca-do-ouro.jpg" group-title="Filmes | Livres",Em Busca do Ouro - Chaplin, 1925 (mudo)
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/the-gold-rush-film-1925/The-Gold-Rush-1925.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/sprite-fright" group-title="Filmes | Livres",Sprite Fright - Blender Studio
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/sprite-fright/Sprite%20Fright%20-%20Open%20Movie%20by%20Blender%20Studio-804p.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/agent327operationbarbershop" group-title="Filmes | Livres",Agent 327: Operation Barbershop - Blender Studio
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/agent327operationbarbershop/agent327-1080.ia.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/coffee-run" group-title="Filmes | Livres",Coffee Run - Blender Studio
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/coffee-run/Coffee%20Run.ia.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/wing_it" group-title="Filmes | Livres",Wing It! - Blender Studio
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/wing_it/wing_it.ia.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/charge_202601" group-title="Filmes | Livres",Charge - Blender Studio
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/charge_202601/Charge.ia.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/spring_blenderopenmovie" group-title="Filmes | Livres",Spring - Blender Studio
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/spring_blenderopenmovie/Spring%20-%20Blender%20Open%20Movie%20-%20YouTube.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/The_General_Buster_Keaton" group-title="Filmes | Livres",A General - Buster Keaton, 1926
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/The_General_Buster_Keaton/The_General.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Nosferatu1922" group-title="Filmes | Livres",Nosferatu - F. W. Murnau, 1922
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Nosferatu1922/Nosferatu.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Caminandes1LlamaDrama" group-title="Séries | Livres",Caminandes 1: Llama Drama
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Caminandes1LlamaDrama/01_llama_drama_1080p.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Caminandes2GranDillama" group-title="Séries | Livres",Caminandes 2: Gran Dillama
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Caminandes2GranDillama/02_gran_dillama_1080p.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/CaminandesLlamigos" group-title="Séries | Livres",Caminandes 3: Llamigos
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/CaminandesLlamigos/Caminandes_%20Llamigos-1080p.mp4
