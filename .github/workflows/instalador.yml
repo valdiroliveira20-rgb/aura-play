@@ -64,7 +64,7 @@ jobs:
           - { api: 22, alvo: default, modo: abre }
           - { api: 24, alvo: default, modo: abre }
           - { api: 34, alvo: google_apis, modo: completo }
-          - { api: 30, alvo: google_apis, modo: antiga }
+          - { api: 28, alvo: google_apis, modo: abre }
           - { api: 30, alvo: google_apis, modo: espaco }
     steps:
       - uses: actions/checkout@v7

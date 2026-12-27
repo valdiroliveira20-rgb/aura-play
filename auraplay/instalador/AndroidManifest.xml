@@ -1,22 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- E o proprio Aura Play, com numero de versao baixo: o completo entra por cima e fica um aplicativo so. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="app.auraplay.instalador">
+    package="app.auraplay.tv">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
     <!-- So este aplicativo consegue mandar o aviso de resultado da instalacao. -->
-    <permission android:name="app.auraplay.instalador.INTERNO" android:protectionLevel="signature" />
-    <uses-permission android:name="app.auraplay.instalador.INTERNO" />
+    <permission android:name="app.auraplay.tv.INTERNO" android:protectionLevel="signature" />
+    <uses-permission android:name="app.auraplay.tv.INTERNO" />
 
     <!-- Celular, TV Box, TV com Android e Fire TV: nada disto e obrigatorio. -->
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.software.leanback" android:required="false" />
-
-    <queries>
-        <package android:name="app.auraplay.tv" />
-    </queries>
 
     <application
         android:allowBackup="false"
@@ -28,13 +25,18 @@
         <activity
             android:name=".atualizar.Principal"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale"
+            android:exported="false"
+            android:launchMode="singleTask" />
+        <!-- Mesmo nome da entrada do Aura Play completo: o icone na tela inicial continua valendo depois da troca. -->
+        <activity-alias
+            android:name=".Splash"
             android:exported="true"
-            android:launchMode="singleTask">
+            android:targetActivity=".atualizar.Principal">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
     </application>
 </manifest>

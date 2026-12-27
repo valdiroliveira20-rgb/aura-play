@@ -16,7 +16,7 @@ modelo=$projeto/tools/android/packaging/xbmc
 cp -r "$modelo/res/raw" "$t/res/"
 mkdir "$t/src"
 for f in "$modelo"/src/atualizar/*.java.in; do
-  sed 's/@APP_PACKAGE@/app.auraplay.instalador/g' "$f" > "$t/src/$(basename "$f" .in)"
+  sed 's/@APP_PACKAGE@/app.auraplay.tv/g' "$f" > "$t/src/$(basename "$f" .in)"
 done
 # Icone e banner sao os mesmos do Aura Play.
 for d in "$projeto"/tools/android/packaging/media/drawable-*; do

@@ -659,6 +659,13 @@ public class Splash extends Activity
       finish();
       return;
     }
+    // O instalador antigo era outro aplicativo e deixava um segundo icone.
+    if (getIntent().getData() == null && Principal.sobrouInstalador(this))
+    {
+      startActivity(Principal.limpeza(this));
+      finish();
+      return;
+    }
 
     mStateMachine.sendEmptyMessage(Checking);
 

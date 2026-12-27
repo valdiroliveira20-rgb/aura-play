@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="nome">Instalar Aura Play</string>
+    <string name="nome">Aura Play</string>
     <color name="fundo">#041022</color>
     <style name="Tema" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/fundo</item>

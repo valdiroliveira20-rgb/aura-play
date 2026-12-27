@@ -16,6 +16,8 @@
     <!-- Atualizacao automatica -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+    <!-- Para oferecer a remocao do instalador antigo, que era outro aplicativo -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <permission android:name="@APP_PACKAGE@.INTERNO" android:protectionLevel="signature" />
     <uses-permission android:name="@APP_PACKAGE@.INTERNO" />
 
