@@ -1,0 +1,96 @@
+name: Aura Play para PC
+
+# Monta o pacote do Windows sobre o pacote PC anterior publicado, aplicando por cima
+# a tela, os ajustes e o atualizador atuais do repositorio, assina com a chave do
+# projeto e avisa os computadores pela lista auraplay/instalador.json. O Aura Play
+# instalado no PC baixa sozinho e troca os arquivos ao fechar, sem reinstalar.
+on:
+  workflow_dispatch:
+    inputs:
+      codigo: { description: "Codigo da versao (ex.: 2103006)", required: true, default: "2103006" }
+      etiqueta: { description: "Etiqueta (ex.: v21.3.6-pc)", required: true, default: "v21.3.6-pc" }
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: publicar-pc
+
+jobs:
+  publicar:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      CODIGO: ${{ inputs.codigo }}
+      ETIQUETA: ${{ inputs.etiqueta }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Baixar o pacote PC anterior e aplicar as mudancas atuais
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, shutil, subprocess, urllib.request, zipfile
+          lista = json.load(open("auraplay/instalador.json", encoding="utf-8"))
+          w = lista["windows"]
+          assert int(__import__("os").environ["CODIGO"]) > w["codigo"], "a versao nova precisa ter numero maior"
+          urllib.request.urlretrieve(w["endereco"], "anterior.zip")
+          dados = pathlib.Path("anterior.zip").read_bytes()
+          assert hashlib.sha256(dados).hexdigest() == w["sha256"], "pacote anterior nao confere"
+          with zipfile.ZipFile("anterior.zip") as z:
+              z.extractall("base")
+          saida = pathlib.Path("base/AuraPlay")
+          projeto = pathlib.Path(".")
+          for a in (projeto / "addons").iterdir():
+              destino = saida / "addons" / a.name
+              if (a / "addon.xml").exists() and destino.exists():
+                  soltos = {"media"} if a.name == "skin.estuary" else set()
+                  shutil.copytree(a, destino, dirs_exist_ok=True,
+                                  ignore=lambda d, n, a=a, soltos=soltos: soltos if pathlib.Path(d) == a else set())
+          shutil.copytree(projeto / "addons/skin.estuary/media/aura",
+                          saida / "addons/skin.estuary/media/aura", dirs_exist_ok=True)
+          for nome in ("addon-manifest.xml", "settings/settings.xml", "keymaps/keyboard.xml", "keymaps/remote.xml"):
+              shutil.copy2(projeto / "system" / nome, saida / "system" / nome)
+          shutil.copytree(projeto / "auraplay/windows/service.auraplay.atualizador",
+                          saida / "addons/service.auraplay.atualizador", dirs_exist_ok=True)
+          manifesto = saida / "system/addon-manifest.xml"
+          texto = manifesto.read_text(encoding="utf-8")
+          if "service.auraplay.atualizador" not in texto:
+              manifesto.write_text(texto.replace("</addons>",
+                  "  <addon>service.auraplay.atualizador</addon>\n</addons>"), encoding="utf-8")
+          shutil.copytree(projeto / "media", saida / "media", dirs_exist_ok=True)
+          shutil.copy2(projeto / "privacy-policy.txt", saida / "privacy-policy.txt")
+          shutil.copy2(projeto / "LICENSE.md", saida / "LICENSE.md")
+          shutil.copytree(projeto / "LICENSES", saida / "LICENSES", dirs_exist_ok=True)
+          extras = pathlib.Path("extras"); extras.mkdir()
+          for f in pathlib.Path("base").iterdir():
+              if f.is_file():
+                  shutil.copy2(f, extras / f.name)
+          print("base pronta:", saida)
+          PY
+      - name: Empacotar e assinar
+        env:
+          CHAVE_B64: ${{ secrets.AURA_CHAVE }}
+          SENHA: ${{ secrets.AURA_SENHA }}
+        run: |
+          pip install -q cryptography
+          mkdir -p assinatura
+          echo "$CHAVE_B64" | base64 -d > assinatura/aura-play.jks
+          printf '%s' "$SENHA" > assinatura/senha.txt
+          python3 auraplay/empacotar_windows.py base/AuraPlay extras AuraPlay-PC.zip "$CODIGO" \
+            "https://github.com/$GH_REPO/releases/download/$ETIQUETA/AuraPlay-PC.zip" assinatura > windows.json
+          rm -rf assinatura
+          cat windows.json
+      - name: Publicar e avisar os computadores
+        run: |
+          gh release view "$ETIQUETA" >/dev/null 2>&1 || gh release create "$ETIQUETA" --latest=false \
+            --target main --title "Aura Play para PC $ETIQUETA" \
+            --notes "Quem ja tem o Aura Play no PC nao precisa baixar: ele se atualiza sozinho ao fechar."
+          python3 auraplay/publicar.py windows AuraPlay-PC.zip windows.json "$CODIGO" "$ETIQUETA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add auraplay/instalador.json
+          git commit -m "Lista: Aura Play $CODIGO para PC"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:refs/heads/main
+
