@@ -1,94 +1,16 @@
 #EXTM3U
 # Atualizada em 27/12/2026. Enderecos lidos nos sites das proprias emissoras.
 # A origem oficial do endereco nao substitui a autorizacao de cada emissora para exibicao em aplicativo de terceiros.
-#EXTINF:-1 tvg-id="tvbrasil" tvg-chno="1" group-title="Canais | Abertos",TV Brasil
+#EXTINF:-1 tvg-id="tvbrasil" tvg-chno="1" group-title="TV Aberta",TV Brasil
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.live_delay=44
 https://tvbrasil-stream.ebc.com.br/index.m3u8
-#EXTINF:-1 tvg-id="tvcultura" tvg-chno="4" group-title="Canais | Abertos",TV Cultura
+#EXTINF:-1 tvg-id="tvcultura" tvg-chno="4" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Cultura_logo_2013.svg/500px-Cultura_logo_2013.svg.png" group-title="TV Aberta",TV Cultura
 https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8
-#EXTINF:-1 tvg-id="tvers" tvg-chno="6" group-title="Canais | Abertos",TVE RS
+#EXTINF:-1 tvg-id="tvers" tvg-chno="6" group-title="TV Aberta",TVE RS
 https://streaming.procergs.com.br:8443/tve/smil:tve-s.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="canalrural" tvg-chno="7" group-title="Canais | Abertos",Canal Rural
+#EXTINF:-1 tvg-id="canalrural" tvg-chno="7" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/3/38/Canalrural.png" group-title="TV Aberta",Canal Rural
 https://isaocorp.cloudecast.com/canalrural/index.m3u8
-#EXTINF:-1 tvg-id="canalgov" tvg-chno="2" group-title="Canais | Notícias e Governo",Canal Gov
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.live_delay=44
-https://canalgov-stream.ebc.com.br/index.m3u8
-#EXTINF:-1 tvg-id="tvcamara" tvg-chno="3" group-title="Canais | Notícias e Governo",TV Câmara
-https://stream3.camara.gov.br/tv1/manifest.m3u8
-#EXTINF:-1 tvg-id="canaleducacao" tvg-chno="8" group-title="Canais | Educação e Cultura",Canal Educação
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.live_delay=44
-https://canaleducacao-stream.ebc.com.br/index.m3u8
-#EXTINF:-1 tvg-id="tvufop" tvg-chno="9" group-title="Canais | Educação e Cultura",TV UFOP
-https://app.tvufop.com.br/hls/tvufop.m3u8
-#EXTINF:-1 tvg-id="rittv" tvg-chno="5" group-title="Canais | Religiosos",RIT TV
-https://stream.ecast.com.br/rit-tv/index.m3u8
-#EXTINF:-1 tvg-id="tvgideoes" tvg-chno="10" group-title="Canais | Religiosos",TV Gideões
-https://tv01.zas.media:1936/gideoes/gideoes/playlist.m3u8
-#EXTINF:-1 tvg-id="novotempo" tvg-chno="11" group-title="Canais | Religiosos",TV Novo Tempo
-https://streamtv.novotempo.com/CDN-TV-PT/smil:tvnovotempo.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="tvmaanaim" tvg-chno="12" group-title="Canais | Religiosos",TV Maanaim
-https://cpbr.appflux.com.br:2000/hls/maranatalive1/maranatalive1.m3u8
-#EXTINF:-1 tvg-id="paieterno" tvg-chno="13" group-title="Canais | Religiosos",TV Pai Eterno
-https://video09.logicahost.com.br/paieterno/paieterno/playlist.m3u8
-#EXTINF:-1 tvg-id="padrecicero" tvg-chno="14" group-title="Canais | Religiosos",TV Padre Cícero
-https://video01.logicahost.com.br/tvpadrecicero/tvpadrecicero/playlist.m3u8
-# Filmes livres. Licencas e autores em auraplay/CREDITOS.md
-#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/big-buck-bunny.jpg" group-title="Filmes | Livres",Big Buck Bunny - Blender Foundation
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/BigBuckBunnyFULLHD60FPS/Big%20Buck%20Bunny%20-%20FULL%20HD%2060FPS.mp4
-#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/sintel.jpg" group-title="Filmes | Livres",Sintel - Blender Foundation
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Sintel/sintel-2048-stereo.mp4
-#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/tears-of-steel.jpg" group-title="Filmes | Livres",Tears of Steel - Blender Foundation
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/tearsofsteelblendervfxopenmovie800p/Tears%20of%20Steel%20-%20Blender%20VFX%20Open%20Movie%20800p.mp4
-#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/cosmos-laundromat.jpg" group-title="Filmes | Livres",Cosmos Laundromat - Blender Foundation
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/CosmosLaundromatFirstCycle/Cosmos%20Laundromat%20-%20First%20Cycle%20%281080p%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/elephants-dream.jpg" group-title="Filmes | Livres",Elephants Dream - Blender Foundation
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/ElephantsDream/ed_1024.mp4
-#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/em-busca-do-ouro.jpg" group-title="Filmes | Livres",Em Busca do Ouro - Chaplin, 1925 (mudo)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-gold-rush-film-1925/The-Gold-Rush-1925.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/sprite-fright" group-title="Filmes | Livres",Sprite Fright - Blender Studio
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/sprite-fright/Sprite%20Fright%20-%20Open%20Movie%20by%20Blender%20Studio-804p.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/agent327operationbarbershop" group-title="Filmes | Livres",Agent 327: Operation Barbershop - Blender Studio
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/agent327operationbarbershop/agent327-1080.ia.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/coffee-run" group-title="Filmes | Livres",Coffee Run - Blender Studio
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/coffee-run/Coffee%20Run.ia.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/wing_it" group-title="Filmes | Livres",Wing It! - Blender Studio
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/wing_it/wing_it.ia.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/charge_202601" group-title="Filmes | Livres",Charge - Blender Studio
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/charge_202601/Charge.ia.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/spring_blenderopenmovie" group-title="Filmes | Livres",Spring - Blender Studio
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/spring_blenderopenmovie/Spring%20-%20Blender%20Open%20Movie%20-%20YouTube.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/The_General_Buster_Keaton" group-title="Filmes | Livres",A General - Buster Keaton, 1926
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/The_General_Buster_Keaton/The_General.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Nosferatu1922" group-title="Filmes | Livres",Nosferatu - F. W. Murnau, 1922
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Nosferatu1922/Nosferatu.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Caminandes1LlamaDrama" group-title="Séries | Livres",Caminandes 1: Llama Drama
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Caminandes1LlamaDrama/01_llama_drama_1080p.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Caminandes2GranDillama" group-title="Séries | Livres",Caminandes 2: Gran Dillama
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Caminandes2GranDillama/02_gran_dillama_1080p.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/CaminandesLlamigos" group-title="Séries | Livres",Caminandes 3: Llamigos
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/CaminandesLlamigos/Caminandes_%20Llamigos-1080p.mp4
-
-# ===== ACRESCENTADOS EM 27/12/2026 (testados, fontes oficiais/livres) =====
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",Rede Minas
 https://8hzcavccys.zoeweb.tv/redeminas/ngrp:redeminas_all/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",Amazon Sat
@@ -101,24 +23,61 @@ https://cdn.live.br1.jmvstream.com/w/LVW-9359/LVW9359_XSyReL0QVf/playlist.m3u8
 https://cdn.live.br1.jmvstream.com/w/LVW-15748/LVW15748_Yed7yzLuRC/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",TV Vila Real
 https://cdn.jmvstream.com/w/LVW-10841/LVW10841_mT77z9o2cP/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Gospel",Rede Gospel
-https://cdn.live.br1.jmvstream.com/w/LVW-8719/LVW8719_AcLVAxWy5J/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",SBT Interior
 https://cdn.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",RedeTV Mais
 https://cdn.live.br1.jmvstream.com/webtv/AVJ-15235/playlist/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Gospel",Plena TV
-https://cdn.jmvstream.com/w/LVW-9591/LVW9591_PmXtgATnaS/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",Rede Meio Norte
 https://maystreaming.cloudecast.com/redemeio/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",Rede NGT
 https://isaocorp.cloudecast.com/ngt/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",Rede Brasil
+https://redebrasil.nuvemplay.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",TV Cidade Verde
+https://televisaocidadeverde.brasilstream.com.br/hls/televisaocidadeverde/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",SIC TV
+https://parecisfmlive.brasilstream.com.br/hls/parecisfmlive/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",Araruna TV
+https://video05.logicahost.com.br/ararunatv/ararunatv/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",Bem Mais TV
+https://video09.logicahost.com.br/bemmaistv01/bemmaistv01/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",TV Caravelas
+https://video09.logicahost.com.br/tvcaravelas/tvcaravelas/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",TV Petrópolis
+https://video02.logicahost.com.br/tvpetropolis/tvpetropolis/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",TCM 10 HD
+https://live.tcm10.com.br/tcm10hd/stream.m3u8
+#EXTINF:-1 tvg-id="canalgov" tvg-chno="2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/34/Canal_Gov_Logo.png" group-title="Notícias",Canal Gov
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.live_delay=44
+https://canalgov-stream.ebc.com.br/index.m3u8
+#EXTINF:-1 tvg-id="tvcamara" tvg-chno="3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/3d/TV_C%C3%A2mara_logo_2018.png" group-title="Notícias",TV Câmara
+https://stream3.camara.gov.br/tv1/manifest.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Notícias",SBT News
 https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Esporte",FIFA+ Português
-https://e3be9ac5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYnJfRklGQVBsdXNQb3J0dWd1ZXNlX0hMUw/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Esporte",Red Bull TV
-https://d03ae6b5c6724c24867e97a3dc04934a.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-1026-WORBBRPTFAST-WHALETVPLUS/1026/hls/master/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Notícias",VEJA+ TV
+https://gpa-vja.otteravision.com/gpa/vja/vja.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Notícias",TV BRICS Português
+https://porbrics.mediacdn.ru/cdn/brics/portuguese/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Notícias",O Dia TV
+https://6836041ea1117.streamlock.net/tvodia/tvodia/playlist.m3u8
+#EXTINF:-1 tvg-id="rittv" tvg-chno="5" group-title="Gospel",RIT TV
+https://stream.ecast.com.br/rit-tv/index.m3u8
+#EXTINF:-1 tvg-id="tvgideoes" tvg-chno="10" group-title="Gospel",TV Gideões
+https://tv01.zas.media:1936/gideoes/gideoes/playlist.m3u8
+#EXTINF:-1 tvg-id="novotempo" tvg-chno="11" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/0/07/Logo_2015_-_TV_Novo_Tempo.png" group-title="Gospel",TV Novo Tempo
+https://streamtv.novotempo.com/CDN-TV-PT/smil:tvnovotempo.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="tvmaanaim" tvg-chno="12" group-title="Gospel",TV Maanaim
+https://cpbr.appflux.com.br:2000/hls/maranatalive1/maranatalive1.m3u8
+#EXTINF:-1 tvg-id="paieterno" tvg-chno="13" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/7/7c/Logotipo_TV_Pai_Eterno.png" group-title="Gospel",TV Pai Eterno
+https://video09.logicahost.com.br/paieterno/paieterno/playlist.m3u8
+#EXTINF:-1 tvg-id="padrecicero" tvg-chno="14" group-title="Gospel",TV Padre Cícero
+https://video01.logicahost.com.br/tvpadrecicero/tvpadrecicero/playlist.m3u8
+# Filmes livres. Licencas e autores em auraplay/CREDITOS.md
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Gospel",Rede Gospel
+https://cdn.live.br1.jmvstream.com/w/LVW-8719/LVW8719_AcLVAxWy5J/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Gospel",Plena TV
+https://cdn.jmvstream.com/w/LVW-9591/LVW9591_PmXtgATnaS/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Gospel",Kuriakos Kids
 https://w2.manasat.com/kkids/smil:kkids.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Gospel",TV Mana Brasil
@@ -127,65 +86,20 @@ https://w1.manasat.com/tvmana-brasil/smil:tvmana-brasil.smil/playlist.m3u8
 https://janya-digimix.akamaized.net/vglive-sk-382409/portuese/ngrp:angelportuguese_all/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Gospel",TV Universal
 https://644398c.ha.azioncdn.net/primary/tvuniversal_480p.sdp/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",Rede Brasil
-https://redebrasil.nuvemplay.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",TV Cidade Verde
-https://televisaocidadeverde.brasilstream.com.br/hls/televisaocidadeverde/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",SIC TV
-https://parecisfmlive.brasilstream.com.br/hls/parecisfmlive/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Esporte",FIFA+ Português
+https://e3be9ac5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYnJfRklGQVBsdXNQb3J0dWd1ZXNlX0hMUw/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Esporte",Red Bull TV
+https://d03ae6b5c6724c24867e97a3dc04934a.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-1026-WORBBRPTFAST-WHALETVPLUS/1026/hls/master/playlist.m3u8
+#EXTINF:-1 tvg-id="canaleducacao" tvg-chno="8" group-title="Infantil e Educação",Canal Educação
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.live_delay=44
+https://canaleducacao-stream.ebc.com.br/index.m3u8
+#EXTINF:-1 tvg-id="tvufop" tvg-chno="9" group-title="Infantil e Educação",TV UFOP
+https://app.tvufop.com.br/hls/tvufop.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Infantil e Educação",Unisul TV
 https://sitetv.brasilstream.com.br/hls/sitetv/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Notícias",VEJA+ TV
-https://gpa-vja.otteravision.com/gpa/vja/vja.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Notícias",TV BRICS Português
-https://porbrics.mediacdn.ru/cdn/brics/portuguese/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",Araruna TV
-https://video05.logicahost.com.br/ararunatv/ararunatv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",Bem Mais TV
-https://video09.logicahost.com.br/bemmaistv01/bemmaistv01/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Infantil e Educação",Petlovers TV
 https://video04.logicahost.com.br/petloverstv/petloverstv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",TV Caravelas
-https://video09.logicahost.com.br/tvcaravelas/tvcaravelas/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",TV Petrópolis
-https://video02.logicahost.com.br/tvpetropolis/tvpetropolis/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="Notícias",O Dia TV
-https://6836041ea1117.streamlock.net/tvodia/tvodia/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",TCM 10 HD
-https://live.tcm10.com.br/tcm10hd/stream.m3u8
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Popcornarchive-nightOfTheLivingDead1968" group-title="Filmes Livres",A Noite dos Mortos-Vivos (1968)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Popcornarchive-nightOfTheLivingDead1968/Popcornarchive-nightOfTheLivingDead1968.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/charade-1963_202610" group-title="Filmes Livres",Charade - Charada (1963)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/charade-1963_202610/Charade%201963.ia.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/his-girl-friday-1940_202109" group-title="Filmes Livres",Jejum de Amor - His Girl Friday (1940)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/his-girl-friday-1940_202109/His%20Girl%20Friday%20%281940%29.ia.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/sherlock-jr-buster-keaton-1924" group-title="Filmes Livres",Sherlock Jr. - Buster Keaton (1924)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/sherlock-jr-buster-keaton-1924/Sherlock%20Jr%20-%20Buster%20Keaton%20-%201924.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/SafetyLastHaroldLloyd1923.FullMovieexcellentQuality." group-title="Filmes Livres",O Homem-Mosca - Safety Last (1923)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/SafetyLastHaroldLloyd1923.FullMovieexcellentQuality./Safety%20Last%20-%20Harold%20Lloyd%201923.%20Full%20movie%2Cexcellent%20quality..mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/SteamboatBillJr" group-title="Filmes Livres",Marinheiro de Encomenda - Steamboat Bill Jr. (1928)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/SteamboatBillJr/Steamboat_Bill.Jr_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheLittleShopOfHorrors1960" group-title="Filmes Livres",A Pequena Loja dos Horrores (1960)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheLittleShopOfHorrors1960/The-Little-Shop-of-Horrors.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-man-who-knew-too-much-1934_202206" group-title="Filmes Livres",O Homem que Sabia Demais - Hitchcock (1934)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-man-who-knew-too-much-1934_202206/The%20Man%20Who%20Knew%20Too%20Much%20%281934%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/mc-lintock-1963_202606" group-title="Filmes Livres",Quando um Homem é Homem - McLintock (1963)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/mc-lintock-1963_202606/McLintock%21_%281963%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Angel.and.the.Badman" group-title="Filmes Livres",Anjo e o Pistoleiro - Angel and the Badman (1947)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Angel.and.the.Badman/Angel.and.the.Badman.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-last-time-i-saw-paris-1954_202405" group-title="Filmes Livres",A Última Vez que Vi Paris (1954)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-last-time-i-saw-paris-1954_202405/The%20Last%20Time%20I%20Saw%20Paris%20%281954%29.mp4
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-la-vie-et-la-passion-de-jsus-christ-aka-the-passion-play" group-title="Filmes Gospel",A Vida e a Paixão de Jesus Cristo (La vie et la passion de Jésus-Christ) (1903)
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/silent-la-vie-et-la-passion-de-jsus-christ-aka-the-passion-play/La%20vie%20et%20la%20passion%20de%20Jsus%20Christ%20AKA%20The%20Passion%20Play.mp4
@@ -255,297 +169,6 @@ https://archive.org/download/noahs-ark-1928_202401/Noah%27s%20Ark%20%281928%29.m
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/passion-joan-of-arc" group-title="Filmes Gospel",A Paixão de Joana d'Arc (La Passion de Jeanne d'Arc) (1928)
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/passion-joan-of-arc/The%20Passion%20of%20Joan%20of%20Arc%20%281928%29%20USA%20Criterion%20Bluray%2024fps%20Gaumont%20French%20Intertitles.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/CC_1917_10_22_TheAdventurer" group-title="Filmes Família",O Aventureiro (The Adventurer) - Chaplin (1917)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/CC_1917_10_22_TheAdventurer/CC_1917_10_22_TheAdventurer_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/CC_1917_06_17_TheImmigrant" group-title="Filmes Família",O Imigrante (The Immigrant) - Chaplin (1917)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/CC_1917_06_17_TheImmigrant/CC_1917_06_17_TheImmigrant_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/EasyStreet1917" group-title="Filmes Família",Rua da Paz (Easy Street) - Chaplin (1917)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/EasyStreet1917/Easy-Street-v2.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/a-dogs-life-1918-tmdb36208" group-title="Filmes Família",Vida de Cachorro (A Dog's Life) - Chaplin (1918)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/a-dogs-life-1918-tmdb36208/A%20Dog%27s%20Life%20%281918%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-the-saphead" group-title="Filmes Família",O Cabeça de Vento (The Saphead) - Buster Keaton (1920)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/silent-the-saphead/The%20Saphead.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/OneWeek" group-title="Filmes Família",Uma Semana (One Week) - Buster Keaton (1920)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/OneWeek/One_Week_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheGoat" group-title="Filmes Família",O Bode (The Goat) - Buster Keaton (1921)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheGoat/The_Goat_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/The_Three_Musketeers" group-title="Filmes Família",Os Três Mosqueteiros (The Three Musketeers) (1921)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/The_Three_Musketeers/TheThreeMusketeers_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/pay-day-1922-by-charlie-chaplin" group-title="Filmes Família",Dia de Pagamento (Pay Day) - Chaplin (1922)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/pay-day-1922-by-charlie-chaplin/Pay.Day.1922.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Grandmas_Boy_563" group-title="Filmes Família",O Menino da Vovó (Grandma's Boy) - Harold Lloyd (1922)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Grandmas_Boy_563/Grandmas_Boy_1922.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Cops1922" group-title="Filmes Família",Policiais (Cops) - Buster Keaton (1922)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Cops1922/Cops-v2.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-why-worry" group-title="Filmes Família",Não se Preocupe (Why Worry?) - Harold Lloyd (1923)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/silent-why-worry/Why%20Worry%3F.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/MyMovie_201801" group-title="Filmes Família",Nossa Hospitalidade (Our Hospitality) - Buster Keaton (1923)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/MyMovie_201801/My%20Movie.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-hot-water" group-title="Filmes Família",Água Quente (Hot Water) - Harold Lloyd (1924)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/silent-hot-water/Hot%20Water.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/mymovie_202004" group-title="Filmes Família",O Navegador (The Navigator) - Buster Keaton (1924)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/mymovie_202004/My%20Movie.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-girl-shy" group-title="Filmes Família",O Tímido (Girl Shy) - Harold Lloyd (1924)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/silent-girl-shy/Girl%20Shy.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-don-q-son-of-zorro" group-title="Filmes Família",Don Q, Filho do Zorro (Don Q, Son of Zorro) (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/silent-don-q-son-of-zorro/Don%20Q%20Son%20of%20Zorro.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-the-freshman" group-title="Filmes Família",O Calouro (The Freshman) - Harold Lloyd (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/silent-the-freshman/The%20Freshman.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/my-movie_202208" group-title="Filmes Família",Sete Oportunidades (Seven Chances) - Buster Keaton (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/my-movie_202208/My%20Movie.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/buster-keaton-battling-butler-1926-1" group-title="Filmes Família",O Boxeador (Battling Butler) - Buster Keaton (1926)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/buster-keaton-battling-butler-1926-1/Buster%20Keaton%20-%20Battling%20Butler%20%281926%29%20%281%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheBlackPirate1926DouglasFairbanksSRAndy" group-title="Filmes Família",O Pirata Negro (The Black Pirate) (1926)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheBlackPirate1926DouglasFairbanksSRAndy/TheBlackPirate1926DouglasFairbanksSRAndy_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/sunrise_1927" group-title="Filmes Família",Aurora (Sunrise: A Song of Two Humans) (1927)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/sunrise_1927/sunrise_1927.ia.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/college" group-title="Filmes Família",Vida de Estudante (College) - Buster Keaton (1927)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/college/College_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-cameraman-1928_202507" group-title="Filmes Família",O Cinegrafista (The Cameraman) - Buster Keaton (1928)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-cameraman-1928_202507/The%20Cameraman%20%281928%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-circus-charlie-chaplin" group-title="Filmes Família",O Circo (The Circus) - Chaplin (1928)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-circus-charlie-chaplin/Charlie.Chaplin.The.Circus.1928.720p.x264.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/speedy-1928-silent" group-title="Filmes Família",O Homem Veloz (Speedy) - Harold Lloyd (1928)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/speedy-1928-silent/Speedy%20%281928%29%20w.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-the-enchanted-drawing" group-title="Filmes Infantil",O Desenho Encantado (The Enchanted Drawing) (1900)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/silent-the-enchanted-drawing/The%20Enchanted%20Drawing.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Humorous_Phases_of_Funny_Faces_1906" group-title="Filmes Infantil",Fases Engraçadas de Rostos Engraçados (Humorous Phases of Funny Faces) (1906)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Humorous_Phases_of_Funny_Faces_1906/HumorousPhases06_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-winsor-mccay-the-famous-cartoonist-of-the-n-y-herald-and-his-moving-comics-aka-little-nemo" group-title="Filmes Infantil",O Pequeno Nemo (Little Nemo) (1911)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/silent-winsor-mccay-the-famous-cartoonist-of-the-n-y-herald-and-his-moving-comics-aka-little-nemo/Winsor%20McCay%2C%20the%20Famous%20Cartoonist%20of%20the%20N.Y.%20Herald%20and%20His%20Moving%20Comics%20AKA%20Little%20Nemo.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BillSpragueCollectionCinderella-MaryPickford-1914-PUBLICDOMAIN" group-title="Filmes Infantil",Cinderela (Cinderella) (1914)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/BillSpragueCollectionCinderella-MaryPickford-1914-PUBLICDOMAIN/Cinderella%20%281914%29%20Silent.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Gertie" group-title="Filmes Infantil",Gertie, a Dinossaura (Gertie the Dinosaur) (1914)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Gertie/GertietheDinosaur.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-snow-white" group-title="Filmes Infantil",Branca de Neve (Snow White) (1916)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/silent-snow-white/Snow%20White.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Krazy_kat_and_ignatz_mouse_at_the_circus_1916" group-title="Filmes Infantil",Krazy Kat e Ignatz no Circo (Krazy Kat and Ignatz Mouse at the Circus) (1916)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Krazy_kat_and_ignatz_mouse_at_the_circus_1916/Krazy_Kat_and_Ignatz_Mouse_at_the_circus_1916_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/ThePoorLittleRichGirl" group-title="Filmes Infantil",A Pobre Menina Rica (The Poor Little Rich Girl) (1917)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/ThePoorLittleRichGirl/PoorLittleRichGirl1917_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheLittlePrincess1917" group-title="Filmes Infantil",A Princesinha (The Little Princess) (1917)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheLittlePrincess1917/The%20Little%20Princess%201917.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/rosf11244588" group-title="Filmes Infantil",Rebecca do Sítio Ensolarado (Rebecca of Sunnybrook Farm) (1917)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/rosf11244588/rosf11244588.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the_blue_bird" group-title="Filmes Infantil",O Pássaro Azul (The Blue Bird) (1918)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the_blue_bird/The%20Blue%20Bird%20%281918%29%20Famous%20Players%20Lasky%20Corp..mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/DaddyLongLegs1919MaryPickford" group-title="Filmes Infantil",Papai Pernilongo (Daddy-Long-Legs) (1919)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/DaddyLongLegs1919MaryPickford/Daddy%20Long%20Legs%201919%20Mary%20Pickford.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-pollyanna" group-title="Filmes Infantil",Pollyanna (1920)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/silent-pollyanna/Pollyanna.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/LittleLordFauntleroy_201402" group-title="Filmes Infantil",O Pequeno Lord (Little Lord Fauntleroy) (1921)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/LittleLordFauntleroy_201402/MyMovieLlf.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/koko-the-clown-birthday" group-title="Filmes Infantil",Koko, o Palhaço: Aniversário (Koko the Clown: Birthday) (1922)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/koko-the-clown-birthday/KokoTheClownBirthday.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BillSpragueCollection-OLIVERTWISTPUBLICDOMAIN" group-title="Filmes Infantil",Oliver Twist (1922)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/BillSpragueCollection-OLIVERTWISTPUBLICDOMAIN/OLIVER%20TWIST%20%281922%20-%20Silent%29%20Jackie%20Coogan%20-%20Lon%20Chaney.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-felix-in-hollywood" group-title="Filmes Infantil",O Gato Félix em Hollywood (Felix in Hollywood) (1923)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/silent-felix-in-hollywood/Felix%20in%20Hollywood.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Felix_the_cat-all_balled_up" group-title="Filmes Infantil",O Gato Félix Enrolado (Felix the Cat: All Balled Up) (1924)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Felix_the_cat-all_balled_up/Felix_the_Cat-All_balled_up_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/LittleAnnieRooney_" group-title="Filmes Infantil",A Pequena Annie Rooney (Little Annie Rooney) (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/LittleAnnieRooney_/LittleAnnieRooney_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/FELIXTHECATTRIFLESWITHTIME" group-title="Filmes Infantil",O Gato Félix Brinca com o Tempo (Felix the Cat Trifles with Time) (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/FELIXTHECATTRIFLESWITHTIME/FELIXTHECATTRIFLESWITHTIME.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/OliverHardyTheWizardOfOz1925" group-title="Filmes Infantil",O Mágico de Oz (The Wizard of Oz) (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/OliverHardyTheWizardOfOz1925/Oliver%20Hardy%20-%20The%20Wizard%20Of%20Oz%201925.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Rosita1923MaryPickfordErnstLubitsch" group-title="Filmes Romance",Rosita (1923)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Rosita1923MaryPickfordErnstLubitsch/Rosita.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-merry-widow-1925_202503" group-title="Filmes Romance",A Viúva Alegre (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-merry-widow-1925_202503/The%20Merry%20Widow%201925.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/stella-dallas-1925" group-title="Filmes Romance",Stella Dallas (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/stella-dallas-1925/Stella%20Dallas%20%281925%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-temptress" group-title="Filmes Romance",A Tentadora (1926)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-temptress/The%20Temptress.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/thefleahandthedevil" group-title="Filmes Romance",Carne e o Diabo (1926)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/thefleahandthedevil/The%20Fleah%20and%20the%20Devil.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheShock.LonChaney" group-title="Filmes Romance",Amor (1927)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheShock.LonChaney/Love.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/it-1927" group-title="Filmes Romance",It (A Garota It) (1927)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/it-1927/It%20%20%281927%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheStudentPrince_201611" group-title="Filmes Romance",O Príncipe Estudante (1927)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheStudentPrince_201611/The%20Student%20Prince.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/quality-street-1927" group-title="Filmes Romance",Rua da Qualidade (1927)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/quality-street-1927/Quality%20Street%20%281927%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/7th-heaven" group-title="Filmes Romance",Sétimo Céu (1927)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/7th-heaven/7th%20Heaven.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/street-angel-frank-borzage-1928" group-title="Filmes Romance",Anjo das Ruas (1928)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/street-angel-frank-borzage-1928/STREET%20ANGEL%20%28Frank%20Borzage%2C%201928%29%20.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BillSpragueCollection-LilacTimeColleenMoore" group-title="Filmes Romance",Tempo de Lilases (1928)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/BillSpragueCollection-LilacTimeColleenMoore/El%20gran%20combate%20%281928%20USA%29%20Lilac%20time.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-divine-lady-1929_202507" group-title="Filmes Romance",A Divina Dama (1929)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-divine-lady-1929_202507/The%20Divine%20Lady%20%281929%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheTamingOfTheShrew" group-title="Filmes Romance",A Megera Domada (1929)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheTamingOfTheShrew/1929-TheTamingOfTheShrewsamTaylorMaryPickfordDouglasFairbanks.1929.vhsrip.divx.by.ancademi.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-love-parade-1929_202507" group-title="Filmes Romance",A Parada do Amor (1929)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-love-parade-1929_202507/The%20Love%20Parade%20%281929%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/coquette-1929" group-title="Filmes Romance",Coquette (1929)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/coquette-1929/Coquette%201929.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/queenkelly1929" group-title="Filmes Romance",Rainha Kelly (1929)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/queenkelly1929/queenkelly.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/rio-rita-1929_202505" group-title="Filmes Romance",Rio Rita (1929)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/rio-rita-1929_202505/Rio_Rita_%281929%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/NothingSacred" group-title="Filmes Romance",Nada Sagrado (1937)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/NothingSacred/NothingSacred.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/AStarIsBorn" group-title="Filmes Romance",Nasce uma Estrela (1937)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/AStarIsBorn/AStarIsBorn_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/made_for_each_other_film" group-title="Filmes Romance",Feitos um para o Outro (1939)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/made_for_each_other_film/made_for_each_other_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/penny_serenade" group-title="Filmes Romance",Serenata ao Luar (1941)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/penny_serenade/penny_serenade_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/till_the_clouds_roll_by" group-title="Filmes Romance",Até as Nuvens Passarem (1946)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/till_the_clouds_roll_by/till_the_clouds_roll_by_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/royal_wedding" group-title="Filmes Romance",Núpcias Reais (1951)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/royal_wedding/royal_wedding_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/brokenblossoms1919" group-title="Filmes Drama",Lírio Partido (1919)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/brokenblossoms1919/Broken_Blossoms_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/a-woman-of-paris-a-drama-of-fate-1923-by-charlie-chaplin" group-title="Filmes Drama",Casamento ou Luxo (1923)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/a-woman-of-paris-a-drama-of-fate-1923-by-charlie-chaplin/A%20Woman%20of%20Paris%2C%20A%20Drama%20of%20Fate%20%281923%29%20by%20Charlie%20Chaplin.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-the-last-laugh" group-title="Filmes Drama",A Última Gargalhada (1924)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/silent-the-last-laugh/The%20Last%20Laugh.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/greed1924" group-title="Filmes Drama",Ouro e Maldição (1924)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/greed1924/greed_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-the-big-parade" group-title="Filmes Drama",A Grande Parada (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/silent-the-big-parade/The%20Big%20Parade.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BattleshipPotemkin" group-title="Filmes Drama",O Encouraçado Potemkin (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/BattleshipPotemkin/Battleship_Potemkin_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/beau-geste" group-title="Filmes Drama",Beau Geste (1926)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/beau-geste/Beau%20Geste.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/whatpriceglory1926raoulwalsh" group-title="Filmes Drama",Que Preço a Glória? (1926)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/whatpriceglory1926raoulwalsh/What%20Price%20Glory%20%281926%29%20Raoul%20Walsh.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/underworld_202506" group-title="Filmes Drama",Submundo (1927)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/underworld_202506/Underworld.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheCrowd1928" group-title="Filmes Drama",A Multidão (1928)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheCrowd1928/The%20Crowd%20%281928%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-last-command" group-title="Filmes Drama",A Última Ordem (1928)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-last-command/The%20Last%20Command.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-docks-of-new-york" group-title="Filmes Drama",As Docas de Nova York (1928)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-docks-of-new-york/The%20Docks%20of%20New%20York.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-wind-1928_202505" group-title="Filmes Drama",O Vento (1928)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-wind-1928_202505/The%20Wind%20%281928%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/four-sons_1928" group-title="Filmes Drama",Quatro Filhos (1928)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/four-sons_1928/four-sons_1928.ia.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/sadie-thompson" group-title="Filmes Drama",Sadie Thompson (1928)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/sadie-thompson/Sadie%20Thompson.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/pandoras.-box-1929" group-title="Filmes Drama",A Caixa de Pandora (1929)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/pandoras.-box-1929/Pandoras.Box%20%281929%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Applause_1929" group-title="Filmes Drama",Aplauso (1929)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Applause_1929/Applause_1929.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/meet_john_doe" group-title="Filmes Drama",Adorável Vagabundo (1941)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/meet_john_doe/meet_john_doe_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/LadyofBurlesque" group-title="Filmes Drama",A Dama do Cabaré (1943)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/LadyofBurlesque/LadyofBurlesque.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/GuestInTheHouse1944" group-title="Filmes Drama",Hóspede na Casa (1944)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/GuestInTheHouse1944/GuestInTheHouse1944.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheChase_" group-title="Filmes Drama",A Perseguição (1946)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheChase_/TheChase.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Whistle_Stop" group-title="Filmes Drama",Parada Obrigatória (1946)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Whistle_Stop/Whistle_Stop.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Jackie_Robinson_Story_The" group-title="Filmes Drama",A História de Jackie Robinson (1950)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Jackie_Robinson_Story_The/jrs.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/cause_for_alarm_1951" group-title="Filmes Drama",Motivo de Alarme (1951)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/cause_for_alarm_1951/cause_for_alarm_1951.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/kansascityconfidencial" group-title="Filmes Drama",Cidade do Crime (1952)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/kansascityconfidencial/kansascityconfidencial_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/bigamist_the" group-title="Filmes Drama",O Bígamo (1953)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/bigamist_the/the_bigamist_512kb.mp4
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/a-dogs-life-1918-directed-by-charlie-chaplin" group-title="Filmes Comédia",Vida de Cachorro (1918)
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/a-dogs-life-1918-directed-by-charlie-chaplin/A%20Dog%E2%80%99s%20Life%20%281918%29%20Directed%20by%20Charlie%20Chaplin.mp4
@@ -627,237 +250,72 @@ https://archive.org/download/RoadToBali1952_201612/Road_To_Bali_%281952%29.mp4
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BeatTheDevil1953" group-title="Filmes Comédia",Mais Forte que o Diabo (1953)
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/BeatTheDevil1953/BeatTheDevil1954_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/HellsHinges" group-title="Filmes Ação e Aventura",As Portas do Inferno (1916)
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheBattleOfTheSomme1916Film" group-title="Filmes de Guerra",A Batalha do Somme (The Battle of the Somme) (1916)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/HellsHinges/Hell%27s%20Hinges%2C%20W.%20S.%20Hart.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TarzanoftheApes1918AndyDivx" group-title="Filmes Ação e Aventura",Tarzan dos Macacos (1918)
+https://archive.org/download/TheBattleOfTheSomme1916Film/The%20Battle%20of%20the%20Somme%20%281916%20film%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/hearts-of-the-world" group-title="Filmes de Guerra",Corações do Mundo (Hearts of the World) (1918)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TarzanoftheApes1918AndyDivx/TarzanoftheApes1918AndyDivx.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BillSpragueCollectionTheTollGate" group-title="Filmes Ação e Aventura",O Pedágio (1920)
+https://archive.org/download/hearts-of-the-world/Hearts%20of%20the%20World.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/shoulder-arms-1918-charlie-chaplin-short" group-title="Filmes de Guerra",Ombro, Armas! (Shoulder Arms) - Chaplin (1918)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/BillSpragueCollectionTheTollGate/The%20Toll%20Gate%20%281920%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/ORPHANSOFTHESTORM1921D.W.GriffithLillianGishDorothyGish" group-title="Filmes Ação e Aventura",Órfãs da Tempestade (1921)
+https://archive.org/download/shoulder-arms-1918-charlie-chaplin-short/Shoulder%20Arms%20%281918%29%20%5BCharlie%20Chaplin%5D%20%5E720p%2C4%3B3.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-four-horsemen-of-the-apocalypse-1921" group-title="Filmes de Guerra",Os Quatro Cavaleiros do Apocalipse (1921)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/ORPHANSOFTHESTORM1921D.W.GriffithLillianGishDorothyGish/ORPHANS%20OF%20THE%20STORM%20%281921%29%20--%20D.W.%20Griffith%2C%20Lillian%20Gish%2C%20Dorothy%20Gish.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BLOODANDSAND1922RudolphValentinoNitaNaldiLilaLee" group-title="Filmes Ação e Aventura",Sangue e Areia (1922)
+https://archive.org/download/the-four-horsemen-of-the-apocalypse-1921/%20The%20Four%20Horsemen%20of%20the%20Apocalypse%20%281921%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-big-parade-1925" group-title="Filmes de Guerra",O Grande Desfile (The Big Parade) (1925)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/BLOODANDSAND1922RudolphValentinoNitaNaldiLilaLee/BLOOD%20AND%20SAND%20%281922%29%20--%20Rudolph%20Valentino%2C%20Nita%20Naldi%2C%20Lila%20Lee.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/AMERICA1924D.W.GriffithNeilHamiltonCarolDempsterLionelBarrymore" group-title="Filmes Ação e Aventura",América (1924)
+https://archive.org/download/the-big-parade-1925/The%20Big%20Parade%201925.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/what-price-glory-1926" group-title="Filmes de Guerra",O Preço da Glória (What Price Glory) (1926)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/AMERICA1924D.W.GriffithNeilHamiltonCarolDempsterLionelBarrymore/AMERICA%20%281924%29%20--%20D.W.%20Griffith%2C%20Neil%20Hamilton%2C%20Carol%20Dempster%2C%20Lionel%20Barrymore.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/monsieur-beaucaire-paramount-1924" group-title="Filmes Ação e Aventura",Monsieur Beaucaire (1924)
+https://archive.org/download/what-price-glory-1926/What%20Price%20Glory%20%281926%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/wings_1927" group-title="Filmes de Guerra",Asas (Wings) (1927)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/monsieur-beaucaire-paramount-1924/Monsieur%20Beaucaire%20%28Paramount%2C%201924%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/THEEAGLE1925RudolphValentinoVilmaBanky" group-title="Filmes Ação e Aventura",A Águia (1925)
+https://archive.org/download/wings_1927/Wings%20%281927%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/gov.fdr.145" group-title="Filmes de Guerra",A Batalha de Midway (1942)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/THEEAGLE1925RudolphValentinoVilmaBanky/THE%20EAGLE%20%281925%29%20--%20Rudolph%20Valentino%2C%20Vilma%20Banky.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-dick-turpin" group-title="Filmes Ação e Aventura",Dick Turpin (1925)
+https://archive.org/download/gov.fdr.145/gov.fdr.145_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/gov.fdr.44" group-title="Filmes de Guerra",Por Que Lutamos: Prelúdio para a Guerra (1942)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/silent-dick-turpin/Dick%20Turpin.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TUMBLEWEEDS1925WilliamS.HartBarbaraBedford" group-title="Filmes Ação e Aventura",Tumbleweeds (1925)
+https://archive.org/download/gov.fdr.44/gov.fdr.44_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/gov.ntis.ava18528vnb1" group-title="Filmes de Guerra",7 de Dezembro (December 7th) (1943)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TUMBLEWEEDS1925WilliamS.HartBarbaraBedford/TUMBLEWEEDS%20%281925%29%20--%20William%20S.%20Hart%2C%20Barbara%20Bedford.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-sea-beast-1926" group-title="Filmes Ação e Aventura",A Fera do Mar (Moby Dick) (1926)
+https://archive.org/download/gov.ntis.ava18528vnb1/gov.ntis.ava18528vnb1_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/4-the-battle-of-britain" group-title="Filmes de Guerra",Por Que Lutamos: A Batalha da Inglaterra (1943)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-sea-beast-1926/The%20Sea%20Beast%201926.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/don-juan-1926" group-title="Filmes Ação e Aventura",Don Juan (1926)
+https://archive.org/download/4-the-battle-of-britain/%234%20The%20Battle%20of%20Britain.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/5-the-battle-of-russia" group-title="Filmes de Guerra",Por Que Lutamos: A Batalha da Rússia (1943)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/don-juan-1926/Don_Juan_%281926%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/SONOFTHESHEIK1926RudolphValentino" group-title="Filmes Ação e Aventura",O Filho do Sheik (1926)
+https://archive.org/download/5-the-battle-of-russia/%235%20The%20Battle%20of%20Russia.ia.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/divide-and-conquer-1943" group-title="Filmes de Guerra",Por Que Lutamos: Dividir e Conquistar (1943)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/SONOFTHESHEIK1926RudolphValentino/SON%20OF%20THE%20SHEIK%20%281926%29%20-%20Rudolph%20Valentino.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/1926-the-great-k-a-train-robbery" group-title="Filmes Ação e Aventura",O Grande Assalto ao Trem K&A (1926)
+https://archive.org/download/divide-and-conquer-1943/Divide%20and%20Conquer%201943.ia.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/wwf_the_nazis_strike" group-title="Filmes de Guerra",Por Que Lutamos: Os Nazistas Atacam (1943)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/1926-the-great-k-a-train-robbery/1926%20-%20The%20Great%20K%20%26%20A%20Train%20Robbery.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/old-ironsides" group-title="Filmes Ação e Aventura",O Velho Couraçado (1926)
+https://archive.org/download/wwf_the_nazis_strike/the_nazis_strike_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/report-from-the-aleutians-1943" group-title="Filmes de Guerra",Relatório das Aleutas (Report from the Aleutians) (1943)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/old-ironsides/Old%20Ironsides.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheBelovedRogue" group-title="Filmes Ação e Aventura",O Amado Vagabundo (1927)
+https://archive.org/download/report-from-the-aleutians-1943/Report%20from%20the%20Aleutians%20%281943%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-fighting-lady-1944" group-title="Filmes de Guerra",A Dama Lutadora (The Fighting Lady) (1944)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheBelovedRogue/TheBelovedRogue.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TwilightOfAWomansSoulsilent" group-title="Filmes Ação e Aventura",O Gaúcho (1927)
+https://archive.org/download/the-fighting-lady-1944/The%20Fighting%20Lady%201944.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/23554MarinesTakeTarawaColorRetransferWarp" group-title="Filmes de Guerra",Com os Fuzileiros em Tarawa (1944)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TwilightOfAWomansSoulsilent/The%20Goucho.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/WeatOfZanzibar" group-title="Filmes Ação e Aventura",A Oeste de Zanzibar (1928)
+https://archive.org/download/23554MarinesTakeTarawaColorRetransferWarp/23554%20Marines%20Take%20Tarawa%20Color%20Retransfer%20Warp.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-memphis-belle-a-story-of-a-flying-fortress-1944-documentary-boeing-b-17-21100-hd" group-title="Filmes de Guerra",Memphis Belle: A História de uma Fortaleza Voadora (1944)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/WeatOfZanzibar/Weat%20of%20Zanzibar.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/across-to-singapore-1928-dvd-mkv" group-title="Filmes Ação e Aventura",Rumo a Singapura (1928)
+https://archive.org/download/the-memphis-belle-a-story-of-a-flying-fortress-1944-documentary-boeing-b-17-21100-hd/The%20Memphis%20Belle_%20A%20Story%20of%20a%20Flying%20Fortress%20-%201944%20Documentary%2C%20Boeing%20B-17%2021100%20HD.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/wwf_the_battle_of_china" group-title="Filmes de Guerra",Por Que Lutamos: A Batalha da China (1944)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/across-to-singapore-1928-dvd-mkv/Across%20to%20Singapore%20%281928%29%20%7Btmdb-142159%7D%20%5BDVD%5D%5BAC3%202.0%5D%5BMPEG2%5D-archive.org.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/tempest-1928" group-title="Filmes Ação e Aventura",Tempestade (1928)
+https://archive.org/download/wwf_the_battle_of_china/the_battle_of_china_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/battle_of_san_pietro" group-title="Filmes de Guerra",A Batalha de San Pietro (1945)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/tempest-1928/Tempest%20%281928%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/1929TheMysteriousIsland" group-title="Filmes Ação e Aventura",A Ilha Misteriosa (1929)
+https://archive.org/download/battle_of_san_pietro/battle_of_san_pietro_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/wwf_war_comes_to_america" group-title="Filmes de Guerra",Por Que Lutamos: A Guerra Chega à América (1945)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/1929TheMysteriousIsland/1929%20-%20The%20Mysterious%20Island.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheIronMask1929CompleteSilent101minVersion" group-title="Filmes Ação e Aventura",A Máscara de Ferro (1929)
+https://archive.org/download/wwf_war_comes_to_america/war_comes_to_america_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/let-there-be-light-use-this-version" group-title="Filmes de Guerra",Que Haja Luz (Let There Be Light) (1946)
 #EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheIronMask1929CompleteSilent101minVersion/The_Iron_Mask_Silent_101minute_version.mpg_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BloodOnTheSun1945JAMESCAGNEY" group-title="Filmes Ação e Aventura",Sangue no Sol (1945)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/BloodOnTheSun1945JAMESCAGNEY/Blood%20On%20The%20Sun%20%281945%29%20JAMES%20CAGNEY.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/ThePenalty_201312" group-title="Filmes Clássicos",A Penalidade (1920)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/ThePenalty_201312/The%20Penalty.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/way-down-east-1920" group-title="Filmes Clássicos",Longe, Muito Longe (1920)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/way-down-east-1920/Way%20Down%20East%20%281920%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheConqueringPower" group-title="Filmes Clássicos",O Poder de Conquista (1921)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheConqueringPower/TheConqueringPowerrexIngram1921RudolphValentinoAliceTerry.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/mymovie_20190920" group-title="Filmes Clássicos",Aquele que Recebe as Bofetadas (1924)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/mymovie_20190920/My%20Movie.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-the-marriage-circle" group-title="Filmes Clássicos",O Círculo do Casamento (1924)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/silent-the-marriage-circle/The%20Marriage%20Circle.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/LadyWindermeresFan" group-title="Filmes Clássicos",O Leque de Lady Windermere (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/LadyWindermeresFan/LadyWindermeresFan_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/sparrows-1926-by-william-beaudine" group-title="Filmes Clássicos",Filhos da Tempestade (Sparrows) (1926)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/sparrows-1926-by-william-beaudine/Sparrows_%281926%29%20by%20William%20Beaudine.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/it_20190801" group-title="Filmes Clássicos",Aquela Garota (1927)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/it_20190801/iT.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-unknown.-lon-chaney.-joan-crawford" group-title="Filmes Clássicos",O Desconhecido (1927)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-unknown.-lon-chaney.-joan-crawford/The%20Unknown.%20Lon%20Chaney.%20Joan%20Crawford.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/garbothemysteriousladyfredniblo1928repopo" group-title="Filmes Clássicos",A Dama Misteriosa (1928)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/garbothemysteriousladyfredniblo1928repopo/%5BGarbo%5D%20The%20Mysterious%20Lady%20%28Fred%20Niblo%2C%201928%29%20%5BRePoPo%5D.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/street-angel-fox-film-corporation-1928" group-title="Filmes Clássicos",Anjo da Rua (1928)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/street-angel-fox-film-corporation-1928/Street%20Angel%20%28Fox%20Film%20Corporation%2C%201928%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/of-human-bondage_202605" group-title="Filmes Clássicos",Servidão Humana (1934)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/of-human-bondage_202605/Of%20Human%20Bondage.ia.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/nothingsacred1937" group-title="Filmes Clássicos",Nada É Sagrado (1937)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/nothingsacred1937/Nothing%20Sacred%20%281937%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/AStarIsBorn1937FullHDMovie" group-title="Filmes Clássicos",Uma Estrela Nasce (1937)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/AStarIsBorn1937FullHDMovie/AStarIsBorn%281937%29FullHDMovie.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/clacinonl_SaltOfTheEarth" group-title="Filmes Clássicos",O Sal da Terra (1954)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/clacinonl_SaltOfTheEarth/salt_of_the_earth.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheBigComboCornellWilde1955BOO" group-title="Filmes Clássicos",O Império do Crime (1955)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheBigComboCornellWilde1955BOO/TheBigComboCornellWilde1955BOO.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/HouseOnHauntedHill1959" group-title="Filmes Clássicos",A Casa dos Maus Espíritos (1959)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/HouseOnHauntedHill1959/House-On-Haunted-Hill.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheLastManOnEarth_72" group-title="Filmes Clássicos",O Último Homem na Terra (1964)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheLastManOnEarth_72/the_last_man_on_earth.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/1913fantomas1alombredelaguillotine" group-title="Filmes Crime e Suspense",Fantômas: À Sombra da Guilhotina (1913)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/1913fantomas1alombredelaguillotine/1913-Fant%C3%B4mas_1-%C3%80_l%27ombre_de_la_guillotine.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/OutsideTheLaw" group-title="Filmes Crime e Suspense",Fora da Lei (1920)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/OutsideTheLaw/OutsideTheLaw.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/ThePenalty" group-title="Filmes Crime e Suspense",O Castigo (1920)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/ThePenalty/The_Penalty.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/DrJekyllandMrHyde" group-title="Filmes Crime e Suspense",O Médico e o Monstro (1920)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/DrJekyllandMrHyde/DrJekyllandMrHyde_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Ace_of_Hearts_1921" group-title="Filmes Crime e Suspense",Ás de Copas (1921)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Ace_of_Hearts_1921/Ace_of_Hearts_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Dr.MabuseTheGamblerdr.MabuseDerSpieler1922Part1" group-title="Filmes Crime e Suspense",Dr. Mabuse, o Jogador – Parte 1 (1922)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Dr.MabuseTheGamblerdr.MabuseDerSpieler1922Part1/DrMabuseDerSpielerPart11922_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/WaxWorks" group-title="Filmes Crime e Suspense",O Gabinete das Figuras de Cera (1924)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/WaxWorks/Waxwork.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/ThePhantomoftheOpera" group-title="Filmes Crime e Suspense",O Fantasma da Ópera (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/ThePhantomoftheOpera/Phantom_of_the_Opera_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the.unholy.three.1925" group-title="Filmes Crime e Suspense",O Trio Infernal (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the.unholy.three.1925/The.Unholy.Three.%281925%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheBat1926WithSoundtrack" group-title="Filmes Crime e Suspense",O Morcego (1926)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheBat1926WithSoundtrack/TheBat1926WithSoundtrack_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheCatAndTheCanary_201511" group-title="Filmes Crime e Suspense",O Gato e o Canário (1927)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheCatAndTheCanary_201511/The_Cat_and_the_Canary.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-lodger-a-story-of-the-london-fog-1927" group-title="Filmes Crime e Suspense",O Inquilino (1927)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-lodger-a-story-of-the-london-fog-1927/The%20Lodger%3A%20A%20Story%20of%20the%20London%20Fog%20%281927%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/underworld_202108" group-title="Filmes Crime e Suspense",Paixão e Sangue (1927)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/underworld_202108/Underworld.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/beggars-of-life-1928" group-title="Filmes Crime e Suspense",Mendigos da Vida (1928)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/beggars-of-life-1928/Beggars%20of%20Life%20%281928%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/blackmail-hitchcock-1929" group-title="Filmes Crime e Suspense",Chantagem e Confissão (1929)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/blackmail-hitchcock-1929/Blackmail%20Hitchcock%201929.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/CanaryMurderCase" group-title="Filmes Crime e Suspense",O Assassinato do Canário (1929)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/CanaryMurderCase/The_Canary_Murder_Case_1929.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Algiers_" group-title="Filmes Crime e Suspense",Argel (1938)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Algiers_/Algiers.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Wives_under_Suspicion_1938" group-title="Filmes Crime e Suspense",Esposas sob Suspeita (1938)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Wives_under_Suspicion_1938/Wives_under_Suspicion_1938.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Topper_Returns_41" group-title="Filmes Crime e Suspense",A Volta de Topper (1941)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Topper_Returns_41/Topper_Returns_41_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/scarlet-street-1945" group-title="Filmes Crime e Suspense",Almas Perversas (1945)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/scarlet-street-1945/Scarlet%20Street%20%281945%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Detour" group-title="Filmes Crime e Suspense",Curva do Destino (1945)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Detour/Detour.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Blood_on_the_Sun" group-title="Filmes Crime e Suspense",Sangue sobre o Sol (1945)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Blood_on_the_Sun/Blood_on_the_Sun_1945.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheStranger_0" group-title="Filmes Crime e Suspense",O Estranho (1946)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheStranger_0/The_Stranger.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-strange-love-of-martha-ivers-1946" group-title="Filmes Crime e Suspense",O Estranho Amor de Martha Ivers (1946)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-strange-love-of-martha-ivers-1946/The%20Strange%20Love%20of%20Martha%20Ivers%20%281946%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheRedHouse" group-title="Filmes Crime e Suspense",A Casa Vermelha (1947)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheRedHouse/The_Red_House.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/HeWalkedByNight720p1948" group-title="Filmes Crime e Suspense",O Demônio da Noite (1948)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/HeWalkedByNight720p1948/HeWalkedByNight720p.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheAmazingMr.X1948Avi" group-title="Filmes Crime e Suspense",O Misterioso Sr. X (1948)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheAmazingMr.X1948Avi/The_Amazing_Mr_X.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/doa_1949" group-title="Filmes Crime e Suspense",Com as Horas Contadas (1949)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/doa_1949/doa_1949.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/impact" group-title="Filmes Crime e Suspense",Impacto (1949)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/impact/impact.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/too.-late.for.-tears.-1949.-br-rip.-en-sub.x-264-mulvacoded" group-title="Filmes Crime e Suspense",Tarde Demais para Lágrimas (1949)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/too.-late.for.-tears.-1949.-br-rip.-en-sub.x-264-mulvacoded/Too.Late.for.Tears.1949.BrRip.EN-SUB.x264-%5BMULVAcoded%5D.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Quicksand_clear" group-title="Filmes Crime e Suspense",Areia Movediça (1950)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Quicksand_clear/Quicksand.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/1950-woman-on-the-run-la-fugitiva-norman-foster-vo" group-title="Filmes Crime e Suspense",Mulher em Fuga (1950)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/1950-woman-on-the-run-la-fugitiva-norman-foster-vo/1950%20-%20Woman%20on%20the%20Run%20-%20La%20fugitiva%20-%20Norman%20Foster%20-%20VO.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Kansas_City_Confidential_1952" group-title="Filmes Crime e Suspense",O Quarto Homem (1952)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Kansas_City_Confidential_1952/Kansas_City_Confidential_1952.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Hitch_Hiker" group-title="Filmes Crime e Suspense",O Mundo Odeia-me (1953)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/Hitch_Hiker/Hitch-Hiker.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/suddenly" group-title="Filmes Crime e Suspense",Meu Ofício É Matar (1954)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/suddenly/suddenly.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/The_Big_Combo_1955" group-title="Filmes Crime e Suspense",Império do Crime (1955)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/The_Big_Combo_1955/Big_Combo_1955.mp4
+https://archive.org/download/let-there-be-light-use-this-version/LET%20THERE%20BE%20LIGHT_USE%20THIS%20VERSION.mp4
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/le-voyage-dans-la-lune-1902-georges-melies" group-title="Filmes Ficção e Fantasia",Viagem à Lua (1902)
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/le-voyage-dans-la-lune-1902-georges-melies/Le%20Voyage%20Dans%20La%20Lune%20-%20%281902%29%20-%20Georges%20M%C3%A9li%C3%A8s.ia.mp4
@@ -960,72 +418,6 @@ https://archive.org/download/the_brain_that_wouldnt_die_201712/the_brain_that_wo
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/SantaClausConquerstheMartians1964" group-title="Filmes Ficção e Fantasia",Papai Noel Conquista os Marcianos (1964)
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/SantaClausConquerstheMartians1964/SantaClausConquerstheMartians1964.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheBattleOfTheSomme1916Film" group-title="Filmes de Guerra",A Batalha do Somme (The Battle of the Somme) (1916)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/TheBattleOfTheSomme1916Film/The%20Battle%20of%20the%20Somme%20%281916%20film%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/hearts-of-the-world" group-title="Filmes de Guerra",Corações do Mundo (Hearts of the World) (1918)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/hearts-of-the-world/Hearts%20of%20the%20World.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/shoulder-arms-1918-charlie-chaplin-short" group-title="Filmes de Guerra",Ombro, Armas! (Shoulder Arms) - Chaplin (1918)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/shoulder-arms-1918-charlie-chaplin-short/Shoulder%20Arms%20%281918%29%20%5BCharlie%20Chaplin%5D%20%5E720p%2C4%3B3.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-four-horsemen-of-the-apocalypse-1921" group-title="Filmes de Guerra",Os Quatro Cavaleiros do Apocalipse (1921)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-four-horsemen-of-the-apocalypse-1921/%20The%20Four%20Horsemen%20of%20the%20Apocalypse%20%281921%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-big-parade-1925" group-title="Filmes de Guerra",O Grande Desfile (The Big Parade) (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-big-parade-1925/The%20Big%20Parade%201925.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/what-price-glory-1926" group-title="Filmes de Guerra",O Preço da Glória (What Price Glory) (1926)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/what-price-glory-1926/What%20Price%20Glory%20%281926%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/wings_1927" group-title="Filmes de Guerra",Asas (Wings) (1927)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/wings_1927/Wings%20%281927%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/gov.fdr.145" group-title="Filmes de Guerra",A Batalha de Midway (1942)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/gov.fdr.145/gov.fdr.145_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/gov.fdr.44" group-title="Filmes de Guerra",Por Que Lutamos: Prelúdio para a Guerra (1942)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/gov.fdr.44/gov.fdr.44_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/gov.ntis.ava18528vnb1" group-title="Filmes de Guerra",7 de Dezembro (December 7th) (1943)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/gov.ntis.ava18528vnb1/gov.ntis.ava18528vnb1_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/4-the-battle-of-britain" group-title="Filmes de Guerra",Por Que Lutamos: A Batalha da Inglaterra (1943)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/4-the-battle-of-britain/%234%20The%20Battle%20of%20Britain.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/5-the-battle-of-russia" group-title="Filmes de Guerra",Por Que Lutamos: A Batalha da Rússia (1943)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/5-the-battle-of-russia/%235%20The%20Battle%20of%20Russia.ia.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/divide-and-conquer-1943" group-title="Filmes de Guerra",Por Que Lutamos: Dividir e Conquistar (1943)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/divide-and-conquer-1943/Divide%20and%20Conquer%201943.ia.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/wwf_the_nazis_strike" group-title="Filmes de Guerra",Por Que Lutamos: Os Nazistas Atacam (1943)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/wwf_the_nazis_strike/the_nazis_strike_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/report-from-the-aleutians-1943" group-title="Filmes de Guerra",Relatório das Aleutas (Report from the Aleutians) (1943)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/report-from-the-aleutians-1943/Report%20from%20the%20Aleutians%20%281943%29.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-fighting-lady-1944" group-title="Filmes de Guerra",A Dama Lutadora (The Fighting Lady) (1944)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-fighting-lady-1944/The%20Fighting%20Lady%201944.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/23554MarinesTakeTarawaColorRetransferWarp" group-title="Filmes de Guerra",Com os Fuzileiros em Tarawa (1944)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/23554MarinesTakeTarawaColorRetransferWarp/23554%20Marines%20Take%20Tarawa%20Color%20Retransfer%20Warp.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-memphis-belle-a-story-of-a-flying-fortress-1944-documentary-boeing-b-17-21100-hd" group-title="Filmes de Guerra",Memphis Belle: A História de uma Fortaleza Voadora (1944)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/the-memphis-belle-a-story-of-a-flying-fortress-1944-documentary-boeing-b-17-21100-hd/The%20Memphis%20Belle_%20A%20Story%20of%20a%20Flying%20Fortress%20-%201944%20Documentary%2C%20Boeing%20B-17%2021100%20HD.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/wwf_the_battle_of_china" group-title="Filmes de Guerra",Por Que Lutamos: A Batalha da China (1944)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/wwf_the_battle_of_china/the_battle_of_china_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/battle_of_san_pietro" group-title="Filmes de Guerra",A Batalha de San Pietro (1945)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/battle_of_san_pietro/battle_of_san_pietro_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/wwf_war_comes_to_america" group-title="Filmes de Guerra",Por Que Lutamos: A Guerra Chega à América (1945)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/wwf_war_comes_to_america/war_comes_to_america_512kb.mp4
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/let-there-be-light-use-this-version" group-title="Filmes de Guerra",Que Haja Luz (Let There Be Light) (1946)
-#EXT-X-PLAYLIST-TYPE:VOD
-https://archive.org/download/let-there-be-light-use-this-version/LET%20THERE%20BE%20LIGHT_USE%20THIS%20VERSION.mp4
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheGreatTrainRobbery_555" group-title="Filmes Faroeste",O Grande Roubo do Trem (The Great Train Robbery) (1903)
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/TheGreatTrainRobbery_555/TheGreatTrainRobbery.mp4
@@ -1164,6 +556,686 @@ https://archive.org/download/OneEyedJacks.mp4/One_Eyed_Jacks.mp4.mp4
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-deadly-companions-1961" group-title="Filmes Faroeste",Os Companheiros Mortais (The Deadly Companions) - Sam Peckinpah (1961)
 #EXT-X-PLAYLIST-TYPE:VOD
 https://archive.org/download/the-deadly-companions-1961/The%20Deadly%20Companions%20%281961%29.ia.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Rosita1923MaryPickfordErnstLubitsch" group-title="Filmes Romance",Rosita (1923)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Rosita1923MaryPickfordErnstLubitsch/Rosita.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-merry-widow-1925_202503" group-title="Filmes Romance",A Viúva Alegre (1925)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the-merry-widow-1925_202503/The%20Merry%20Widow%201925.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/stella-dallas-1925" group-title="Filmes Romance",Stella Dallas (1925)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/stella-dallas-1925/Stella%20Dallas%20%281925%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-temptress" group-title="Filmes Romance",A Tentadora (1926)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the-temptress/The%20Temptress.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/thefleahandthedevil" group-title="Filmes Romance",Carne e o Diabo (1926)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/thefleahandthedevil/The%20Fleah%20and%20the%20Devil.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheShock.LonChaney" group-title="Filmes Romance",Amor (1927)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheShock.LonChaney/Love.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/it-1927" group-title="Filmes Romance",It (A Garota It) (1927)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/it-1927/It%20%20%281927%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheStudentPrince_201611" group-title="Filmes Romance",O Príncipe Estudante (1927)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheStudentPrince_201611/The%20Student%20Prince.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/quality-street-1927" group-title="Filmes Romance",Rua da Qualidade (1927)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/quality-street-1927/Quality%20Street%20%281927%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/7th-heaven" group-title="Filmes Romance",Sétimo Céu (1927)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/7th-heaven/7th%20Heaven.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/street-angel-frank-borzage-1928" group-title="Filmes Romance",Anjo das Ruas (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/street-angel-frank-borzage-1928/STREET%20ANGEL%20%28Frank%20Borzage%2C%201928%29%20.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BillSpragueCollection-LilacTimeColleenMoore" group-title="Filmes Romance",Tempo de Lilases (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/BillSpragueCollection-LilacTimeColleenMoore/El%20gran%20combate%20%281928%20USA%29%20Lilac%20time.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-divine-lady-1929_202507" group-title="Filmes Romance",A Divina Dama (1929)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the-divine-lady-1929_202507/The%20Divine%20Lady%20%281929%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheTamingOfTheShrew" group-title="Filmes Romance",A Megera Domada (1929)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheTamingOfTheShrew/1929-TheTamingOfTheShrewsamTaylorMaryPickfordDouglasFairbanks.1929.vhsrip.divx.by.ancademi.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-love-parade-1929_202507" group-title="Filmes Romance",A Parada do Amor (1929)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the-love-parade-1929_202507/The%20Love%20Parade%20%281929%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/coquette-1929" group-title="Filmes Romance",Coquette (1929)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/coquette-1929/Coquette%201929.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/queenkelly1929" group-title="Filmes Romance",Rainha Kelly (1929)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/queenkelly1929/queenkelly.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/rio-rita-1929_202505" group-title="Filmes Romance",Rio Rita (1929)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/rio-rita-1929_202505/Rio_Rita_%281929%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/NothingSacred" group-title="Filmes Romance",Nada Sagrado (1937)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/NothingSacred/NothingSacred.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/AStarIsBorn" group-title="Filmes Romance",Nasce uma Estrela (1937)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/AStarIsBorn/AStarIsBorn_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/made_for_each_other_film" group-title="Filmes Romance",Feitos um para o Outro (1939)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/made_for_each_other_film/made_for_each_other_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/penny_serenade" group-title="Filmes Romance",Serenata ao Luar (1941)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/penny_serenade/penny_serenade_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/till_the_clouds_roll_by" group-title="Filmes Romance",Até as Nuvens Passarem (1946)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/till_the_clouds_roll_by/till_the_clouds_roll_by_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/royal_wedding" group-title="Filmes Romance",Núpcias Reais (1951)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/royal_wedding/royal_wedding_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-the-enchanted-drawing" group-title="Filmes Infantil",O Desenho Encantado (The Enchanted Drawing) (1900)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/silent-the-enchanted-drawing/The%20Enchanted%20Drawing.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Humorous_Phases_of_Funny_Faces_1906" group-title="Filmes Infantil",Fases Engraçadas de Rostos Engraçados (Humorous Phases of Funny Faces) (1906)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Humorous_Phases_of_Funny_Faces_1906/HumorousPhases06_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-winsor-mccay-the-famous-cartoonist-of-the-n-y-herald-and-his-moving-comics-aka-little-nemo" group-title="Filmes Infantil",O Pequeno Nemo (Little Nemo) (1911)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/silent-winsor-mccay-the-famous-cartoonist-of-the-n-y-herald-and-his-moving-comics-aka-little-nemo/Winsor%20McCay%2C%20the%20Famous%20Cartoonist%20of%20the%20N.Y.%20Herald%20and%20His%20Moving%20Comics%20AKA%20Little%20Nemo.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BillSpragueCollectionCinderella-MaryPickford-1914-PUBLICDOMAIN" group-title="Filmes Infantil",Cinderela (Cinderella) (1914)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/BillSpragueCollectionCinderella-MaryPickford-1914-PUBLICDOMAIN/Cinderella%20%281914%29%20Silent.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Gertie" group-title="Filmes Infantil",Gertie, a Dinossaura (Gertie the Dinosaur) (1914)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Gertie/GertietheDinosaur.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-snow-white" group-title="Filmes Infantil",Branca de Neve (Snow White) (1916)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/silent-snow-white/Snow%20White.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Krazy_kat_and_ignatz_mouse_at_the_circus_1916" group-title="Filmes Infantil",Krazy Kat e Ignatz no Circo (Krazy Kat and Ignatz Mouse at the Circus) (1916)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Krazy_kat_and_ignatz_mouse_at_the_circus_1916/Krazy_Kat_and_Ignatz_Mouse_at_the_circus_1916_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/ThePoorLittleRichGirl" group-title="Filmes Infantil",A Pobre Menina Rica (The Poor Little Rich Girl) (1917)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/ThePoorLittleRichGirl/PoorLittleRichGirl1917_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheLittlePrincess1917" group-title="Filmes Infantil",A Princesinha (The Little Princess) (1917)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheLittlePrincess1917/The%20Little%20Princess%201917.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/rosf11244588" group-title="Filmes Infantil",Rebecca do Sítio Ensolarado (Rebecca of Sunnybrook Farm) (1917)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/rosf11244588/rosf11244588.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the_blue_bird" group-title="Filmes Infantil",O Pássaro Azul (The Blue Bird) (1918)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the_blue_bird/The%20Blue%20Bird%20%281918%29%20Famous%20Players%20Lasky%20Corp..mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/DaddyLongLegs1919MaryPickford" group-title="Filmes Infantil",Papai Pernilongo (Daddy-Long-Legs) (1919)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/DaddyLongLegs1919MaryPickford/Daddy%20Long%20Legs%201919%20Mary%20Pickford.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-pollyanna" group-title="Filmes Infantil",Pollyanna (1920)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/silent-pollyanna/Pollyanna.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/LittleLordFauntleroy_201402" group-title="Filmes Infantil",O Pequeno Lord (Little Lord Fauntleroy) (1921)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/LittleLordFauntleroy_201402/MyMovieLlf.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/koko-the-clown-birthday" group-title="Filmes Infantil",Koko, o Palhaço: Aniversário (Koko the Clown: Birthday) (1922)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/koko-the-clown-birthday/KokoTheClownBirthday.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BillSpragueCollection-OLIVERTWISTPUBLICDOMAIN" group-title="Filmes Infantil",Oliver Twist (1922)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/BillSpragueCollection-OLIVERTWISTPUBLICDOMAIN/OLIVER%20TWIST%20%281922%20-%20Silent%29%20Jackie%20Coogan%20-%20Lon%20Chaney.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-felix-in-hollywood" group-title="Filmes Infantil",O Gato Félix em Hollywood (Felix in Hollywood) (1923)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/silent-felix-in-hollywood/Felix%20in%20Hollywood.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Felix_the_cat-all_balled_up" group-title="Filmes Infantil",O Gato Félix Enrolado (Felix the Cat: All Balled Up) (1924)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Felix_the_cat-all_balled_up/Felix_the_Cat-All_balled_up_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/LittleAnnieRooney_" group-title="Filmes Infantil",A Pequena Annie Rooney (Little Annie Rooney) (1925)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/LittleAnnieRooney_/LittleAnnieRooney_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/FELIXTHECATTRIFLESWITHTIME" group-title="Filmes Infantil",O Gato Félix Brinca com o Tempo (Felix the Cat Trifles with Time) (1925)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/FELIXTHECATTRIFLESWITHTIME/FELIXTHECATTRIFLESWITHTIME.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/OliverHardyTheWizardOfOz1925" group-title="Filmes Infantil",O Mágico de Oz (The Wizard of Oz) (1925)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/OliverHardyTheWizardOfOz1925/Oliver%20Hardy%20-%20The%20Wizard%20Of%20Oz%201925.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/1913fantomas1alombredelaguillotine" group-title="Filmes Crime e Suspense",Fantômas: À Sombra da Guilhotina (1913)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/1913fantomas1alombredelaguillotine/1913-Fant%C3%B4mas_1-%C3%80_l%27ombre_de_la_guillotine.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/OutsideTheLaw" group-title="Filmes Crime e Suspense",Fora da Lei (1920)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/OutsideTheLaw/OutsideTheLaw.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/ThePenalty" group-title="Filmes Crime e Suspense",O Castigo (1920)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/ThePenalty/The_Penalty.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/DrJekyllandMrHyde" group-title="Filmes Crime e Suspense",O Médico e o Monstro (1920)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/DrJekyllandMrHyde/DrJekyllandMrHyde_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Ace_of_Hearts_1921" group-title="Filmes Crime e Suspense",Ás de Copas (1921)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Ace_of_Hearts_1921/Ace_of_Hearts_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Dr.MabuseTheGamblerdr.MabuseDerSpieler1922Part1" group-title="Filmes Crime e Suspense",Dr. Mabuse, o Jogador – Parte 1 (1922)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Dr.MabuseTheGamblerdr.MabuseDerSpieler1922Part1/DrMabuseDerSpielerPart11922_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/WaxWorks" group-title="Filmes Crime e Suspense",O Gabinete das Figuras de Cera (1924)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/WaxWorks/Waxwork.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/ThePhantomoftheOpera" group-title="Filmes Crime e Suspense",O Fantasma da Ópera (1925)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/ThePhantomoftheOpera/Phantom_of_the_Opera_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the.unholy.three.1925" group-title="Filmes Crime e Suspense",O Trio Infernal (1925)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the.unholy.three.1925/The.Unholy.Three.%281925%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheBat1926WithSoundtrack" group-title="Filmes Crime e Suspense",O Morcego (1926)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheBat1926WithSoundtrack/TheBat1926WithSoundtrack_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheCatAndTheCanary_201511" group-title="Filmes Crime e Suspense",O Gato e o Canário (1927)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheCatAndTheCanary_201511/The_Cat_and_the_Canary.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-lodger-a-story-of-the-london-fog-1927" group-title="Filmes Crime e Suspense",O Inquilino (1927)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the-lodger-a-story-of-the-london-fog-1927/The%20Lodger%3A%20A%20Story%20of%20the%20London%20Fog%20%281927%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/underworld_202108" group-title="Filmes Crime e Suspense",Paixão e Sangue (1927)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/underworld_202108/Underworld.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/beggars-of-life-1928" group-title="Filmes Crime e Suspense",Mendigos da Vida (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/beggars-of-life-1928/Beggars%20of%20Life%20%281928%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/blackmail-hitchcock-1929" group-title="Filmes Crime e Suspense",Chantagem e Confissão (1929)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/blackmail-hitchcock-1929/Blackmail%20Hitchcock%201929.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/CanaryMurderCase" group-title="Filmes Crime e Suspense",O Assassinato do Canário (1929)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/CanaryMurderCase/The_Canary_Murder_Case_1929.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Algiers_" group-title="Filmes Crime e Suspense",Argel (1938)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Algiers_/Algiers.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Wives_under_Suspicion_1938" group-title="Filmes Crime e Suspense",Esposas sob Suspeita (1938)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Wives_under_Suspicion_1938/Wives_under_Suspicion_1938.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Topper_Returns_41" group-title="Filmes Crime e Suspense",A Volta de Topper (1941)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Topper_Returns_41/Topper_Returns_41_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/scarlet-street-1945" group-title="Filmes Crime e Suspense",Almas Perversas (1945)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/scarlet-street-1945/Scarlet%20Street%20%281945%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Detour" group-title="Filmes Crime e Suspense",Curva do Destino (1945)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Detour/Detour.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Blood_on_the_Sun" group-title="Filmes Crime e Suspense",Sangue sobre o Sol (1945)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Blood_on_the_Sun/Blood_on_the_Sun_1945.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheStranger_0" group-title="Filmes Crime e Suspense",O Estranho (1946)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheStranger_0/The_Stranger.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-strange-love-of-martha-ivers-1946" group-title="Filmes Crime e Suspense",O Estranho Amor de Martha Ivers (1946)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the-strange-love-of-martha-ivers-1946/The%20Strange%20Love%20of%20Martha%20Ivers%20%281946%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheRedHouse" group-title="Filmes Crime e Suspense",A Casa Vermelha (1947)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheRedHouse/The_Red_House.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/HeWalkedByNight720p1948" group-title="Filmes Crime e Suspense",O Demônio da Noite (1948)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/HeWalkedByNight720p1948/HeWalkedByNight720p.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheAmazingMr.X1948Avi" group-title="Filmes Crime e Suspense",O Misterioso Sr. X (1948)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheAmazingMr.X1948Avi/The_Amazing_Mr_X.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/doa_1949" group-title="Filmes Crime e Suspense",Com as Horas Contadas (1949)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/doa_1949/doa_1949.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/impact" group-title="Filmes Crime e Suspense",Impacto (1949)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/impact/impact.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/too.-late.for.-tears.-1949.-br-rip.-en-sub.x-264-mulvacoded" group-title="Filmes Crime e Suspense",Tarde Demais para Lágrimas (1949)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/too.-late.for.-tears.-1949.-br-rip.-en-sub.x-264-mulvacoded/Too.Late.for.Tears.1949.BrRip.EN-SUB.x264-%5BMULVAcoded%5D.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Quicksand_clear" group-title="Filmes Crime e Suspense",Areia Movediça (1950)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Quicksand_clear/Quicksand.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/1950-woman-on-the-run-la-fugitiva-norman-foster-vo" group-title="Filmes Crime e Suspense",Mulher em Fuga (1950)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/1950-woman-on-the-run-la-fugitiva-norman-foster-vo/1950%20-%20Woman%20on%20the%20Run%20-%20La%20fugitiva%20-%20Norman%20Foster%20-%20VO.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Kansas_City_Confidential_1952" group-title="Filmes Crime e Suspense",O Quarto Homem (1952)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Kansas_City_Confidential_1952/Kansas_City_Confidential_1952.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Hitch_Hiker" group-title="Filmes Crime e Suspense",O Mundo Odeia-me (1953)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Hitch_Hiker/Hitch-Hiker.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/suddenly" group-title="Filmes Crime e Suspense",Meu Ofício É Matar (1954)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/suddenly/suddenly.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/The_Big_Combo_1955" group-title="Filmes Crime e Suspense",Império do Crime (1955)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/The_Big_Combo_1955/Big_Combo_1955.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/ThePenalty_201312" group-title="Filmes Clássicos",A Penalidade (1920)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/ThePenalty_201312/The%20Penalty.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/way-down-east-1920" group-title="Filmes Clássicos",Longe, Muito Longe (1920)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/way-down-east-1920/Way%20Down%20East%20%281920%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheConqueringPower" group-title="Filmes Clássicos",O Poder de Conquista (1921)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheConqueringPower/TheConqueringPowerrexIngram1921RudolphValentinoAliceTerry.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/mymovie_20190920" group-title="Filmes Clássicos",Aquele que Recebe as Bofetadas (1924)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/mymovie_20190920/My%20Movie.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-the-marriage-circle" group-title="Filmes Clássicos",O Círculo do Casamento (1924)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/silent-the-marriage-circle/The%20Marriage%20Circle.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/LadyWindermeresFan" group-title="Filmes Clássicos",O Leque de Lady Windermere (1925)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/LadyWindermeresFan/LadyWindermeresFan_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/sparrows-1926-by-william-beaudine" group-title="Filmes Clássicos",Filhos da Tempestade (Sparrows) (1926)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/sparrows-1926-by-william-beaudine/Sparrows_%281926%29%20by%20William%20Beaudine.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/it_20190801" group-title="Filmes Clássicos",Aquela Garota (1927)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/it_20190801/iT.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-unknown.-lon-chaney.-joan-crawford" group-title="Filmes Clássicos",O Desconhecido (1927)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the-unknown.-lon-chaney.-joan-crawford/The%20Unknown.%20Lon%20Chaney.%20Joan%20Crawford.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/garbothemysteriousladyfredniblo1928repopo" group-title="Filmes Clássicos",A Dama Misteriosa (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/garbothemysteriousladyfredniblo1928repopo/%5BGarbo%5D%20The%20Mysterious%20Lady%20%28Fred%20Niblo%2C%201928%29%20%5BRePoPo%5D.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/street-angel-fox-film-corporation-1928" group-title="Filmes Clássicos",Anjo da Rua (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/street-angel-fox-film-corporation-1928/Street%20Angel%20%28Fox%20Film%20Corporation%2C%201928%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/of-human-bondage_202605" group-title="Filmes Clássicos",Servidão Humana (1934)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/of-human-bondage_202605/Of%20Human%20Bondage.ia.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/nothingsacred1937" group-title="Filmes Clássicos",Nada É Sagrado (1937)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/nothingsacred1937/Nothing%20Sacred%20%281937%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/AStarIsBorn1937FullHDMovie" group-title="Filmes Clássicos",Uma Estrela Nasce (1937)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/AStarIsBorn1937FullHDMovie/AStarIsBorn%281937%29FullHDMovie.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/clacinonl_SaltOfTheEarth" group-title="Filmes Clássicos",O Sal da Terra (1954)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/clacinonl_SaltOfTheEarth/salt_of_the_earth.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheBigComboCornellWilde1955BOO" group-title="Filmes Clássicos",O Império do Crime (1955)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheBigComboCornellWilde1955BOO/TheBigComboCornellWilde1955BOO.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/HouseOnHauntedHill1959" group-title="Filmes Clássicos",A Casa dos Maus Espíritos (1959)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/HouseOnHauntedHill1959/House-On-Haunted-Hill.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheLastManOnEarth_72" group-title="Filmes Clássicos",O Último Homem na Terra (1964)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheLastManOnEarth_72/the_last_man_on_earth.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/CC_1917_10_22_TheAdventurer" group-title="Filmes Família",O Aventureiro (The Adventurer) - Chaplin (1917)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/CC_1917_10_22_TheAdventurer/CC_1917_10_22_TheAdventurer_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/CC_1917_06_17_TheImmigrant" group-title="Filmes Família",O Imigrante (The Immigrant) - Chaplin (1917)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/CC_1917_06_17_TheImmigrant/CC_1917_06_17_TheImmigrant_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/EasyStreet1917" group-title="Filmes Família",Rua da Paz (Easy Street) - Chaplin (1917)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/EasyStreet1917/Easy-Street-v2.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/a-dogs-life-1918-tmdb36208" group-title="Filmes Família",Vida de Cachorro (A Dog's Life) - Chaplin (1918)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/a-dogs-life-1918-tmdb36208/A%20Dog%27s%20Life%20%281918%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-the-saphead" group-title="Filmes Família",O Cabeça de Vento (The Saphead) - Buster Keaton (1920)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/silent-the-saphead/The%20Saphead.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/OneWeek" group-title="Filmes Família",Uma Semana (One Week) - Buster Keaton (1920)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/OneWeek/One_Week_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheGoat" group-title="Filmes Família",O Bode (The Goat) - Buster Keaton (1921)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheGoat/The_Goat_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/The_Three_Musketeers" group-title="Filmes Família",Os Três Mosqueteiros (The Three Musketeers) (1921)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/The_Three_Musketeers/TheThreeMusketeers_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/pay-day-1922-by-charlie-chaplin" group-title="Filmes Família",Dia de Pagamento (Pay Day) - Chaplin (1922)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/pay-day-1922-by-charlie-chaplin/Pay.Day.1922.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Grandmas_Boy_563" group-title="Filmes Família",O Menino da Vovó (Grandma's Boy) - Harold Lloyd (1922)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Grandmas_Boy_563/Grandmas_Boy_1922.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Cops1922" group-title="Filmes Família",Policiais (Cops) - Buster Keaton (1922)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Cops1922/Cops-v2.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-why-worry" group-title="Filmes Família",Não se Preocupe (Why Worry?) - Harold Lloyd (1923)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/silent-why-worry/Why%20Worry%3F.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/MyMovie_201801" group-title="Filmes Família",Nossa Hospitalidade (Our Hospitality) - Buster Keaton (1923)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/MyMovie_201801/My%20Movie.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-hot-water" group-title="Filmes Família",Água Quente (Hot Water) - Harold Lloyd (1924)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/silent-hot-water/Hot%20Water.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/mymovie_202004" group-title="Filmes Família",O Navegador (The Navigator) - Buster Keaton (1924)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/mymovie_202004/My%20Movie.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-girl-shy" group-title="Filmes Família",O Tímido (Girl Shy) - Harold Lloyd (1924)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/silent-girl-shy/Girl%20Shy.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-don-q-son-of-zorro" group-title="Filmes Família",Don Q, Filho do Zorro (Don Q, Son of Zorro) (1925)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/silent-don-q-son-of-zorro/Don%20Q%20Son%20of%20Zorro.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-the-freshman" group-title="Filmes Família",O Calouro (The Freshman) - Harold Lloyd (1925)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/silent-the-freshman/The%20Freshman.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/my-movie_202208" group-title="Filmes Família",Sete Oportunidades (Seven Chances) - Buster Keaton (1925)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/my-movie_202208/My%20Movie.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/buster-keaton-battling-butler-1926-1" group-title="Filmes Família",O Boxeador (Battling Butler) - Buster Keaton (1926)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/buster-keaton-battling-butler-1926-1/Buster%20Keaton%20-%20Battling%20Butler%20%281926%29%20%281%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheBlackPirate1926DouglasFairbanksSRAndy" group-title="Filmes Família",O Pirata Negro (The Black Pirate) (1926)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheBlackPirate1926DouglasFairbanksSRAndy/TheBlackPirate1926DouglasFairbanksSRAndy_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/sunrise_1927" group-title="Filmes Família",Aurora (Sunrise: A Song of Two Humans) (1927)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/sunrise_1927/sunrise_1927.ia.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/college" group-title="Filmes Família",Vida de Estudante (College) - Buster Keaton (1927)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/college/College_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-cameraman-1928_202507" group-title="Filmes Família",O Cinegrafista (The Cameraman) - Buster Keaton (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the-cameraman-1928_202507/The%20Cameraman%20%281928%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-circus-charlie-chaplin" group-title="Filmes Família",O Circo (The Circus) - Chaplin (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the-circus-charlie-chaplin/Charlie.Chaplin.The.Circus.1928.720p.x264.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/speedy-1928-silent" group-title="Filmes Família",O Homem Veloz (Speedy) - Harold Lloyd (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/speedy-1928-silent/Speedy%20%281928%29%20w.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/HellsHinges" group-title="Filmes Ação e Aventura",As Portas do Inferno (1916)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/HellsHinges/Hell%27s%20Hinges%2C%20W.%20S.%20Hart.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TarzanoftheApes1918AndyDivx" group-title="Filmes Ação e Aventura",Tarzan dos Macacos (1918)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TarzanoftheApes1918AndyDivx/TarzanoftheApes1918AndyDivx.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BillSpragueCollectionTheTollGate" group-title="Filmes Ação e Aventura",O Pedágio (1920)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/BillSpragueCollectionTheTollGate/The%20Toll%20Gate%20%281920%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/ORPHANSOFTHESTORM1921D.W.GriffithLillianGishDorothyGish" group-title="Filmes Ação e Aventura",Órfãs da Tempestade (1921)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/ORPHANSOFTHESTORM1921D.W.GriffithLillianGishDorothyGish/ORPHANS%20OF%20THE%20STORM%20%281921%29%20--%20D.W.%20Griffith%2C%20Lillian%20Gish%2C%20Dorothy%20Gish.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BLOODANDSAND1922RudolphValentinoNitaNaldiLilaLee" group-title="Filmes Ação e Aventura",Sangue e Areia (1922)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/BLOODANDSAND1922RudolphValentinoNitaNaldiLilaLee/BLOOD%20AND%20SAND%20%281922%29%20--%20Rudolph%20Valentino%2C%20Nita%20Naldi%2C%20Lila%20Lee.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/AMERICA1924D.W.GriffithNeilHamiltonCarolDempsterLionelBarrymore" group-title="Filmes Ação e Aventura",América (1924)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/AMERICA1924D.W.GriffithNeilHamiltonCarolDempsterLionelBarrymore/AMERICA%20%281924%29%20--%20D.W.%20Griffith%2C%20Neil%20Hamilton%2C%20Carol%20Dempster%2C%20Lionel%20Barrymore.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/monsieur-beaucaire-paramount-1924" group-title="Filmes Ação e Aventura",Monsieur Beaucaire (1924)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/monsieur-beaucaire-paramount-1924/Monsieur%20Beaucaire%20%28Paramount%2C%201924%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/THEEAGLE1925RudolphValentinoVilmaBanky" group-title="Filmes Ação e Aventura",A Águia (1925)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/THEEAGLE1925RudolphValentinoVilmaBanky/THE%20EAGLE%20%281925%29%20--%20Rudolph%20Valentino%2C%20Vilma%20Banky.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-dick-turpin" group-title="Filmes Ação e Aventura",Dick Turpin (1925)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/silent-dick-turpin/Dick%20Turpin.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TUMBLEWEEDS1925WilliamS.HartBarbaraBedford" group-title="Filmes Ação e Aventura",Tumbleweeds (1925)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TUMBLEWEEDS1925WilliamS.HartBarbaraBedford/TUMBLEWEEDS%20%281925%29%20--%20William%20S.%20Hart%2C%20Barbara%20Bedford.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-sea-beast-1926" group-title="Filmes Ação e Aventura",A Fera do Mar (Moby Dick) (1926)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the-sea-beast-1926/The%20Sea%20Beast%201926.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/don-juan-1926" group-title="Filmes Ação e Aventura",Don Juan (1926)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/don-juan-1926/Don_Juan_%281926%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/SONOFTHESHEIK1926RudolphValentino" group-title="Filmes Ação e Aventura",O Filho do Sheik (1926)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/SONOFTHESHEIK1926RudolphValentino/SON%20OF%20THE%20SHEIK%20%281926%29%20-%20Rudolph%20Valentino.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/1926-the-great-k-a-train-robbery" group-title="Filmes Ação e Aventura",O Grande Assalto ao Trem K&A (1926)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/1926-the-great-k-a-train-robbery/1926%20-%20The%20Great%20K%20%26%20A%20Train%20Robbery.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/old-ironsides" group-title="Filmes Ação e Aventura",O Velho Couraçado (1926)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/old-ironsides/Old%20Ironsides.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheBelovedRogue" group-title="Filmes Ação e Aventura",O Amado Vagabundo (1927)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheBelovedRogue/TheBelovedRogue.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TwilightOfAWomansSoulsilent" group-title="Filmes Ação e Aventura",O Gaúcho (1927)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TwilightOfAWomansSoulsilent/The%20Goucho.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/WeatOfZanzibar" group-title="Filmes Ação e Aventura",A Oeste de Zanzibar (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/WeatOfZanzibar/Weat%20of%20Zanzibar.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/across-to-singapore-1928-dvd-mkv" group-title="Filmes Ação e Aventura",Rumo a Singapura (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/across-to-singapore-1928-dvd-mkv/Across%20to%20Singapore%20%281928%29%20%7Btmdb-142159%7D%20%5BDVD%5D%5BAC3%202.0%5D%5BMPEG2%5D-archive.org.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/tempest-1928" group-title="Filmes Ação e Aventura",Tempestade (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/tempest-1928/Tempest%20%281928%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/1929TheMysteriousIsland" group-title="Filmes Ação e Aventura",A Ilha Misteriosa (1929)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/1929TheMysteriousIsland/1929%20-%20The%20Mysterious%20Island.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheIronMask1929CompleteSilent101minVersion" group-title="Filmes Ação e Aventura",A Máscara de Ferro (1929)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheIronMask1929CompleteSilent101minVersion/The_Iron_Mask_Silent_101minute_version.mpg_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BloodOnTheSun1945JAMESCAGNEY" group-title="Filmes Ação e Aventura",Sangue no Sol (1945)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/BloodOnTheSun1945JAMESCAGNEY/Blood%20On%20The%20Sun%20%281945%29%20JAMES%20CAGNEY.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/brokenblossoms1919" group-title="Filmes Drama",Lírio Partido (1919)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/brokenblossoms1919/Broken_Blossoms_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/a-woman-of-paris-a-drama-of-fate-1923-by-charlie-chaplin" group-title="Filmes Drama",Casamento ou Luxo (1923)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/a-woman-of-paris-a-drama-of-fate-1923-by-charlie-chaplin/A%20Woman%20of%20Paris%2C%20A%20Drama%20of%20Fate%20%281923%29%20by%20Charlie%20Chaplin.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-the-last-laugh" group-title="Filmes Drama",A Última Gargalhada (1924)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/silent-the-last-laugh/The%20Last%20Laugh.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/greed1924" group-title="Filmes Drama",Ouro e Maldição (1924)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/greed1924/greed_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-the-big-parade" group-title="Filmes Drama",A Grande Parada (1925)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/silent-the-big-parade/The%20Big%20Parade.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BattleshipPotemkin" group-title="Filmes Drama",O Encouraçado Potemkin (1925)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/BattleshipPotemkin/Battleship_Potemkin_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/beau-geste" group-title="Filmes Drama",Beau Geste (1926)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/beau-geste/Beau%20Geste.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/whatpriceglory1926raoulwalsh" group-title="Filmes Drama",Que Preço a Glória? (1926)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/whatpriceglory1926raoulwalsh/What%20Price%20Glory%20%281926%29%20Raoul%20Walsh.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/underworld_202506" group-title="Filmes Drama",Submundo (1927)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/underworld_202506/Underworld.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheCrowd1928" group-title="Filmes Drama",A Multidão (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheCrowd1928/The%20Crowd%20%281928%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-last-command" group-title="Filmes Drama",A Última Ordem (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the-last-command/The%20Last%20Command.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-docks-of-new-york" group-title="Filmes Drama",As Docas de Nova York (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the-docks-of-new-york/The%20Docks%20of%20New%20York.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-wind-1928_202505" group-title="Filmes Drama",O Vento (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the-wind-1928_202505/The%20Wind%20%281928%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/four-sons_1928" group-title="Filmes Drama",Quatro Filhos (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/four-sons_1928/four-sons_1928.ia.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/sadie-thompson" group-title="Filmes Drama",Sadie Thompson (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/sadie-thompson/Sadie%20Thompson.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/pandoras.-box-1929" group-title="Filmes Drama",A Caixa de Pandora (1929)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/pandoras.-box-1929/Pandoras.Box%20%281929%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Applause_1929" group-title="Filmes Drama",Aplauso (1929)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Applause_1929/Applause_1929.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/meet_john_doe" group-title="Filmes Drama",Adorável Vagabundo (1941)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/meet_john_doe/meet_john_doe_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/LadyofBurlesque" group-title="Filmes Drama",A Dama do Cabaré (1943)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/LadyofBurlesque/LadyofBurlesque.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/GuestInTheHouse1944" group-title="Filmes Drama",Hóspede na Casa (1944)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/GuestInTheHouse1944/GuestInTheHouse1944.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheChase_" group-title="Filmes Drama",A Perseguição (1946)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheChase_/TheChase.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Whistle_Stop" group-title="Filmes Drama",Parada Obrigatória (1946)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Whistle_Stop/Whistle_Stop.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Jackie_Robinson_Story_The" group-title="Filmes Drama",A História de Jackie Robinson (1950)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Jackie_Robinson_Story_The/jrs.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/cause_for_alarm_1951" group-title="Filmes Drama",Motivo de Alarme (1951)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/cause_for_alarm_1951/cause_for_alarm_1951.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/kansascityconfidencial" group-title="Filmes Drama",Cidade do Crime (1952)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/kansascityconfidencial/kansascityconfidencial_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/bigamist_the" group-title="Filmes Drama",O Bígamo (1953)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/bigamist_the/the_bigamist_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/TesouroPerdidoHumbertoMauro1927" group-title="Filmes Brasileiros",Tesouro Perdido (1927)
+https://archive.org/download/TesouroPerdidoHumbertoMauro1927/Tesouro%20perdido%20%28Humberto%20Mauro%2C%201927%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/brasa-dormida-humberto-mauro-bra-1928" group-title="Filmes Brasileiros",Brasa Dormida (1928)
+https://archive.org/download/brasa-dormida-humberto-mauro-bra-1928/Brasa%20dormida%20%28Humberto%20Mauro%2C%20BRA%2C%201928%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/sangue-mineiro-humberto-mauro-1929" group-title="Filmes Brasileiros",Sangue Mineiro (1929)
+https://archive.org/download/sangue-mineiro-humberto-mauro-1929/Sangue%20mineiro%20%28Humberto%20Mauro%2C%201929%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/labios-sem-beijos_1930" group-title="Filmes Brasileiros",Lábios sem Beijos (1930)
+https://archive.org/download/labios-sem-beijos_1930/labios-sem-beijos_1930.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/limitemariopeixoto1931" group-title="Filmes Brasileiros",Limite (1931)
+https://archive.org/download/limitemariopeixoto1931/Limite%20%28M%C3%A1rio%20Peixoto%2C%201931%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/GangaBrutaHumbertoMauro1933Drama" group-title="Filmes Brasileiros",Ganga Bruta (1933)
+https://archive.org/download/GangaBrutaHumbertoMauro1933Drama/Ganga%20Bruta%20%28Humberto%20Mauro%2C%201933%2C%20Drama%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/aloalocarnavaladhemargonzaga1936" group-title="Filmes Brasileiros",Alô, Alô, Carnaval (1936)
+https://archive.org/download/aloalocarnavaladhemargonzaga1936/Al%C3%B4%2C%20al%C3%B4%2C%20carnaval%20%28Adhemar%20Gonzaga%2C%201936%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bonequinha-de-seda-1936" group-title="Filmes Brasileiros",Bonequinha de Seda (1936)
+https://archive.org/download/bonequinha-de-seda-1936/%D0%92%D0%B8%D0%B4%D0%B5%D0%BE_Bonequinha_de_Seda_%281936%29___OK.RU_3.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/OJovemTataravLuizDeBarros1936Commdia" group-title="Filmes Brasileiros",O Jovem Tataravô (1936)
+https://archive.org/download/OJovemTataravLuizDeBarros1936Commdia/O%20Jovem%20Tatarav%C3%B4%20%28Luiz%20de%20Barros%2C%201936%2C%20Com%C3%A9dia%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/ODescobrimentoDoBrasilHumbertoMauro1937" group-title="Filmes Brasileiros",O Descobrimento do Brasil (1937)
+https://archive.org/download/ODescobrimentoDoBrasilHumbertoMauro1937/O%20Descobrimento%20do%20Brasil%20%28Humberto%20Mauro%2C%201937%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/ArgilaHumbertoMauro1940Drama" group-title="Filmes Brasileiros",Argila (1940)
+https://archive.org/download/ArgilaHumbertoMauro1940Drama/Argila%20%28Humberto%20Mauro%2C%201940%2C%20Drama%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/24-horas-de-sonho-com-dulcina-de-moraes-1941" group-title="Filmes Brasileiros",24 Horas de Sonho (1941)
+https://archive.org/download/24-horas-de-sonho-com-dulcina-de-moraes-1941/24%20Horas%20de%20Sonho%20_%20Com%20Dulcina%20de%20Moraes%20%281941%29%20_%20Dir.%20Chianca%20de%20Garcia%20_%20Com%C3%A9dia_%2035mm_%20P_B_%20101_%28720P_HD%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/BerlimNaBatucadaLuizDeBarros1944" group-title="Filmes Brasileiros",Berlim na Batucada (1944)
+https://archive.org/download/BerlimNaBatucadaLuizDeBarros1944/Berlim%20na%20batucada%20%28Luiz%20de%20Barros%2C%201944%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/ObrioGildaAbreu1946Drama" group-title="Filmes Brasileiros",O Ébrio (1946)
+https://archive.org/download/ObrioGildaAbreu1946Drama/O%20%C3%89brio%20%28Gilda%20Abreu%2C%201946%2C%20Drama%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/fantasma-por-acaso-1946-ok.-ru-3" group-title="Filmes Brasileiros",Fantasma por Acaso (1946)
+https://archive.org/download/fantasma-por-acaso-1946-ok.-ru-3/%D0%92%D0%B8%D0%B4%D0%B5%D0%BE_FANTASMA_POR_ACASO___1946___OK.RU_3.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/humberto-mauro-castro-alves-1948" group-title="Filmes Brasileiros",Castro Alves (1948)
+https://archive.org/download/humberto-mauro-castro-alves-1948/Humberto%20Mauro%20-%20Castro%20Alves%20%281948%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/poeira-de-estrelas-1948-brasil-com-emilinha-borba-ok.-ru-3" group-title="Filmes Brasileiros",Poeira de Estrelas (1948)
+https://archive.org/download/poeira-de-estrelas-1948-brasil-com-emilinha-borba-ok.-ru-3/%D0%92%D0%B8%D0%B4%D0%B5%D0%BE_Poeira_de_Estrelas_%281948%29_Brasil_Com_Emilinha_Borba___OK.RU_3.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/CarnavalNoFogoWatsonMacedo1949" group-title="Filmes Brasileiros",Carnaval no Fogo (1949)
+https://archive.org/download/CarnavalNoFogoWatsonMacedo1949/Carnaval%20no%20fogo%20%28Watson%20Macedo%2C%201949%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/caicara-filme-1950" group-title="Filmes Brasileiros",Caiçara (1950)
+https://archive.org/download/caicara-filme-1950/Cai%C3%A7ara%20%20%28Filme%2C%201950%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/1950-aviso-aos-navegantes" group-title="Filmes Brasileiros",Aviso aos Navegantes (1950)
+https://archive.org/download/1950-aviso-aos-navegantes/1950%20-%20Aviso%20aos%20navegantes.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/terra-e-sempre-terra-1951" group-title="Filmes Brasileiros",Terra é Sempre Terra (1951)
+https://archive.org/download/terra-e-sempre-terra-1951/Terra%20%C3%A9%20sempre%20terra%20-%201951.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/carnaval-atlantida-1952" group-title="Filmes Brasileiros",Carnaval Atlântida (1952)
+https://archive.org/download/carnaval-atlantida-1952/Carnaval%20Atl%C3%A2ntida%20%281952%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/tico-tico-no-fuba-1952-720-p-hd" group-title="Filmes Brasileiros",Tico-Tico no Fubá (1952)
+https://archive.org/download/tico-tico-no-fuba-1952-720-p-hd/Tico-Tico%20no%20Fub%C3%A1%20-%201952%20%281080p%29%28720P_HD%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/1953MazzaropiCandinho" group-title="Filmes Brasileiros",Sai da Frente (1952)
+https://archive.org/download/1953MazzaropiCandinho/%281952%29%20Mazzaropi%20-%20Sai%20da%20frente.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/1953MazzaropiCandinho" group-title="Filmes Brasileiros",Nadando em Dinheiro (1952)
+https://archive.org/download/1953MazzaropiCandinho/%281952%29%20Mazzaropi%20-%20Nadando%20em%20Dinheiro.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/o-saci-1953" group-title="Filmes Brasileiros",O Saci (1953)
+https://archive.org/download/o-saci-1953/O%20Saci%20%281953%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/o-cangaceiro-lima-barreto-1953" group-title="Filmes Brasileiros",O Cangaceiro (1953)
+https://archive.org/download/o-cangaceiro-lima-barreto-1953/O%20CANGACEIRO%2C%20de%20Lima%20Barreto%20%281953%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/sinha-moca-filme-1953" group-title="Filmes Brasileiros",Sinhá Moça (1953)
+https://archive.org/download/sinha-moca-filme-1953/Sinh%C3%A1%20Mo%C3%A7a%20%28Filme%2C%201953%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/uma.-pulga.-na.-balanca" group-title="Filmes Brasileiros",Uma Pulga na Balança (1953)
+https://archive.org/download/uma.-pulga.-na.-balanca/Uma.Pulga.Na.Balanca.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/1953MazzaropiCandinho" group-title="Filmes Brasileiros",Candinho (1954)
+https://archive.org/download/1953MazzaropiCandinho/%281953%29%20Mazzaropi%20-%20Candinho.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/Mataroucorrer.1954.720p" group-title="Filmes Brasileiros",Matar ou Correr (1954)
+https://archive.org/download/Mataroucorrer.1954.720p/Matar%20ou%20Correr%20_%20Com%20Grande%20Otelo%20e%20Oscarito%20%28Carlos%20Manga_%201954%29%20_%20melhor%20defini%C3%A7%C3%A3o%20%C3%A1udio%20e%20imagem%28720P_HD%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/filme-o-petroleo-e-nosso-1954-completo-480-p" group-title="Filmes Brasileiros",O Petróleo é Nosso (1954)
+https://archive.org/download/filme-o-petroleo-e-nosso-1954-completo-480-p/Filme%20O%20Petr%C3%B3leo%20%C3%A9%20Nosso_%201954%20%28completo%29%28480P%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/e-proibido-beijar-1954-ugo-lombardi-720-p-hd" group-title="Filmes Brasileiros",É Proibido Beijar (1954)
+https://archive.org/download/e-proibido-beijar-1954-ugo-lombardi-720-p-hd/%C3%89%20Proibido%20Beijar%20%281954_%20Ugo%20Lombardi%29%28720P_HD%29.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/1955-rio-40-graus-nelson-pereira-dos-santos" group-title="Filmes Brasileiros",Rio, 40 Graus (1955)
+https://archive.org/download/1955-rio-40-graus-nelson-pereira-dos-santos/Rio%2C%2040%20Graus%20%281955%29%20-%20Nelson%20Pereira%20dos%20Santos.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/maos.-sangrentas" group-title="Filmes Brasileiros",Mãos Sangrentas (1955)
+https://archive.org/download/maos.-sangrentas/Maos.Sangrentas.mp4
+#EXTINF:-1 tvg-logo="https://vdn.libreflix.org/v2/6902a5a8c37a745930aab17b/574457486_24959670323663748_2798307214313835762_n.jpg" group-title="Filmes Brasileiros",Eskawata Kayawai — O Espírito da Transformação (2023)
+https://vdn.libreflix.org/v2/6902a5a8c37a745930aab17b/Intro-Portugue-s-Eskawata-Lara-Jacoski_Media_hq_4EHeXsUk_002_720p.mp4
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/big-buck-bunny.jpg" group-title="Filmes Livres",Big Buck Bunny - Blender Foundation
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/BigBuckBunnyFULLHD60FPS/Big%20Buck%20Bunny%20-%20FULL%20HD%2060FPS.mp4
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/sintel.jpg" group-title="Filmes Livres",Sintel - Blender Foundation
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Sintel/sintel-2048-stereo.mp4
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/tears-of-steel.jpg" group-title="Filmes Livres",Tears of Steel - Blender Foundation
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/tearsofsteelblendervfxopenmovie800p/Tears%20of%20Steel%20-%20Blender%20VFX%20Open%20Movie%20800p.mp4
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/cosmos-laundromat.jpg" group-title="Filmes Livres",Cosmos Laundromat - Blender Foundation
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/CosmosLaundromatFirstCycle/Cosmos%20Laundromat%20-%20First%20Cycle%20%281080p%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/elephants-dream.jpg" group-title="Filmes Livres",Elephants Dream - Blender Foundation
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/ElephantsDream/ed_1024.mp4
+#EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/em-busca-do-ouro.jpg" group-title="Filmes Livres",Em Busca do Ouro - Chaplin, 1925 (mudo)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the-gold-rush-film-1925/The-Gold-Rush-1925.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/sprite-fright" group-title="Filmes Livres",Sprite Fright - Blender Studio
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/sprite-fright/Sprite%20Fright%20-%20Open%20Movie%20by%20Blender%20Studio-804p.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/agent327operationbarbershop" group-title="Filmes Livres",Agent 327: Operation Barbershop - Blender Studio
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/agent327operationbarbershop/agent327-1080.ia.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/coffee-run" group-title="Filmes Livres",Coffee Run - Blender Studio
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/coffee-run/Coffee%20Run.ia.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/wing_it" group-title="Filmes Livres",Wing It! - Blender Studio
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/wing_it/wing_it.ia.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/charge_202601" group-title="Filmes Livres",Charge - Blender Studio
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/charge_202601/Charge.ia.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/spring_blenderopenmovie" group-title="Filmes Livres",Spring - Blender Studio
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/spring_blenderopenmovie/Spring%20-%20Blender%20Open%20Movie%20-%20YouTube.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/The_General_Buster_Keaton" group-title="Filmes Livres",A General - Buster Keaton, 1926
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/The_General_Buster_Keaton/The_General.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Nosferatu1922" group-title="Filmes Livres",Nosferatu - F. W. Murnau, 1922
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Nosferatu1922/Nosferatu.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Caminandes1LlamaDrama" group-title="Filmes Livres",Caminandes 1: Llama Drama
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Caminandes1LlamaDrama/01_llama_drama_1080p.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Caminandes2GranDillama" group-title="Filmes Livres",Caminandes 2: Gran Dillama
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Caminandes2GranDillama/02_gran_dillama_1080p.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/CaminandesLlamigos" group-title="Filmes Livres",Caminandes 3: Llamigos
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/CaminandesLlamigos/Caminandes_%20Llamigos-1080p.mp4
+
+# ===== ACRESCENTADOS EM 27/12/2026 (testados, fontes oficiais/livres) =====
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Popcornarchive-nightOfTheLivingDead1968" group-title="Filmes Livres",A Noite dos Mortos-Vivos (1968)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Popcornarchive-nightOfTheLivingDead1968/Popcornarchive-nightOfTheLivingDead1968.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/charade-1963_202610" group-title="Filmes Livres",Charade - Charada (1963)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/charade-1963_202610/Charade%201963.ia.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/his-girl-friday-1940_202109" group-title="Filmes Livres",Jejum de Amor - His Girl Friday (1940)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/his-girl-friday-1940_202109/His%20Girl%20Friday%20%281940%29.ia.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/sherlock-jr-buster-keaton-1924" group-title="Filmes Livres",Sherlock Jr. - Buster Keaton (1924)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/sherlock-jr-buster-keaton-1924/Sherlock%20Jr%20-%20Buster%20Keaton%20-%201924.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/SafetyLastHaroldLloyd1923.FullMovieexcellentQuality." group-title="Filmes Livres",O Homem-Mosca - Safety Last (1923)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/SafetyLastHaroldLloyd1923.FullMovieexcellentQuality./Safety%20Last%20-%20Harold%20Lloyd%201923.%20Full%20movie%2Cexcellent%20quality..mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/SteamboatBillJr" group-title="Filmes Livres",Marinheiro de Encomenda - Steamboat Bill Jr. (1928)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/SteamboatBillJr/Steamboat_Bill.Jr_512kb.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheLittleShopOfHorrors1960" group-title="Filmes Livres",A Pequena Loja dos Horrores (1960)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/TheLittleShopOfHorrors1960/The-Little-Shop-of-Horrors.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-man-who-knew-too-much-1934_202206" group-title="Filmes Livres",O Homem que Sabia Demais - Hitchcock (1934)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the-man-who-knew-too-much-1934_202206/The%20Man%20Who%20Knew%20Too%20Much%20%281934%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/mc-lintock-1963_202606" group-title="Filmes Livres",Quando um Homem é Homem - McLintock (1963)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/mc-lintock-1963_202606/McLintock%21_%281963%29.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Angel.and.the.Badman" group-title="Filmes Livres",Anjo e o Pistoleiro - Angel and the Badman (1947)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/Angel.and.the.Badman/Angel.and.the.Badman.mp4
+#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-last-time-i-saw-paris-1954_202405" group-title="Filmes Livres",A Última Vez que Vi Paris (1954)
+#EXT-X-PLAYLIST-TYPE:VOD
+https://archive.org/download/the-last-time-i-saw-paris-1954_202405/The%20Last%20Time%20I%20Saw%20Paris%20%281954%29.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/victory-at-sea" group-title="Séries de Guerra",Victory at Sea — Episódio 01: Design for War (1952)
 https://archive.org/download/victory-at-sea/Victory%20At%20Sea%20S01%20E01%20Design%20For%20War.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/victory-at-sea" group-title="Séries de Guerra",Victory at Sea — Episódio 02: The Pacific Boils Over (1952)
@@ -1618,75 +1690,3 @@ https://archive.org/download/mrandmrsnorthseries/Mr%20and%20Mrs%20North%20s01e01
 https://archive.org/download/mrandmrsnorthseries/Mr%20and%20Mrs%20North%20s01e15%20FORMULA%20FOR%20TROUBLE%20%5B360p%5D.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/mrandmrsnorthseries" group-title="Séries Crime e Suspense",Mr. and Mrs. North — Silent Butler (1952)
 https://archive.org/download/mrandmrsnorthseries/Mr%20and%20Mrs%20North%20s01e13%20SILENT%20BUTLER%20%5B360p%5D.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/TesouroPerdidoHumbertoMauro1927" group-title="Filmes Brasileiros",Tesouro Perdido (1927)
-https://archive.org/download/TesouroPerdidoHumbertoMauro1927/Tesouro%20perdido%20%28Humberto%20Mauro%2C%201927%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/brasa-dormida-humberto-mauro-bra-1928" group-title="Filmes Brasileiros",Brasa Dormida (1928)
-https://archive.org/download/brasa-dormida-humberto-mauro-bra-1928/Brasa%20dormida%20%28Humberto%20Mauro%2C%20BRA%2C%201928%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/sangue-mineiro-humberto-mauro-1929" group-title="Filmes Brasileiros",Sangue Mineiro (1929)
-https://archive.org/download/sangue-mineiro-humberto-mauro-1929/Sangue%20mineiro%20%28Humberto%20Mauro%2C%201929%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/labios-sem-beijos_1930" group-title="Filmes Brasileiros",Lábios sem Beijos (1930)
-https://archive.org/download/labios-sem-beijos_1930/labios-sem-beijos_1930.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/limitemariopeixoto1931" group-title="Filmes Brasileiros",Limite (1931)
-https://archive.org/download/limitemariopeixoto1931/Limite%20%28M%C3%A1rio%20Peixoto%2C%201931%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/GangaBrutaHumbertoMauro1933Drama" group-title="Filmes Brasileiros",Ganga Bruta (1933)
-https://archive.org/download/GangaBrutaHumbertoMauro1933Drama/Ganga%20Bruta%20%28Humberto%20Mauro%2C%201933%2C%20Drama%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/aloalocarnavaladhemargonzaga1936" group-title="Filmes Brasileiros",Alô, Alô, Carnaval (1936)
-https://archive.org/download/aloalocarnavaladhemargonzaga1936/Al%C3%B4%2C%20al%C3%B4%2C%20carnaval%20%28Adhemar%20Gonzaga%2C%201936%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bonequinha-de-seda-1936" group-title="Filmes Brasileiros",Bonequinha de Seda (1936)
-https://archive.org/download/bonequinha-de-seda-1936/%D0%92%D0%B8%D0%B4%D0%B5%D0%BE_Bonequinha_de_Seda_%281936%29___OK.RU_3.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/OJovemTataravLuizDeBarros1936Commdia" group-title="Filmes Brasileiros",O Jovem Tataravô (1936)
-https://archive.org/download/OJovemTataravLuizDeBarros1936Commdia/O%20Jovem%20Tatarav%C3%B4%20%28Luiz%20de%20Barros%2C%201936%2C%20Com%C3%A9dia%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/ODescobrimentoDoBrasilHumbertoMauro1937" group-title="Filmes Brasileiros",O Descobrimento do Brasil (1937)
-https://archive.org/download/ODescobrimentoDoBrasilHumbertoMauro1937/O%20Descobrimento%20do%20Brasil%20%28Humberto%20Mauro%2C%201937%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/ArgilaHumbertoMauro1940Drama" group-title="Filmes Brasileiros",Argila (1940)
-https://archive.org/download/ArgilaHumbertoMauro1940Drama/Argila%20%28Humberto%20Mauro%2C%201940%2C%20Drama%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/24-horas-de-sonho-com-dulcina-de-moraes-1941" group-title="Filmes Brasileiros",24 Horas de Sonho (1941)
-https://archive.org/download/24-horas-de-sonho-com-dulcina-de-moraes-1941/24%20Horas%20de%20Sonho%20_%20Com%20Dulcina%20de%20Moraes%20%281941%29%20_%20Dir.%20Chianca%20de%20Garcia%20_%20Com%C3%A9dia_%2035mm_%20P_B_%20101_%28720P_HD%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/BerlimNaBatucadaLuizDeBarros1944" group-title="Filmes Brasileiros",Berlim na Batucada (1944)
-https://archive.org/download/BerlimNaBatucadaLuizDeBarros1944/Berlim%20na%20batucada%20%28Luiz%20de%20Barros%2C%201944%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/ObrioGildaAbreu1946Drama" group-title="Filmes Brasileiros",O Ébrio (1946)
-https://archive.org/download/ObrioGildaAbreu1946Drama/O%20%C3%89brio%20%28Gilda%20Abreu%2C%201946%2C%20Drama%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/fantasma-por-acaso-1946-ok.-ru-3" group-title="Filmes Brasileiros",Fantasma por Acaso (1946)
-https://archive.org/download/fantasma-por-acaso-1946-ok.-ru-3/%D0%92%D0%B8%D0%B4%D0%B5%D0%BE_FANTASMA_POR_ACASO___1946___OK.RU_3.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/humberto-mauro-castro-alves-1948" group-title="Filmes Brasileiros",Castro Alves (1948)
-https://archive.org/download/humberto-mauro-castro-alves-1948/Humberto%20Mauro%20-%20Castro%20Alves%20%281948%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/poeira-de-estrelas-1948-brasil-com-emilinha-borba-ok.-ru-3" group-title="Filmes Brasileiros",Poeira de Estrelas (1948)
-https://archive.org/download/poeira-de-estrelas-1948-brasil-com-emilinha-borba-ok.-ru-3/%D0%92%D0%B8%D0%B4%D0%B5%D0%BE_Poeira_de_Estrelas_%281948%29_Brasil_Com_Emilinha_Borba___OK.RU_3.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/CarnavalNoFogoWatsonMacedo1949" group-title="Filmes Brasileiros",Carnaval no Fogo (1949)
-https://archive.org/download/CarnavalNoFogoWatsonMacedo1949/Carnaval%20no%20fogo%20%28Watson%20Macedo%2C%201949%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/caicara-filme-1950" group-title="Filmes Brasileiros",Caiçara (1950)
-https://archive.org/download/caicara-filme-1950/Cai%C3%A7ara%20%20%28Filme%2C%201950%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/1950-aviso-aos-navegantes" group-title="Filmes Brasileiros",Aviso aos Navegantes (1950)
-https://archive.org/download/1950-aviso-aos-navegantes/1950%20-%20Aviso%20aos%20navegantes.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/terra-e-sempre-terra-1951" group-title="Filmes Brasileiros",Terra é Sempre Terra (1951)
-https://archive.org/download/terra-e-sempre-terra-1951/Terra%20%C3%A9%20sempre%20terra%20-%201951.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/carnaval-atlantida-1952" group-title="Filmes Brasileiros",Carnaval Atlântida (1952)
-https://archive.org/download/carnaval-atlantida-1952/Carnaval%20Atl%C3%A2ntida%20%281952%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/tico-tico-no-fuba-1952-720-p-hd" group-title="Filmes Brasileiros",Tico-Tico no Fubá (1952)
-https://archive.org/download/tico-tico-no-fuba-1952-720-p-hd/Tico-Tico%20no%20Fub%C3%A1%20-%201952%20%281080p%29%28720P_HD%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/1953MazzaropiCandinho" group-title="Filmes Brasileiros",Sai da Frente (1952)
-https://archive.org/download/1953MazzaropiCandinho/%281952%29%20Mazzaropi%20-%20Sai%20da%20frente.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/1953MazzaropiCandinho" group-title="Filmes Brasileiros",Nadando em Dinheiro (1952)
-https://archive.org/download/1953MazzaropiCandinho/%281952%29%20Mazzaropi%20-%20Nadando%20em%20Dinheiro.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/o-saci-1953" group-title="Filmes Brasileiros",O Saci (1953)
-https://archive.org/download/o-saci-1953/O%20Saci%20%281953%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/o-cangaceiro-lima-barreto-1953" group-title="Filmes Brasileiros",O Cangaceiro (1953)
-https://archive.org/download/o-cangaceiro-lima-barreto-1953/O%20CANGACEIRO%2C%20de%20Lima%20Barreto%20%281953%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/sinha-moca-filme-1953" group-title="Filmes Brasileiros",Sinhá Moça (1953)
-https://archive.org/download/sinha-moca-filme-1953/Sinh%C3%A1%20Mo%C3%A7a%20%28Filme%2C%201953%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/uma.-pulga.-na.-balanca" group-title="Filmes Brasileiros",Uma Pulga na Balança (1953)
-https://archive.org/download/uma.-pulga.-na.-balanca/Uma.Pulga.Na.Balanca.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/1953MazzaropiCandinho" group-title="Filmes Brasileiros",Candinho (1954)
-https://archive.org/download/1953MazzaropiCandinho/%281953%29%20Mazzaropi%20-%20Candinho.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/Mataroucorrer.1954.720p" group-title="Filmes Brasileiros",Matar ou Correr (1954)
-https://archive.org/download/Mataroucorrer.1954.720p/Matar%20ou%20Correr%20_%20Com%20Grande%20Otelo%20e%20Oscarito%20%28Carlos%20Manga_%201954%29%20_%20melhor%20defini%C3%A7%C3%A3o%20%C3%A1udio%20e%20imagem%28720P_HD%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/filme-o-petroleo-e-nosso-1954-completo-480-p" group-title="Filmes Brasileiros",O Petróleo é Nosso (1954)
-https://archive.org/download/filme-o-petroleo-e-nosso-1954-completo-480-p/Filme%20O%20Petr%C3%B3leo%20%C3%A9%20Nosso_%201954%20%28completo%29%28480P%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/e-proibido-beijar-1954-ugo-lombardi-720-p-hd" group-title="Filmes Brasileiros",É Proibido Beijar (1954)
-https://archive.org/download/e-proibido-beijar-1954-ugo-lombardi-720-p-hd/%C3%89%20Proibido%20Beijar%20%281954_%20Ugo%20Lombardi%29%28720P_HD%29.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/1955-rio-40-graus-nelson-pereira-dos-santos" group-title="Filmes Brasileiros",Rio, 40 Graus (1955)
-https://archive.org/download/1955-rio-40-graus-nelson-pereira-dos-santos/Rio%2C%2040%20Graus%20%281955%29%20-%20Nelson%20Pereira%20dos%20Santos.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/maos.-sangrentas" group-title="Filmes Brasileiros",Mãos Sangrentas (1955)
-https://archive.org/download/maos.-sangrentas/Maos.Sangrentas.mp4
-#EXTINF:-1 tvg-logo="https://vdn.libreflix.org/v2/6902a5a8c37a745930aab17b/574457486_24959670323663748_2798307214313835762_n.jpg" group-title="Filmes Brasileiros",Eskawata Kayawai — O Espírito da Transformação (2023)
-https://vdn.libreflix.org/v2/6902a5a8c37a745930aab17b/Intro-Portugue-s-Eskawata-Lara-Jacoski_Media_hq_4EHeXsUk_002_720p.mp4

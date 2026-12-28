@@ -372,11 +372,21 @@ def mudar(acao, ident):
     xbmc.executebuiltin("Container.Refresh")
 
 
+LISTA_OFICIAL = "https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/canais.m3u"
+
+def categoria(grupo):
+    """Fileira de uma categoria da lista oficial, com capa de cada item."""
+    itens = itens_de({"url": LISTA_OFICIAL, "tipo": "lista"})
+    mostrar([tocavel(x["nome"], x["url"], r.pela_extensao(x["url"]), x["logo"], x["ajustes"])
+             for x in itens if x["grupo"] == grupo], grupo, True)
+
 def principal():
     p = dict(parse_qsl(sys.argv[2][1:] if len(sys.argv) > 2 else "", keep_blank_values=True))
     acao = p.get("acao")
     if acao == "adicionar":
         adicionar()
+    elif acao == "categoria":
+        categoria(p.get("grupo") or "")
     elif acao == "abrir":
         abrir(p.get("id"), p.get("grupo"))
     elif acao in ("nome", "corrigir", "remover", "renovar"):

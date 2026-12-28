@@ -487,7 +487,7 @@
 							<texture>$PARAM[cartao]</texture>
 						</control>
 						<control type="group">
-							<visible>String.IsEmpty(ListItem.ChannelNumberLabel) + !String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)</visible>
+							<visible>!String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)</visible>
 							<control type="image">
 								<width>280</width>
 								<height>170</height>
@@ -520,7 +520,7 @@
 							<font>$PARAM[fonte]</font>
 							<shadowcolor>40000000</shadowcolor>
 							<label>[B]$INFO[ListItem.Label][/B]</label>
-							<visible>![String.IsEmpty(ListItem.ChannelNumberLabel) + !String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)]</visible>
+							<visible>![!String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)]</visible>
 						</control>
 						<control type="textbox">
 							<left>8</left>
@@ -532,7 +532,7 @@
 							<font>font20_title</font>
 							<shadowcolor>40000000</shadowcolor>
 							<label>[B]$INFO[ListItem.Label][/B]</label>
-							<visible>String.IsEmpty(ListItem.ChannelNumberLabel) + !String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)</visible>
+							<visible>!String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)</visible>
 						</control>
 						<control type="image">
 							<left>240</left>
@@ -556,7 +556,7 @@
 							<texture>$PARAM[cartao]</texture>
 						</control>
 						<control type="group">
-							<visible>String.IsEmpty(ListItem.ChannelNumberLabel) + !String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)</visible>
+							<visible>!String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)</visible>
 							<control type="image">
 								<width>280</width>
 								<height>170</height>
@@ -599,7 +599,7 @@
 							<font>$PARAM[fonte]</font>
 							<shadowcolor>40000000</shadowcolor>
 							<label>[B]$INFO[ListItem.Label][/B]</label>
-							<visible>![String.IsEmpty(ListItem.ChannelNumberLabel) + !String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)]</visible>
+							<visible>![!String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)]</visible>
 						</control>
 						<control type="textbox">
 							<left>8</left>
@@ -611,7 +611,7 @@
 							<font>font20_title</font>
 							<shadowcolor>40000000</shadowcolor>
 							<label>[B]$INFO[ListItem.Label][/B]</label>
-							<visible>String.IsEmpty(ListItem.ChannelNumberLabel) + !String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)</visible>
+							<visible>!String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)</visible>
 						</control>
 						<control type="image">
 							<left>240</left>

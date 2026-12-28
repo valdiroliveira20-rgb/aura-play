@@ -22,7 +22,7 @@
 			<control type="image">
 				<left>-20</left>
 				<top>0</top>
-				<width>525</width>
+				<width>760</width>
 				<height>152</height>
 				<texture>dialogs/dialog-bg-nobo.png</texture>
 				<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
@@ -71,6 +71,31 @@
 				<animation effect="zoom" start="100,100" end="0,100" center="auto" time="200">WindowClose</animation>
 				<hitrect x="440" y="20" w="60" h="112" />
 				<onclick>Action(VolumeUp)</onclick>
+			</control>
+			<control type="button" id="12">
+				<left>40</left><top>100</top><width>150</width><height>56</height>
+				<label>[B]Volume −[/B]</label><font>font20_title</font><align>center</align>
+				<texturefocus colordiffuse="button_focus">buttons/roundbutton-fo.png</texturefocus>
+				<texturenofocus colordiffuse="60FFFFFF">buttons/roundbutton-fo.png</texturenofocus>
+				<onclick>Action(VolumeDown)</onclick>
+			</control>
+			<control type="button" id="13">
+				<left>210</left><top>100</top><width>150</width><height>56</height>
+				<label>[B]Mudo[/B]</label><font>font20_title</font><align>center</align>
+				<texturefocus colordiffuse="button_focus">buttons/roundbutton-fo.png</texturefocus>
+				<texturenofocus colordiffuse="60FFFFFF">buttons/roundbutton-fo.png</texturenofocus>
+				<onclick>Action(Mute)</onclick>
+			</control>
+			<control type="button" id="14">
+				<left>380</left><top>100</top><width>150</width><height>56</height>
+				<label>[B]Volume +[/B]</label><font>font20_title</font><align>center</align>
+				<texturefocus colordiffuse="button_focus">buttons/roundbutton-fo.png</texturefocus>
+				<texturenofocus colordiffuse="60FFFFFF">buttons/roundbutton-fo.png</texturenofocus>
+				<onclick>Action(VolumeUp)</onclick>
+			</control>
+			<control type="label">
+				<left>40</left><top>-40</top><width>400</width><height>40</height>
+				<label>[B]Volume[/B]</label><font>font25_title</font>
 			</control>
 		</control>
 	</controls>

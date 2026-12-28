@@ -146,6 +146,12 @@
 					<ondown condition="Control.HasFocus(255)">13103</ondown>
 					<onleft>608</onleft>
 					<onright>600</onright>
+					<control type="radiobutton" id="70049">
+						<include content="OSDButton">
+							<param name="texture" value="dialogs/volume/volume.png"/>
+						</include>
+						<onclick>ActivateWindow(1103)</onclick>
+					</control>
 					<control type="radiobutton" id="804">
 						<include content="OSDButton">
 							<param name="texture" value="osd/fullscreen/buttons/home.png"/>
