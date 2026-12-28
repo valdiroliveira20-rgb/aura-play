@@ -25,7 +25,7 @@ https://cdn.live.br1.jmvstream.com/w/LVW-15748/LVW15748_Yed7yzLuRC/playlist.m3u8
 https://cdn.jmvstream.com/w/LVW-10841/LVW10841_mT77z9o2cP/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/thumb/4/41/Logotipo_do_SBT.svg/500px-Logotipo_do_SBT.svg.png" group-title="TV Aberta",SBT Interior
 https://cdn.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/1/11/RedeTV%21_2019_logo.png" group-title="TV Aberta",RedeTV Mais
+#EXTINF:-1 tvg-id="" tvg-logo="https://portalredetvmais.com.br/wp-content/uploads/2023/09/LOGO-RED.png" group-title="TV Aberta",RedeTV Mais
 https://cdn.live.br1.jmvstream.com/webtv/AVJ-15235/playlist/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/TV_Meio_Norte_2025_logo.jpg/500px-TV_Meio_Norte_2025_logo.jpg" group-title="TV Aberta",Rede Meio Norte
 https://maystreaming.cloudecast.com/redemeio/index.m3u8
@@ -37,7 +37,7 @@ https://redebrasil.nuvemplay.live/hls/stream.m3u8
 https://televisaocidadeverde.brasilstream.com.br/hls/televisaocidadeverde/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/f/f9/Logotipo_da_SIC_TV.png" group-title="TV Aberta",SIC TV
 https://parecisfmlive.brasilstream.com.br/hls/parecisfmlive/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="" group-title="TV Aberta",Araruna TV
+#EXTINF:-1 tvg-id="" tvg-logo="https://play-lh.googleusercontent.com/L-8OG_zz89bWwcRzE5gleqWXC7IWtwRq_OHnroWCASbxAvW5j5_E5l_U1whU9emSVeZu5Ou2FMhbF3C-MIv7nZA=s0-br30" group-title="TV Aberta",Araruna TV
 https://video05.logicahost.com.br/ararunatv/ararunatv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://bemmaistv.com.br/wp-content/uploads/2024/05/cropped-logo-bemtv-192x192.png" group-title="TV Aberta",Bem Mais TV
 https://video09.logicahost.com.br/bemmaistv01/bemmaistv01/playlist.m3u8
@@ -63,7 +63,7 @@ https://porbrics.mediacdn.ru/cdn/brics/portuguese/playlist.m3u8
 https://6836041ea1117.streamlock.net/tvodia/tvodia/playlist.m3u8
 #EXTINF:-1 tvg-id="rittv" tvg-chno="5" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/b/b6/LOGO_RIT_2022_colorido.png" group-title="Gospel",RIT TV
 https://stream.ecast.com.br/rit-tv/index.m3u8
-#EXTINF:-1 tvg-id="tvgideoes" tvg-chno="10" tvg-logo="https://www.gideoes.com.br/wp-content/uploads/2022/06/og.jpg" group-title="Gospel",TV Gideões
+#EXTINF:-1 tvg-id="tvgideoes" tvg-chno="10" tvg-logo="https://www.gideoes.com.br/wp-content/themes/wowtheme/assets/images/logo-tvgideoes.png" group-title="Gospel",TV Gideões
 https://tv01.zas.media:1936/gideoes/gideoes/playlist.m3u8
 #EXTINF:-1 tvg-id="novotempo" tvg-chno="11" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/0/07/Logo_2015_-_TV_Novo_Tempo.png" group-title="Gospel",TV Novo Tempo
 https://streamtv.novotempo.com/CDN-TV-PT/smil:tvnovotempo.smil/playlist.m3u8
