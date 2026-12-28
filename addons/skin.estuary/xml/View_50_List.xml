@@ -28,7 +28,7 @@
 					<control type="scrollbar" id="50600">
 						<left>20</left>
 						<top>list_top_offset</top>
-						<width>12</width>
+						<width>24</width>
 						<bottom>list_bottom_offset</bottom>
 						<onleft>50</onleft>
 						<onright>50</onright>

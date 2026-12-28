@@ -129,12 +129,12 @@
 		<pulseonselect>no</pulseonselect>
 	</default>
 	<default type="scrollbar">
-		<texturesliderbackground colordiffuse="29FFFFFF">colors/white.png</texturesliderbackground>
-		<texturesliderbar colordiffuse="FFAAAAAA">colors/white.png</texturesliderbar>
+		<texturesliderbackground colordiffuse="59FFFFFF">colors/white.png</texturesliderbackground>
+		<texturesliderbar colordiffuse="FFD9D9D9">colors/white.png</texturesliderbar>
 		<texturesliderbarfocus colordiffuse="button_focus">colors/white.png</texturesliderbarfocus>
 		<textureslidernib></textureslidernib>
 		<textureslidernibfocus></textureslidernibfocus>
-		<showonepage>false</showonepage>
+		<showonepage>true</showonepage>
 		<orientation>vertical</orientation>
 	</default>
 	<default type="grouplist">

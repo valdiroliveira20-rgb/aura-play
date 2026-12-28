@@ -1301,24 +1301,51 @@
 		</definition>
 	</include>
 	<include name="WidgetScrollbar">
+		<!-- Barra lateral clicavel (pedido do Pastor Valdir 28/12/2026):
+		     larga e sempre visivel, com setas de subir/descer. Clicar ou
+		     arrastar rola as fileiras; com o controle remoto, seta para a
+		     direita ate a barra e cima/baixo para rolar. O cursor mostra
+		     a posicao na lista. -->
 		<control type="group">
 			<right>0</right>
-			<top>80</top>
-			<bottom>80</bottom>
-			<width>60</width>
-			<control type="scrollbar" id="$PARAM[scrollbar_id]">
-				<right>0</right>
+			<top>60</top>
+			<bottom>60</bottom>
+			<width>70</width>
+			<control type="label">
+				<right>8</right>
 				<top>0</top>
+				<width>44</width>
+				<height>44</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>font20_title</font>
+				<textcolor>white</textcolor>
+				<label>▲</label>
+			</control>
+			<control type="label">
+				<right>8</right>
 				<bottom>0</bottom>
-				<width>13</width>
+				<width>44</width>
+				<height>44</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>font20_title</font>
+				<textcolor>white</textcolor>
+				<label>▼</label>
+			</control>
+			<control type="scrollbar" id="$PARAM[scrollbar_id]">
+				<right>16</right>
+				<top>48</top>
+				<bottom>48</bottom>
+				<width>28</width>
 				<onleft>50</onleft>
 				<onright>50</onright>
 				<orientation>vertical</orientation>
-				<texturesliderbackground />
-				<hitrect x="0" y="0" w="60" h="100%" />
-				<animation effect="fade" start="0" end="100" time="200" delay="300">Visible</animation>
-				<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
-				<animation effect="slide" end="6,0" time="300" tween="sine" easing="inout" condition="!Control.HasFocus($PARAM[scrollbar_id])">conditional</animation>
+				<showonepage>true</showonepage>
+				<texturesliderbackground colordiffuse="59FFFFFF">colors/white.png</texturesliderbackground>
+				<texturesliderbar colordiffuse="FFD9D9D9">colors/white.png</texturesliderbar>
+				<texturesliderbarfocus colordiffuse="button_focus">colors/white.png</texturesliderbarfocus>
+				<hitrect x="0" y="0" w="70" h="100%" />
 			</control>
 		</control>
 	</include>

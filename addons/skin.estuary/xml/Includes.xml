@@ -55,7 +55,7 @@
 						<right>0</right>
 						<top>0</top>
 						<bottom>0</bottom>
-						<width>13</width>
+						<width>24</width>
 						<onleft condition="![Window.IsVisible(musicplaylist) | Window.IsVisible(videoplaylist)]">50</onleft>
 						<onleft condition="Window.IsVisible(musicplaylist) | Window.IsVisible(videoplaylist)">55</onleft>
 						<onright condition="![Window.IsVisible(musicplaylist) | Window.IsVisible(videoplaylist)]">50</onright>
@@ -707,7 +707,7 @@
 					<control type="scrollbar" id="$PARAM[group_id]30">
 						<right>0</right>
 						<top>80</top>
-						<width>12</width>
+						<width>24</width>
 						<height>920</height>
 						<orientation>vertical</orientation>
 						<texturesliderbackground />
