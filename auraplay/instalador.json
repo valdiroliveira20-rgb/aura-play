@@ -1,17 +1,17 @@
 {
   "versao": "21.3",
-  "codigo": 2103006,
+  "codigo": 2103007,
   "pacotes": {
     "arm64-v8a": {
-      "endereco": "https://github.com/valdiroliveira20-rgb/aura-play/releases/download/v21.3.6/AuraPlay-64.apk",
+      "endereco": "https://github.com/valdiroliveira20-rgb/aura-play/releases/download/v21.3.7/AuraPlay-64.apk",
       "tamanho": 70829075,
-      "sha256": "45e851f2cd035d9032f742bca95a6f155d6620b0503dbe945e28b8b0db9c19d5",
+      "sha256": "7eb568da319506f5f59886e287c17a440e426a278fa5792a39ee5407aabb1f24",
       "espaco": 420000000
     },
     "armeabi-v7a": {
-      "endereco": "https://github.com/valdiroliveira20-rgb/aura-play/releases/download/v21.3.6/AuraPlay-32.apk",
+      "endereco": "https://github.com/valdiroliveira20-rgb/aura-play/releases/download/v21.3.7/AuraPlay-32.apk",
       "tamanho": 70481005,
-      "sha256": "5bdf076e3f696c8439eb7f5f20da5ca8225567f719f32f59d441a503575409bb",
+      "sha256": "8d2ff013780551cee8a87cdc401b5d2a5079ff039af079027938c876a42357d9",
       "espaco": 350000000
     }
   },
