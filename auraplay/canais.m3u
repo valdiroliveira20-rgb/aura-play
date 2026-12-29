@@ -1,35 +1,35 @@
 #EXTM3U
 # Atualizada em 27/12/2026. Enderecos lidos nos sites das proprias emissoras.
 # A origem oficial do endereco nao substitui a autorizacao de cada emissora para exibicao em aplicativo de terceiros.
-#EXTINF:-1 tvg-id="tvbrasil" tvg-chno="1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/TV_Brasil_logo_2023.svg/500px-TV_Brasil_logo_2023.svg.png" group-title="TV Aberta",TV Brasil
+#EXTINF:-1 tvg-id="tvbrasil" tvg-chno="1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/TV_Brasil_logo_2023.svg/250px-TV_Brasil_logo_2023.svg.png" group-title="TV Aberta",TV Brasil
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.live_delay=44
 https://tvbrasil-stream.ebc.com.br/index.m3u8
-#EXTINF:-1 tvg-id="tvcultura" tvg-chno="4" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Cultura_logo_2013.svg/500px-Cultura_logo_2013.svg.png" group-title="TV Aberta",TV Cultura
+#EXTINF:-1 tvg-id="tvcultura" tvg-chno="4" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Cultura_logo_2013.svg/250px-Cultura_logo_2013.svg.png" group-title="TV Aberta",TV Cultura
 https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8
-#EXTINF:-1 tvg-id="tvers" tvg-chno="6" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/TVE_RS_2024.png/500px-TVE_RS_2024.png" group-title="TV Aberta",TVE RS
+#EXTINF:-1 tvg-id="tvers" tvg-chno="6" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/TVE_RS_2024.png/250px-TVE_RS_2024.png" group-title="TV Aberta",TVE RS
 https://streaming.procergs.com.br:8443/tve/smil:tve-s.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="canalrural" tvg-chno="7" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/3/38/Canalrural.png" group-title="TV Aberta",Canal Rural
 https://isaocorp.cloudecast.com/canalrural/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Logo_da_Rede_Minas.svg/500px-Logo_da_Rede_Minas.svg.png" group-title="TV Aberta",Rede Minas
+#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Logo_da_Rede_Minas.svg/250px-Logo_da_Rede_Minas.svg.png" group-title="TV Aberta",Rede Minas
 https://8hzcavccys.zoeweb.tv/redeminas/ngrp:redeminas_all/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/7/74/Logotipo_de_2024_do_Amazon_Sat.png" group-title="TV Aberta",Amazon Sat
 https://amazonsat.brasilstream.com.br/hls/amazonsat/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Logomarca_da_TV_A_Cr%C3%ADtica_-_2024.png/500px-Logomarca_da_TV_A_Cr%C3%ADtica_-_2024.png" group-title="TV Aberta",TV A Crítica
+#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Logomarca_da_TV_A_Cr%C3%ADtica_-_2024.png/250px-Logomarca_da_TV_A_Cr%C3%ADtica_-_2024.png" group-title="TV Aberta",TV A Crítica
 https://cdn.live.br1.jmvstream.com/w/LVW-20715/LVW20715_50E3x2MCm2/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://aratuon.com.br/img/share_image.png" group-title="TV Aberta",Aratu On
 https://cdn.live.br1.jmvstream.com/w/LVW-9359/LVW9359_XSyReL0QVf/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/thumb/a/a6/Logotipo_da_RBATV.png/500px-Logotipo_da_RBATV.png" group-title="TV Aberta",RBATV
+#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/thumb/a/a6/Logotipo_da_RBATV.png/250px-Logotipo_da_RBATV.png" group-title="TV Aberta",RBATV
 https://cdn.live.br1.jmvstream.com/w/LVW-15748/LVW15748_Yed7yzLuRC/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/0/03/Logotipo_da_TV_Vila_Real.png" group-title="TV Aberta",TV Vila Real
 https://cdn.jmvstream.com/w/LVW-10841/LVW10841_mT77z9o2cP/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/thumb/4/41/Logotipo_do_SBT.svg/500px-Logotipo_do_SBT.svg.png" group-title="TV Aberta",SBT Interior
+#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/thumb/4/41/Logotipo_do_SBT.svg/250px-Logotipo_do_SBT.svg.png" group-title="TV Aberta",SBT Interior
 https://cdn.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://portalredetvmais.com.br/wp-content/uploads/2023/09/LOGO-RED.png" group-title="TV Aberta",RedeTV Mais
 https://cdn.live.br1.jmvstream.com/webtv/AVJ-15235/playlist/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/TV_Meio_Norte_2025_logo.jpg/500px-TV_Meio_Norte_2025_logo.jpg" group-title="TV Aberta",Rede Meio Norte
+#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/TV_Meio_Norte_2025_logo.jpg/250px-TV_Meio_Norte_2025_logo.jpg" group-title="TV Aberta",Rede Meio Norte
 https://maystreaming.cloudecast.com/redemeio/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Logo_da_Rede_NGT_-_2021.png/500px-Logo_da_Rede_NGT_-_2021.png" group-title="TV Aberta",Rede NGT
+#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Logo_da_Rede_NGT_-_2021.png/250px-Logo_da_Rede_NGT_-_2021.png" group-title="TV Aberta",Rede NGT
 https://isaocorp.cloudecast.com/ngt/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/b/b7/RBTV23.png" group-title="TV Aberta",Rede Brasil
 https://redebrasil.nuvemplay.live/hls/stream.m3u8
@@ -41,7 +41,7 @@ https://parecisfmlive.brasilstream.com.br/hls/parecisfmlive/index.m3u8
 https://video05.logicahost.com.br/ararunatv/ararunatv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://bemmaistv.com.br/wp-content/uploads/2024/05/cropped-logo-bemtv-192x192.png" group-title="TV Aberta",Bem Mais TV
 https://video09.logicahost.com.br/bemmaistv01/bemmaistv01/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/TV_Caravelas_logo.png/500px-TV_Caravelas_logo.png" group-title="TV Aberta",TV Caravelas
+#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/TV_Caravelas_logo.png/250px-TV_Caravelas_logo.png" group-title="TV Aberta",TV Caravelas
 https://video09.logicahost.com.br/tvcaravelas/tvcaravelas/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://str.paineladm.com/arquivos/7024/cabecalho-7024-20231025163906.png" group-title="TV Aberta",TV Petrópolis
 https://video02.logicahost.com.br/tvpetropolis/tvpetropolis/playlist.m3u8
@@ -53,7 +53,7 @@ https://live.tcm10.com.br/tcm10hd/stream.m3u8
 https://canalgov-stream.ebc.com.br/index.m3u8
 #EXTINF:-1 tvg-id="tvcamara" tvg-chno="3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/3d/TV_C%C3%A2mara_logo_2018.png" group-title="Notícias",TV Câmara
 https://stream3.camara.gov.br/tv1/manifest.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/SBT_News_2025.svg/500px-SBT_News_2025.svg.png" group-title="Notícias",SBT News
+#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/SBT_News_2025.svg/250px-SBT_News_2025.svg.png" group-title="Notícias",SBT News
 https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="" group-title="Notícias",VEJA+ TV
 https://gpa-vja.otteravision.com/gpa/vja/vja.m3u8
@@ -86,11 +86,11 @@ https://w1.manasat.com/tvmana-brasil/smil:tvmana-brasil.smil/playlist.m3u8
 https://janya-digimix.akamaized.net/vglive-sk-382409/portuese/ngrp:angelportuguese_all/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/6/66/Logotipo_da_TV_Universal.png" group-title="Gospel",TV Universal
 https://644398c.ha.azioncdn.net/primary/tvuniversal_480p.sdp/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_%282025%29.svg/500px-FIFA%2B_%282025%29.svg.png" group-title="Esporte",FIFA+ Português
+#EXTINF:-1 tvg-id="" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_%282025%29.svg/250px-FIFA%2B_%282025%29.svg.png" group-title="Esporte",FIFA+ Português
 https://e3be9ac5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYnJfRklGQVBsdXNQb3J0dWd1ZXNlX0hMUw/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://res.cloudinary.com/hhhkasdw4/image/upload/f_png,w_500/streaming-platform/smarttv/rbtv/logos/logo.svg" group-title="Esporte",Red Bull TV
 https://d03ae6b5c6724c24867e97a3dc04934a.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-1026-WORBBRPTFAST-WHALETVPLUS/1026/hls/master/playlist.m3u8
-#EXTINF:-1 tvg-id="canaleducacao" tvg-chno="8" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Logotipo_do_Canal_Educa%C3%A7%C3%A3o.svg/500px-Logotipo_do_Canal_Educa%C3%A7%C3%A3o.svg.png" group-title="Infantil e Educação",Canal Educação
+#EXTINF:-1 tvg-id="canaleducacao" tvg-chno="8" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Logotipo_do_Canal_Educa%C3%A7%C3%A3o.svg/250px-Logotipo_do_Canal_Educa%C3%A7%C3%A3o.svg.png" group-title="Infantil e Educação",Canal Educação
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.live_delay=44
 https://canaleducacao-stream.ebc.com.br/index.m3u8

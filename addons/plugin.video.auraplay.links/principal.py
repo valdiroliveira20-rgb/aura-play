@@ -374,11 +374,50 @@ def mudar(acao, ident):
 
 LISTA_OFICIAL = "https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/canais.m3u"
 
-def categoria(grupo):
-    """Fileira de uma categoria da lista oficial, com capa de cada item."""
+def itens_oficiais():
+    """Lista oficial analisada uma vez e guardada em disco: as 24 fileiras da
+    tela inicial nao relêem nem reanalisam os 663 itens a cada abertura,
+    que era o que travava o TV Stick fraco."""
+    copia = os.path.join(PASTA, hashlib.sha256(LISTA_OFICIAL.encode()).hexdigest()[:24] + ".copia")
+    cache = os.path.join(PASTA, "oficial-analisada.json")
+    try:
+        marca = "%d:%d" % (os.path.getmtime(copia), os.path.getsize(copia))
+    except OSError:
+        marca = ""
+    if marca:
+        try:
+            with open(cache, encoding="utf-8") as f:
+                guardado = json.load(f)
+            if guardado.get("marca") == marca:
+                return guardado["itens"]
+        except (ValueError, OSError, AttributeError, KeyError):
+            pass
     itens = itens_de({"url": LISTA_OFICIAL, "tipo": "lista"})
-    mostrar([tocavel(x["nome"], x["url"], r.pela_extensao(x["url"]), x["logo"], x["ajustes"])
-             for x in itens if x["grupo"] == grupo], grupo, True)
+    try:
+        marca = "%d:%d" % (os.path.getmtime(copia), os.path.getsize(copia))
+        os.makedirs(PASTA, exist_ok=True)
+        with open(cache + ".novo", "w", encoding="utf-8") as f:
+            json.dump({"marca": marca, "itens": itens}, f, ensure_ascii=False)
+        os.replace(cache + ".novo", cache)
+    except (OSError, TypeError, ValueError):
+        pass
+    return itens
+
+
+def categoria(grupo, limite=0):
+    """Fileira de uma categoria da lista oficial, com capa de cada item.
+    Na tela inicial vem so o comeco (limite) e um cartao Ver todos que abre
+    a categoria inteira: nada some, mas o aparelho nao carrega 663 capas
+    e itens de uma vez."""
+    itens = [x for x in itens_oficiais() if x["grupo"] == grupo]
+    linhas = [tocavel(x["nome"], x["url"], r.pela_extensao(x["url"]), x["logo"], x["ajustes"])
+              for x in (itens[:limite] if limite else itens)]
+    if limite and len(itens) > limite:
+        li = xbmcgui.ListItem("Ver todos os %d" % len(itens))
+        li.setArt({"icon": "DefaultFolder.png", "thumb": "DefaultFolder.png"})
+        li.setProperty("IsPlayable", "false")
+        linhas.append((endereco(acao="categoria", grupo=grupo), li, True))
+    mostrar(linhas, grupo, True)
 
 def principal():
     p = dict(parse_qsl(sys.argv[2][1:] if len(sys.argv) > 2 else "", keep_blank_values=True))
@@ -386,7 +425,7 @@ def principal():
     if acao == "adicionar":
         adicionar()
     elif acao == "categoria":
-        categoria(p.get("grupo") or "")
+        categoria(p.get("grupo") or "", int(p.get("limite") or 0))
     elif acao == "abrir":
         abrir(p.get("id"), p.get("grupo"))
     elif acao in ("nome", "corrigir", "remover", "renovar"):

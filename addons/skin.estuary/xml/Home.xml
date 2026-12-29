@@ -116,7 +116,7 @@
 							<param name="sortby" value="label"/>
 							<param name="sortorder" value="ascending"/>
 							<param name="widget_header" value="Filmes livres"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="5050"/>
 						</include>
 						<include content="WidgetListCategories" condition="Library.HasContent(movies) + !Skin.HasSetting(home_no_categories_widget)">
@@ -521,171 +521,171 @@
 						<include>WidgetGroupListCommon</include>
 						<pagecontrol>12010</pagecontrol>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=TV%20Aberta"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=TV%20Aberta"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="TV Aberta"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12100"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Not%C3%ADcias"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Not%C3%ADcias"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Notícias"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12110"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Gospel"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Gospel"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Gospel"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12120"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Esporte"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Esporte"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Esporte"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12130"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Infantil%20e%20Educa%C3%A7%C3%A3o"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Infantil%20e%20Educa%C3%A7%C3%A3o"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Infantil e Educação"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12140"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Filmes%20Gospel"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Filmes%20Gospel"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Filmes Gospel"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12150"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Filmes%20Com%C3%A9dia"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Filmes%20Com%C3%A9dia"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Filmes Comédia"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12160"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Filmes%20de%20Guerra"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Filmes%20de%20Guerra"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Filmes de Guerra"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12170"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Filmes%20Fic%C3%A7%C3%A3o%20e%20Fantasia"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Filmes%20Fic%C3%A7%C3%A3o%20e%20Fantasia"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Filmes Ficção e Fantasia"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12180"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Filmes%20Faroeste"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Filmes%20Faroeste"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Filmes Faroeste"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12190"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Filmes%20Romance"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Filmes%20Romance"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Filmes Romance"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12210"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Filmes%20Infantil"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Filmes%20Infantil"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Filmes Infantil"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12220"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Filmes%20Crime%20e%20Suspense"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Filmes%20Crime%20e%20Suspense"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Filmes Crime e Suspense"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12230"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Filmes%20Cl%C3%A1ssicos"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Filmes%20Cl%C3%A1ssicos"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Filmes Clássicos"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12240"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Filmes%20Fam%C3%ADlia"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Filmes%20Fam%C3%ADlia"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Filmes Família"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12250"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Filmes%20A%C3%A7%C3%A3o%20e%20Aventura"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Filmes%20A%C3%A7%C3%A3o%20e%20Aventura"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Filmes Ação e Aventura"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12260"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Filmes%20Drama"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Filmes%20Drama"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Filmes Drama"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12270"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Filmes%20Brasileiros"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Filmes%20Brasileiros"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Filmes Brasileiros"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12280"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=Filmes%20Livres"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=Filmes%20Livres"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Filmes Livres"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12290"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=S%C3%A9ries%20de%20Guerra"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=S%C3%A9ries%20de%20Guerra"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Séries de Guerra"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12300"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=S%C3%A9ries%20Faroeste"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=S%C3%A9ries%20Faroeste"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Séries Faroeste"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12310"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=S%C3%A9ries%20Com%C3%A9dia"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=S%C3%A9ries%20Com%C3%A9dia"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Séries Comédia"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12320"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=S%C3%A9ries%20Aventura"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=S%C3%A9ries%20Aventura"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Séries Aventura"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12330"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
-							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;grupo=S%C3%A9ries%20Crime%20e%20Suspense"/>
+							<param name="content_path" value="plugin://plugin.video.auraplay.links/?acao=categoria&amp;limite=15&amp;grupo=S%C3%A9ries%20Crime%20e%20Suspense"/>
 							<param name="target" value="videos"/>
 							<param name="widget_header" value="Séries Crime e Suspense"/>
-							<param name="item_limit" value="200"/>
+							<param name="item_limit" value="16"/>
 							<param name="list_id" value="12340"/>
 						</include>
 						<include content="WidgetCanais" condition="System.HasPVRAddon">
