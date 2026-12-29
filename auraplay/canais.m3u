@@ -1,6 +1,4 @@
 #EXTM3U
-# Atualizada em 27/12/2026. Enderecos lidos nos sites das proprias emissoras.
-# A origem oficial do endereco nao substitui a autorizacao de cada emissora para exibicao em aplicativo de terceiros.
 #EXTINF:-1 tvg-id="tvbrasil" tvg-chno="1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/TV_Brasil_logo_2023.svg/250px-TV_Brasil_logo_2023.svg.png" group-title="TV Aberta",TV Brasil
 #KODIPROP:inputstream=inputstream.adaptive
 #EXTINF:-1 tvg-id="tvcultura" tvg-chno="4" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Cultura_logo_2013.svg/250px-Cultura_logo_2013.svg.png" group-title="TV Aberta",TV Cultura
@@ -122,86 +120,6 @@ https://video04.logicahost.com.br/petloverstv/petloverstv/playlist.m3u8
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the_brain_that_wouldnt_die_201712" group-title="Filmes Ficção e Fantasia",O Cérebro que Não Queria Morrer (1962)
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/SantaClausConquerstheMartians1964" group-title="Filmes Ficção e Fantasia",Papai Noel Conquista os Marcianos (1964)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheGreatTrainRobbery_555" group-title="Filmes Faroeste",O Grande Roubo do Trem (The Great Train Robbery) (1903)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheBattleOfElderbushGulch" group-title="Filmes Faroeste",A Batalha de Elderbush Gulch (The Battle of Elderbush Gulch) - D.W. Griffith (1913)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/SquawMan" group-title="Filmes Faroeste",O Homem Branco e a Índia (The Squaw Man) - Cecil B. DeMille (1914)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheVirginian" group-title="Filmes Faroeste",O Virginiano (The Virginian) - Cecil B. DeMille (1914)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-hells-hinges" group-title="Filmes Faroeste",As Portas do Inferno (Hell's Hinges) - William S. Hart (1916)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/wild-woolly-1917" group-title="Filmes Faroeste",Selvagem e Maluco (Wild and Woolly) (1917)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/straight-shooting-1917-1080p" group-title="Filmes Faroeste",Tiro Certo (Straight Shooting) (1917)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/ARomanceOfTheRedwoods" group-title="Filmes Faroeste",Um Romance nas Florestas de Sequóias (A Romance of the Redwoods) (1917)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/WagonTracks1919USA.3gp" group-title="Filmes Faroeste",Trilhas de Carroças (Wagon Tracks) - William S. Hart (1919)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-mark-of-zorro-1920" group-title="Filmes Faroeste",A Marca do Zorro (The Mark of Zorro) (1920)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-the-toll-gate" group-title="Filmes Faroeste",O Pedágio (The Toll Gate) - William S. Hart (1920)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/PublicdomainTheLastoftheMohicans" group-title="Filmes Faroeste",O Último dos Moicanos (The Last of the Mohicans) (1920)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/SkyHigh1922" group-title="Filmes Faroeste",Nas Alturas (Sky High) - Tom Mix (1922)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-the-covered-wagon" group-title="Filmes Faroeste",A Caravana (The Covered Wagon) (1923)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-iron-horse-1924" group-title="Filmes Faroeste",O Cavalo de Ferro (The Iron Horse) (1924)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-riders-of-the-purple-sage" group-title="Filmes Faroeste",Cavaleiros da Sálvia Púrpura (Riders of the Purple Sage) - Tom Mix (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-clash-of-the-wolves" group-title="Filmes Faroeste",Choque de Lobos (Clash of the Wolves) (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Tumbleweeds" group-title="Filmes Faroeste",Ervas Rolantes (Tumbleweeds) - William S. Hart (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-vanishing-american-paramount-1925" group-title="Filmes Faroeste",O Americano que Desaparece (The Vanishing American) (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/silent-go-west" group-title="Filmes Faroeste",Rumo ao Oeste (Go West) - Buster Keaton (1925)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/3-bad-men-1926_202508" group-title="Filmes Faroeste",Três Homens Maus (3 Bad Men) (1926)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-trail-of-98-1928" group-title="Filmes Faroeste",A Trilha de 98 (The Trail of '98) (1928)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/in-old-arizona-1928-w" group-title="Filmes Faroeste",No Velho Arizona (In Old Arizona) (1928)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/1-hell-rec-20240211011346" group-title="Filmes Faroeste",Heróis do Inferno (Hell's Heroes) - William Wyler (1929)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/tide-of-empire-1929" group-title="Filmes Faroeste",Maré do Império (Tide of Empire) (1929)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-virginian-1929-edited" group-title="Filmes Faroeste",O Virginiano, versão sonora (The Virginian) - Gary Cooper (1929)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/RidersofDestiny_" group-title="Filmes Faroeste",Cavaleiros do Destino (Riders of Destiny) - John Wayne (1933)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/SagebrushTrail" group-title="Filmes Faroeste",Trilha da Sálvia (Sagebrush Trail) - John Wayne (1933)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BlueSteel" group-title="Filmes Faroeste",Aço Azul (Blue Steel) - John Wayne (1934)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheTrailBeyond1934" group-title="Filmes Faroeste",Além da Trilha (The Trail Beyond) - John Wayne (1934)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheLuckyTexan" group-title="Filmes Faroeste",O Texano Sortudo (The Lucky Texan) - John Wayne (1934)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/RandyRidesAlone" group-title="Filmes Faroeste",Randy Cavalga Sozinho (Randy Rides Alone) - John Wayne (1934)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheDawnRider" group-title="Filmes Faroeste",O Cavaleiro da Madrugada (The Dawn Rider) - John Wayne (1935)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/texas_terror_1935" group-title="Filmes Faroeste",Terror do Texas (Texas Terror) - John Wayne (1935)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Big_Show_movie" group-title="Filmes Faroeste",O Grande Espetáculo (The Big Show) - Gene Autry (1936)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Winds_of_the_Wasteland" group-title="Filmes Faroeste",Ventos do Deserto (Winds of the Wasteland) - John Wayne (1936)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Santa_Fe_Trail_movie" group-title="Filmes Faroeste",A Estrada de Santa Fé (Santa Fe Trail) - Errol Flynn (1940)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BadManOfDeadwood" group-title="Filmes Faroeste",O Bandido de Deadwood (Bad Man of Deadwood) - Roy Rogers (1941)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-outlaw-1943_202405" group-title="Filmes Faroeste",O Proscrito (The Outlaw) - Billy the Kid (1943)
-#EXT-X-PLAYLIST-TYPE:VOD
-#EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/AbileneTown" group-title="Filmes Faroeste",Cidade de Abilene (Abilene Town) - Randolph Scott (1946)
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/under_california_stars" group-title="Filmes Faroeste",Sob as Estrelas da Califórnia (Under California Stars) - Roy Rogers (1948)
 #EXT-X-PLAYLIST-TYPE:VOD
@@ -403,32 +321,6 @@ https://archive.org/download/Bonanza-TheStranger/Bonanza_-_The_Stranger_S01-E24_
 https://archive.org/download/Bonanza-EscapeToPonderosa/Bonanza_-_Escape_To_Ponderosa_S01-E25_512kb.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/Bonanza-TheAvenger" group-title="Séries Faroeste",Bonanza — The Avenger (1960)
 https://archive.org/download/Bonanza-TheAvenger/Bonanza_-_The_Avenger_S01-E26_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/the-lone-ranger-1949-s-01-e-01-enter-the-lone-ranger" group-title="Séries Faroeste",The Lone Ranger — Enter the Lone Ranger (1949)
-https://archive.org/download/the-lone-ranger-1949-s-01-e-01-enter-the-lone-ranger/The%20Lone%20Ranger%20%201949%20%28S01%20E01%29%20Enter%20the%20Lone%20Ranger.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/the-lone-ranger-1949-s-01-e-02-the-lone-ranger-fights-on" group-title="Séries Faroeste",The Lone Ranger — The Lone Ranger Fights On (1949)
-https://archive.org/download/the-lone-ranger-1949-s-01-e-02-the-lone-ranger-fights-on/The%20Lone%20Ranger%201949%20%28S01E02%29%20The%20Lone%20Ranger%20Fights%20on.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/the-lone-ranger-1949-s-01-e-03-the-lone-rangers-triumph" group-title="Séries Faroeste",The Lone Ranger — The Lone Ranger's Triumph (1949)
-https://archive.org/download/the-lone-ranger-1949-s-01-e-03-the-lone-rangers-triumph/The%20Lone%20Ranger%201949%20%28S01E03%29%20The%20Lone%20Ranger%27s%20Triumph.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/the-lone-ranger-1949-s-01-e-04-legion-of-old-timers" group-title="Séries Faroeste",The Lone Ranger — Legion of Old Timers (1949)
-https://archive.org/download/the-lone-ranger-1949-s-01-e-04-legion-of-old-timers/The%20Lone%20Ranger%201949%20%28S01E04%29%20Legion%20of%20old%20Timers.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/the-lone-ranger-1949-s-01-e-05-rustlers-hideout" group-title="Séries Faroeste",The Lone Ranger — Rustlers Hideout (1949)
-https://archive.org/download/the-lone-ranger-1949-s-01-e-05-rustlers-hideout/The%20Lone%20Ranger%201949%20%28S01E05%29%20Rustlers%20Hideout.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/the-lone-ranger-1949-s-01-e-06-war-horse" group-title="Séries Faroeste",The Lone Ranger — War Horse (1949)
-https://archive.org/download/the-lone-ranger-1949-s-01-e-06-war-horse/The%20Lone%20Ranger%201949%20%28S01E06%29%20War%20Horse.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/AnnieOakley-AnnieTrustsAConvict" group-title="Séries Faroeste",Annie Oakley — Annie Trusts a Convict (1954)
-https://archive.org/download/AnnieOakley-AnnieTrustsAConvict/AnnieOakley-AnnieTrustsAConvict_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/AnnieOakley-Gunplay" group-title="Séries Faroeste",Annie Oakley — Gunplay (1954)
-https://archive.org/download/AnnieOakley-Gunplay/AnnieOakley-Gunplay_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/AnnieOakley-TheDudeStagecoach" group-title="Séries Faroeste",Annie Oakley — The Dude Stagecoach (1954)
-https://archive.org/download/AnnieOakley-TheDudeStagecoach/AnnieOakley-TheDudeStagecoach_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/AnnieOakley-AnnieFindsStrangeTreasure" group-title="Séries Faroeste",Annie Oakley — Annie Finds Strange Treasure (1954)
-https://archive.org/download/AnnieOakley-AnnieFindsStrangeTreasure/AnnieOakley-AnnieFindsStrangeTreasure.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/RoyRogersShow-LandSwindle" group-title="Séries Faroeste",The Roy Rogers Show — Land Swindle (1954)
-https://archive.org/download/RoyRogersShow-LandSwindle/royrogerslandswindle.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/TheRoyRogersShow-OutlawsGirl" group-title="Séries Faroeste",The Roy Rogers Show — Outlaw's Girl (1951-1957)
-https://archive.org/download/TheRoyRogersShow-OutlawsGirl/The_Roy_Rogers_Show_-_Outlaws_Girl_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/The_Roy_Rogers_Show_-_Ranch_War" group-title="Séries Faroeste",The Roy Rogers Show — Ranch War (1951-1957)
-https://archive.org/download/The_Roy_Rogers_Show_-_Ranch_War/The_Roy_Rogers_Show_-_Ranch_War_512kb.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/TheCiscoKidpublicdomain" group-title="Séries Faroeste",The Cisco Kid — Boomerang (1950)
 https://archive.org/download/TheCiscoKidpublicdomain/The_Cisco_Kid_s01e01.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/TheCiscoKidpublicdomain" group-title="Séries Faroeste",The Cisco Kid — Rustling (1950)
@@ -437,32 +329,6 @@ https://archive.org/download/TheCiscoKidpublicdomain/The_Cisco_Kid_s01e03.mp4
 https://archive.org/download/TheCiscoKidpublicdomain/The_Cisco_Kid_s01e04.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/TheCiscoKidpublicdomain" group-title="Séries Faroeste",The Cisco Kid — Oil Land (1950)
 https://archive.org/download/TheCiscoKidpublicdomain/The_Cisco_Kid_s01e06.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/SergeantPrestonOfTheYukon-KingOfHershelIsland" group-title="Séries Faroeste",Sergeant Preston of the Yukon — King of Hershel Island (1955-1958)
-https://archive.org/download/SergeantPrestonOfTheYukon-KingOfHershelIsland/KingOfHerschelIsland.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/SergeantPrestonOfTheYukon-BlindJustice" group-title="Séries Faroeste",Sergeant Preston of the Yukon — Blind Justice (1955-1958)
-https://archive.org/download/SergeantPrestonOfTheYukon-BlindJustice/BlindJustice.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/SergeantPrestonOfTheYukon-ReliefTrain" group-title="Séries Faroeste",Sergeant Preston of the Yukon — Relief Train (1955-1958)
-https://archive.org/download/SergeantPrestonOfTheYukon-ReliefTrain/ReliefTrain_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/RangeRider1951CrookedFork" group-title="Séries Faroeste",The Range Rider — The Crooked Fork (1951)
-https://archive.org/download/RangeRider1951CrookedFork/rangeriderCrookedFork.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/RangeRiderLastOfThePonyExpress" group-title="Séries Faroeste",The Range Rider — Last of the Pony Express (1951)
-https://archive.org/download/RangeRiderLastOfThePonyExpress/Range%20Rider%20-%20Last%20of%20the%20Pony%20Express.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/RangeRiderRustlersRange" group-title="Séries Faroeste",The Range Rider — Rustler's Range (1952)
-https://archive.org/download/RangeRiderRustlersRange/Range%20Rider%20-%20Rustler%27s%20Range.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/RangeRiderShotgunStage" group-title="Séries Faroeste",The Range Rider — Shotgun Stage (1952)
-https://archive.org/download/RangeRiderShotgunStage/Range%20Rider%20-%20Shotgun%20Stage.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/BuffaloBillJr-Firstposse1955" group-title="Séries Faroeste",Buffalo Bill Jr. — First Posse (1955)
-https://archive.org/download/BuffaloBillJr-Firstposse1955/buffalobilljr-firstposse.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/BuffaloBillJrLuckyHorseshoe" group-title="Séries Faroeste",Buffalo Bill Jr. — Lucky Horseshoe (1955-1956)
-https://archive.org/download/BuffaloBillJrLuckyHorseshoe/Buffalo%20Bill%20Jr%20-%20Lucky%20Horseshoe.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/JUDGE_ROY_BEAN_Black_Jack" group-title="Séries Faroeste",Judge Roy Bean — Black Jack (1956)
-https://archive.org/download/JUDGE_ROY_BEAN_Black_Jack/JUDGE_ROY_BEAN_Black_Jack_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/JUDGE_ROY_BEAN_Letty_Leaves_Home" group-title="Séries Faroeste",Judge Roy Bean — Letty Leaves Home (1956)
-https://archive.org/download/JUDGE_ROY_BEAN_Letty_Leaves_Home/JUDGE_ROY_BEAN_Letty_Leaves_Home_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/JUDGE_ROY_BEAN_Slightly_Prodigal" group-title="Séries Faroeste",Judge Roy Bean — Slightly Prodigal (1956)
-https://archive.org/download/JUDGE_ROY_BEAN_Slightly_Prodigal/JUDGE_ROY_BEAN_Slightly_Prodigal_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/JUDGE_ROY_BEAN_The_Fugitive" group-title="Séries Faroeste",Judge Roy Bean — The Fugitive (1956)
-https://archive.org/download/JUDGE_ROY_BEAN_The_Fugitive/JUDGE_ROY_BEAN_The_Fugitive_512kb.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/Beverly_Hillbillies_Ep01_The_Clampetts_Strike_Oil" group-title="Séries Comédia",The Beverly Hillbillies — The Clampetts Strike Oil (1962)
 https://archive.org/download/Beverly_Hillbillies_Ep01_The_Clampetts_Strike_Oil/BH01_The_Clampetts_Strike_Oil.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/Beverly_Hillbillies_Ep02_Getting_Settled" group-title="Séries Comédia",The Beverly Hillbillies — Getting Settled (1962)
