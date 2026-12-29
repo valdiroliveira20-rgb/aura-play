@@ -20,6 +20,7 @@ import xbmcplugin
 import xbmcvfs
 
 from resources.lib import reconhecer as r
+from resources.lib import sugerir as s
 
 ADDON = xbmcaddon.Addon()
 NOME = "Meus links"
@@ -27,6 +28,7 @@ BASE = sys.argv[0]
 ALCA = int(sys.argv[1]) if len(sys.argv) > 1 else -1
 PASTA = xbmcvfs.translatePath(ADDON.getAddonInfo("profile"))
 ARQUIVO = os.path.join(PASTA, "links.json")
+FAVORITOS = os.path.join(PASTA, "favoritos.json")
 MEDIA = os.path.join(xbmcvfs.translatePath(ADDON.getAddonInfo("path")), "resources", "media")
 ICONES = {"adicionar": "adicionar.png", "video": "video.png", "hls": "DefaultPVRChannels.png",
           "dash": "DefaultPVRChannels.png", "audio": "DefaultMusicSongs.png", "imagem": "DefaultPicture.png",
@@ -70,6 +72,31 @@ def guardar(links):
 
 def achar(links, ident):
     return next((x for x in links if x["id"] == ident), None)
+
+
+def carregar_favoritos():
+    try:
+        with open(FAVORITOS, encoding="utf-8") as f:
+            return [x for x in json.load(f) if x.get("nome") and x.get("url")]
+    except FileNotFoundError:
+        return []
+    except (ValueError, OSError, AttributeError) as e:
+        # Mesmo cuidado de carregar(): arquivo com defeito nao e apagado.
+        xbmc.log("[%s] favoritos.json: %r" % (NOME, e), xbmc.LOGERROR)
+        try:
+            os.replace(FAVORITOS, FAVORITOS + ".defeito")
+        except OSError:
+            pass
+        return []
+
+
+def guardar_favoritos(favoritos):
+    os.makedirs(PASTA, exist_ok=True)
+    with open(FAVORITOS + ".novo", "w", encoding="utf-8") as f:
+        json.dump(favoritos, f, ensure_ascii=False, indent=1)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(FAVORITOS + ".novo", FAVORITOS)
 
 
 # ------------------------------------------------------------------ internet
@@ -166,6 +193,18 @@ def item_adicionar():
     return endereco(acao="adicionar"), li, False
 
 
+def item_pasta(rotulo, destino, rotulo2=""):
+    li = xbmcgui.ListItem(rotulo)
+    li.setLabel2(rotulo2)
+    li.setArt({"icon": "DefaultFolder.png", "thumb": "DefaultFolder.png"})
+    li.setProperty("IsPlayable", "false")
+    return destino, li, True
+
+
+def item_sugerir():
+    return item_pasta("Sem ideia do que assistir?", endereco(acao="sugerir"))
+
+
 def tocavel(nome, url, tipo, logo="", ajustes=None):
     """Item que o Kodi toca direto, com o modulo certo para cada transmissao."""
     ajustes = dict(ajustes or {})
@@ -230,7 +269,7 @@ def mostrar(itens, titulo=NOME, guardar_em_disco=False):
 
 def inicio(so_guardados):
     guardados = [item_guardado(x) for x in carregar()]
-    mostrar(guardados if so_guardados else [item_adicionar()] + guardados)
+    mostrar(guardados if so_guardados else [item_sugerir(), item_adicionar()] + guardados)
 
 
 def abrir(ident, grupo):
@@ -419,6 +458,89 @@ def categoria(grupo, limite=0):
         linhas.append((endereco(acao="categoria", grupo=grupo), li, True))
     mostrar(linhas, grupo, True)
 
+
+# ------------------------------------------------- sem ideia do que assistir
+
+def item_sugestao(item, nos_favoritos=False):
+    """Sugestao tocavel: capa e categoria; o toque ja assiste.
+
+    A lista oficial nao traz sinopse nem nota, entao nada disso e
+    inventado: o texto diz a categoria e que toca direto.
+    """
+    u, li, pasta = tocavel(item["nome"], item["url"], r.pela_extensao(item["url"]),
+                           item.get("logo", ""), item.get("ajustes"))
+    li.setLabel2(item.get("grupo", ""))
+    tag = li.getVideoInfoTag()
+    tag.setGenre(item.get("grupo", ""))
+    tag.setPlot("Categoria: %s. Toque para assistir agora no Aura Play." % item.get("grupo", ""))
+    if nos_favoritos:
+        li.addContextMenuItems([("Remover dos favoritos",
+                                 "RunPlugin(%s)" % endereco(acao="remover_favorito", url=item["url"]))])
+    else:
+        li.addContextMenuItems([("Guardar nos favoritos",
+                                 "RunPlugin(%s)" % endereco(acao="guardar_favorito", url=item["url"]))])
+    return u, li, pasta
+
+
+def sugerir_tela(grupo=None, vez=None):
+    """12 filmes/series sorteados do catalogo em cache, sem canal ao vivo.
+
+    Sem cache de tela: cada abertura e cada "Sortear outros 12" sorteia
+    de novo (a vez muda o endereco, entao o Kodi nao reaproveita a tela).
+    """
+    favoritos = carregar_favoritos()
+    linhas = [item_pasta("Sortear outros %d" % s.QUANTIDADE,
+                         endereco(acao="sugerir", grupo=grupo or "", vez=uuid.uuid4().hex[:8])),
+              item_pasta("Minha lista de favoritos (%d)" % len(favoritos),
+                         endereco(acao="favoritos"))]
+    if grupo:
+        linhas.append(item_pasta("Todas as categorias", endereco(acao="sugerir")))
+    linhas += [item_pasta("Só " + rotulo, endereco(acao="sugerir", grupo=filtro))
+               for rotulo, filtro in s.FILTROS if filtro != grupo]
+    sorteados = s.sortear(itens_oficiais(), grupo or None, semente=vez or None)
+    if sorteados:
+        linhas += [item_sugestao(x) for x in sorteados]
+    else:
+        li = xbmcgui.ListItem("Nenhum filme para sugerir agora. Confira a internet e tente de novo.")
+        li.setProperty("IsPlayable", "false")
+        linhas.append((endereco(acao="sugerir", grupo=grupo or ""), li, True))
+    mostrar(linhas, "Sem ideia do que assistir?" + (" — " + grupo if grupo else ""))
+
+
+def favoritos_tela():
+    favoritos = carregar_favoritos()
+    linhas = [item_sugerir()]
+    if favoritos:
+        linhas += [item_sugestao(x, nos_favoritos=True) for x in favoritos]
+    else:
+        li = xbmcgui.ListItem("Nenhum favorito ainda. Nas sugestões, segure o botão no filme e escolha “Guardar nos favoritos”.")
+        li.setProperty("IsPlayable", "false")
+        linhas.append((endereco(acao="sugerir"), li, True))
+    mostrar(linhas, "Minha lista de favoritos")
+
+
+def guardar_favorito_acao(url):
+    item = next((x for x in itens_oficiais() if x["url"] == url), None)
+    if not item:
+        xbmcgui.Dialog().notification(NOME, "Não achei esse filme na lista agora.", xbmcgui.NOTIFICATION_INFO)
+        return
+    favoritos, guardou = s.guardar_favorito(carregar_favoritos(), item)
+    if guardou:
+        guardar_favoritos(favoritos)
+    # Sem Container.Refresh: recarregar a tela sortearia tudo de novo.
+    xbmcgui.Dialog().notification(item["nome"],
+                                  "Guardado nos favoritos." if guardou else "Já está na sua lista de favoritos.",
+                                  xbmcgui.NOTIFICATION_INFO)
+
+
+def remover_favorito_acao(url):
+    favoritos, removeu = s.remover_favorito(carregar_favoritos(), url)
+    if removeu:
+        guardar_favoritos(favoritos)
+        xbmcgui.Dialog().notification(NOME, "Removido dos favoritos.", xbmcgui.NOTIFICATION_INFO)
+    xbmc.executebuiltin("Container.Refresh")
+
+
 def principal():
     p = dict(parse_qsl(sys.argv[2][1:] if len(sys.argv) > 2 else "", keep_blank_values=True))
     acao = p.get("acao")
@@ -426,6 +548,14 @@ def principal():
         adicionar()
     elif acao == "categoria":
         categoria(p.get("grupo") or "", int(p.get("limite") or 0))
+    elif acao == "sugerir":
+        sugerir_tela(p.get("grupo") or None, p.get("vez") or None)
+    elif acao == "favoritos":
+        favoritos_tela()
+    elif acao == "guardar_favorito":
+        guardar_favorito_acao(p.get("url") or "")
+    elif acao == "remover_favorito":
+        remover_favorito_acao(p.get("url") or "")
     elif acao == "abrir":
         abrir(p.get("id"), p.get("grupo"))
     elif acao in ("nome", "corrigir", "remover", "renovar"):

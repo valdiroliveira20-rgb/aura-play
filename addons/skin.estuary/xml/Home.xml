@@ -503,6 +503,19 @@
 							<label>$VAR[AuraDicaVar]</label>
 						</control>
 					</control>
+					<control type="button" id="12998">
+						<right>280</right>
+						<top>30</top>
+						<width>420</width>
+						<height>64</height>
+						<label>[B]Sem ideia do que assistir?[/B]</label>
+						<font>font20_title</font>
+						<align>center</align>
+						<texturefocus colordiffuse="button_focus">buttons/roundbutton-fo.png</texturefocus>
+						<texturenofocus colordiffuse="60FFFFFF">buttons/roundbutton-fo.png</texturenofocus>
+						<onright>12999</onright>
+						<onclick>ActivateWindow(Videos,plugin://plugin.video.auraplay.links/?acao=sugerir,return)</onclick>
+					</control>
 					<control type="button" id="12999">
 						<right>40</right>
 						<top>30</top>
@@ -513,6 +526,7 @@
 						<align>center</align>
 						<texturefocus colordiffuse="button_focus">buttons/roundbutton-fo.png</texturefocus>
 						<texturenofocus colordiffuse="60FFFFFF">buttons/roundbutton-fo.png</texturenofocus>
+						<onleft>12998</onleft>
 						<onclick>ActivateWindow(1103)</onclick>
 					</control>
 					<control type="grouplist" id="12001">
