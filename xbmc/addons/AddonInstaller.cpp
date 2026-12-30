@@ -45,6 +45,7 @@
 #include "utils/XTimeUtils.h"
 #include "utils/log.h"
 
+#include <algorithm>
 #include <functional>
 #include <memory>
 #include <mutex>
@@ -180,7 +181,7 @@ void CAddonInstaller::OnJobProgress(unsigned int jobID, unsigned int progress, u
   if (i != m_downloadJobs.end())
   {
     // update job progress
-    i->second.progress = 100 / total * progress;
+    i->second.progress = total > 0 ? std::min(100u, progress * 100 / total) : 0;
     i->second.downloadFinshed = std::string(job->GetType()) == CAddonInstallJob::TYPE_INSTALL;
     CGUIMessage msg(GUI_MSG_NOTIFY_ALL, 0, 0, GUI_MSG_UPDATE_ITEM);
     msg.SetStringParam(i->first);
@@ -739,50 +740,58 @@ bool CAddonInstallJob::DoWork()
         }
       }
 
-      // zip passed in - download + extract
-      if (!CFile::Exists(package))
+      // Baixa e confere o pacote; pacote truncado/corrompido (hash ou
+      // zip invalido) baixa de novo em vez de o add-on faltar. Limite
+      // claro de tentativas: nunca ciclo perpetuo.
+      constexpr int MAX_TENTATIVAS_PACOTE = 3;
+      bool pacoteOk = false;
+      for (int tentativa = 1; tentativa <= MAX_TENTATIVAS_PACOTE && !pacoteOk; ++tentativa)
       {
-        if (!DownloadPackage(path, packagePath))
+        if (!CFile::Exists(package) && !DownloadPackage(path, packagePath))
         {
           CFile::Delete(package);
-
           CLog::Log(LOGERROR, "CAddonInstallJob[{}]: failed to download {}", m_addon->ID(),
                     package);
           ReportInstallError(m_addon->ID(), URIUtils::GetFileName(package));
           return false;
         }
-      }
 
-      // at this point we have the package - check that it is valid
-      SetText(g_localizeStrings.Get(24077));
-      if (!hash.Empty())
-      {
-        TypedDigest actualHash{hash.type, CUtil::GetFileDigest(package, hash.type)};
-        if (hash != actualHash)
+        SetText(g_localizeStrings.Get(24077));
+        if (!hash.Empty())
         {
-          CFile::Delete(package);
-
-          CLog::Log(LOGERROR, "CAddonInstallJob[{}]: Hash mismatch after download. Expected {}, was {}",
-              m_addon->ID(), hash.value, actualHash.value);
-          ReportInstallError(m_addon->ID(), URIUtils::GetFileName(package));
-          return false;
+          TypedDigest actualHash{hash.type, CUtil::GetFileDigest(package, hash.type)};
+          if (hash != actualHash)
+          {
+            CLog::Log(LOGWARNING,
+                      "CAddonInstallJob[{}]: Hash mismatch (tentativa {}/{}), baixando de novo",
+                      m_addon->ID(), tentativa, MAX_TENTATIVAS_PACOTE);
+            CFile::Delete(package);
+            continue;
+          }
+          db.AddPackage(m_addon->ID(), package, hash.value);
         }
 
-        db.AddPackage(m_addon->ID(), package, hash.value);
+        CURL archive = URIUtils::CreateArchivePath("zip", CURL(package), "");
+        CFileItemList archivedFiles;
+        AddonPtr temp;
+        if (!CDirectory::GetDirectory(archive, archivedFiles, "", DIR_FLAG_DEFAULTS) ||
+            archivedFiles.Size() != 1 || !archivedFiles[0]->m_bIsFolder ||
+            !CServiceBroker::GetAddonMgr().LoadAddonDescription(archivedFiles[0]->GetPath(), temp))
+        {
+          CLog::Log(LOGWARNING,
+                    "CAddonInstallJob[{}]: invalid package {} (tentativa {}/{})", m_addon->ID(),
+                    package, tentativa, MAX_TENTATIVAS_PACOTE);
+          db.RemovePackage(package);
+          CFile::Delete(package);
+          continue;
+        }
+
+        pacoteOk = true;
       }
-
-      // check if the archive is valid
-      CURL archive = URIUtils::CreateArchivePath("zip", CURL(package), "");
-
-      CFileItemList archivedFiles;
-      AddonPtr temp;
-      if (!CDirectory::GetDirectory(archive, archivedFiles, "", DIR_FLAG_DEFAULTS) ||
-          archivedFiles.Size() != 1 || !archivedFiles[0]->m_bIsFolder ||
-          !CServiceBroker::GetAddonMgr().LoadAddonDescription(archivedFiles[0]->GetPath(), temp))
+      if (!pacoteOk)
       {
-        CLog::Log(LOGERROR, "CAddonInstallJob[{}]: invalid package {}", m_addon->ID(), package);
-        db.RemovePackage(package);
-        CFile::Delete(package);
+        CLog::Log(LOGERROR, "CAddonInstallJob[{}]: pacote invalido apos {} tentativas",
+                  m_addon->ID(), MAX_TENTATIVAS_PACOTE);
         ReportInstallError(m_addon->ID(), URIUtils::GetFileName(package));
         return false;
       }
@@ -973,17 +982,41 @@ bool CAddonInstallJob::DoWork()
 
 bool CAddonInstallJob::DownloadPackage(const std::string &path, const std::string &dest)
 {
-  if (ShouldCancel(0, 1))
-    return false;
-
   SetText(g_localizeStrings.Get(24078));
 
-  // need to download/copy the package first
-  CFileItemList list;
-  list.Add(std::make_shared<CFileItem>(path, false));
-  list[0]->Select(true);
+  // Rede lenta ou instavel nao pode fazer o add-on faltar nem ficar
+  // carregando para sempre: tenta de novo, apaga o parcial entre as
+  // tentativas e desiste com erro claro depois do limite. Cada add-on
+  // tem o seu trabalho, entao um que falha nao segura os outros.
+  constexpr int MAX_TENTATIVAS_DOWNLOAD = 3;
+  const std::string package =
+      URIUtils::ChangeBasePath(URIUtils::GetDirectory(path), URIUtils::GetFileName(path), dest);
 
-  return DoFileOperation(CFileOperationJob::ActionReplace, list, dest, true);
+  for (int tentativa = 1; tentativa <= MAX_TENTATIVAS_DOWNLOAD; ++tentativa)
+  {
+    if (ShouldCancel(0, 1))
+      return false;
+
+    CFileItemList list;
+    list.Add(std::make_shared<CFileItem>(path, false));
+    list[0]->Select(true);
+
+    if (DoFileOperation(CFileOperationJob::ActionReplace, list, dest, true))
+      return true;
+
+    CFile::Delete(package); // parcial nunca vira pacote valido
+    if (tentativa < MAX_TENTATIVAS_DOWNLOAD)
+    {
+      CLog::Log(LOGWARNING,
+                "CAddonInstallJob[{}]: download falhou (tentativa {}/{}), tentando de novo",
+                m_addon->ID(), tentativa, MAX_TENTATIVAS_DOWNLOAD);
+      KODI::TIME::Sleep(std::chrono::seconds(tentativa * 2));
+    }
+  }
+
+  CLog::Log(LOGERROR, "CAddonInstallJob[{}]: download falhou apos {} tentativas", m_addon->ID(),
+            MAX_TENTATIVAS_DOWNLOAD);
+  return false;
 }
 
 bool CAddonInstallJob::DoFileOperation(FileAction action, CFileItemList &items, const std::string &file, bool useSameJob /* = true */)
@@ -1073,8 +1106,25 @@ bool CAddonInstallJob::Install(const std::string &installFrom, const RepositoryP
         // recall install on purpose in case prior installation failed
         if (CAddonInstaller::GetInstance().HasJob(addonID))
         {
-          while (CAddonInstaller::GetInstance().HasJob(addonID))
+          // Espera com limite: dependencia travada nao segura a fila para
+          // sempre. Se estourar, reporta o erro e a proxima conferencia
+          // de atualizacoes tenta de novo.
+          constexpr int ESPERA_MAX_DEPENDENCIA_SEG = 600;
+          int esperaMs = 0;
+          while (CAddonInstaller::GetInstance().HasJob(addonID) &&
+                 esperaMs < ESPERA_MAX_DEPENDENCIA_SEG * 1000)
+          {
             KODI::TIME::Sleep(50ms);
+            esperaMs += 50;
+          }
+          if (CAddonInstaller::GetInstance().HasJob(addonID))
+          {
+            CLog::Log(LOGERROR,
+                      "CAddonInstallJob[{}]: dependencia {} nao terminou em {}s",
+                      m_addon->ID(), addonID, ESPERA_MAX_DEPENDENCIA_SEG);
+            ReportInstallError(m_addon->ID(), m_addon->ID(), g_localizeStrings.Get(24085));
+            return false;
+          }
 
           if (!CServiceBroker::GetAddonMgr().IsAddonInstalled(addonID))
           {

@@ -15,6 +15,8 @@ import xbmc
 LIGADO = 0
 ESPERA_INICIAL = 15          # nao disputar com a abertura da tela inicial
 INTERVALO = 12 * 60 * 60     # aparelho ligado o dia todo tambem confere
+MAX_TENTATIVAS = 3           # falha na conferencia tenta de novo logo
+ESPERA_ENTRE_TENTATIVAS = 5 * 60
 
 
 def definir(nome, valor):
@@ -44,10 +46,16 @@ def main():
     if monitor.waitForAbort(ESPERA_INICIAL):
         return
     while True:
-        try:
-            conferir()
-        except Exception as erro:  # nunca derrubar o servico por uma conferencia
-            xbmc.log(f"Aura Play: conferencia de add-ons falhou: {erro}", xbmc.LOGWARNING)
+        ok = False
+        for tentativa in range(1, MAX_TENTATIVAS + 1):
+            try:
+                ok = conferir()
+            except Exception as erro:  # nunca derrubar o servico por uma conferencia
+                xbmc.log(f"Aura Play: conferencia de add-ons falhou: {erro}", xbmc.LOGWARNING)
+            if ok:
+                break
+            if tentativa < MAX_TENTATIVAS and monitor.waitForAbort(ESPERA_ENTRE_TENTATIVAS):
+                return
         if monitor.waitForAbort(INTERVALO):
             return
 
