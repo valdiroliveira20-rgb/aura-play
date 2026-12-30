@@ -85,12 +85,12 @@ class CatalogoReal(unittest.TestCase):
         cls.itens = r.ler_lista((RAIZ / "auraplay/canais.m3u").read_text("utf-8"), "https://a/")
 
     def test_lista_intacta(self):
-        self.assertEqual(len(self.itens), 663)
-        self.assertEqual(len({x["grupo"] for x in self.itens}), 24)
+        self.assertEqual(len(self.itens), 246)
+        self.assertEqual(len({x["grupo"] for x in self.itens}), 19)
 
     def test_pool_com_capa(self):
         pool = s.pool(self.itens)
-        self.assertEqual(len(pool), 617)
+        self.assertEqual(len(pool), 200)
         self.assertTrue(all(x["logo"] for x in pool))
 
     def test_cada_filtro_sorteia_doze(self):
@@ -228,9 +228,8 @@ class PluginComStubs(unittest.TestCase):
         rotulos = [r for r, _, _ in linhas]
         self.assertEqual(rotulos[0], "Sortear outros 12")
         self.assertTrue(rotulos[1].startswith("Minha lista de favoritos ("))
-        for filtro in ("Só Filmes Gospel", "Só Filmes Família", "Só Filmes Comédia",
-                       "Só Filmes de Guerra", "Só Filmes Faroeste", "Só Séries"):
-            self.assertIn(filtro, rotulos)
+        for rotulo_filtro, _grupo in s.FILTROS:
+            self.assertIn("Só " + rotulo_filtro, rotulos)
         sugestoes = [(r, li) for r, li, pasta in linhas if not pasta]
         self.assertEqual(len(sugestoes), 12)
         for rotulo, li in sugestoes:
@@ -239,10 +238,10 @@ class PluginComStubs(unittest.TestCase):
             self.assertEqual(li.menu[0][0], "Guardar nos favoritos")
 
     def test_tela_sugerir_filtrada(self):
-        self.p.sugerir_tela("Filmes Gospel", vez="prova")
+        self.p.sugerir_tela("Séries Comédia", vez="prova")
         titulo, linhas = self.ultima_tela()
-        self.assertIn("Filmes Gospel", titulo)
-        self.assertTrue(all(li.rotulo2 == "Filmes Gospel"
+        self.assertIn("Séries Comédia", titulo)
+        self.assertTrue(all(li.rotulo2 == "Séries Comédia"
                             for _, li, pasta in linhas if not pasta))
 
     def test_primeiro_item_de_links(self):

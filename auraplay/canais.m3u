@@ -1,5 +1,6 @@
 #EXTM3U
 #EXTINF:-1 tvg-id="tvbrasil" tvg-chno="1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/TV_Brasil_logo_2023.svg/250px-TV_Brasil_logo_2023.svg.png" group-title="TV Aberta",TV Brasil
+https://tvbrasil-stream.ebc.com.br/index.m3u8
 #KODIPROP:inputstream=inputstream.adaptive
 #EXTINF:-1 tvg-id="tvcultura" tvg-chno="4" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Cultura_logo_2013.svg/250px-Cultura_logo_2013.svg.png" group-title="TV Aberta",TV Cultura
 https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8
@@ -44,6 +45,7 @@ https://video02.logicahost.com.br/tvpetropolis/tvpetropolis/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://www.tcm10.com.br/logo/TCMTV+.png" group-title="TV Aberta",TCM 10 HD
 https://live.tcm10.com.br/tcm10hd/stream.m3u8
 #EXTINF:-1 tvg-id="canalgov" tvg-chno="2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/34/Canal_Gov_Logo.png" group-title="Notícias",Canal Gov
+https://canalgov-stream.ebc.com.br/index.m3u8
 #KODIPROP:inputstream=inputstream.adaptive
 #EXTINF:-1 tvg-id="tvcamara" tvg-chno="3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/3d/TV_C%C3%A2mara_logo_2018.png" group-title="Notícias",TV Câmara
 https://stream3.camara.gov.br/tv1/manifest.m3u8
@@ -84,6 +86,7 @@ https://e3be9ac5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYn
 #EXTINF:-1 tvg-id="" tvg-logo="https://res.cloudinary.com/hhhkasdw4/image/upload/f_png,w_500/streaming-platform/smarttv/rbtv/logos/logo.svg" group-title="Esporte",Red Bull TV
 https://d03ae6b5c6724c24867e97a3dc04934a.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-1026-WORBBRPTFAST-WHALETVPLUS/1026/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="canaleducacao" tvg-chno="8" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Logotipo_do_Canal_Educa%C3%A7%C3%A3o.svg/250px-Logotipo_do_Canal_Educa%C3%A7%C3%A3o.svg.png" group-title="Infantil e Educação",Canal Educação
+https://canaleducacao-stream.ebc.com.br/index.m3u8
 #KODIPROP:inputstream=inputstream.adaptive
 #EXTINF:-1 tvg-id="tvufop" tvg-chno="9" group-title="Infantil e Educação",TV UFOP
 https://app.tvufop.com.br/hls/tvufop.m3u8
@@ -92,76 +95,112 @@ https://sitetv.brasilstream.com.br/hls/sitetv/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-logo="https://www.petloverstv.com.br/storage/357/config/yqP4nOugWRxRFCmgLqXF4gRKyM9ybsAOfHgUaqPt.png" group-title="Infantil e Educação",Petlovers TV
 https://video04.logicahost.com.br/petloverstv/petloverstv/playlist.m3u8
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/fatherslittledividend" group-title="Filmes Comédia",O Netinho Chegou (1951)
+https://archive.org/download/fatherslittledividend/FathersLittleDividend.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/RoadToBali1952_201612" group-title="Filmes Comédia",A Caminho de Bali (1952)
+https://archive.org/download/RoadToBali1952_201612/Road_To_Bali_%281952%29.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/BeatTheDevil1953" group-title="Filmes Comédia",Mais Forte que o Diabo (1953)
+https://archive.org/download/BeatTheDevil1953/BeatTheDevil1954_512kb.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/CatWomenOfTheMoon" group-title="Filmes Ficção e Fantasia",Mulheres-Gato da Lua (1953)
+https://archive.org/download/CatWomenOfTheMoon/CatWomenOfTheMoon.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Phantom_From_Space" group-title="Filmes Ficção e Fantasia",O Fantasma do Espaço (1953)
+https://archive.org/download/Phantom_From_Space/Phantom_From_Space.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Killers_from_space" group-title="Filmes Ficção e Fantasia",Assassinos do Espaço (1954)
+https://archive.org/download/Killers_from_space/Killers_from_space.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/The_Wasp_Women" group-title="Filmes Ficção e Fantasia",A Mulher Vespa (1959)
+https://archive.org/download/The_Wasp_Women/The_Wasp_Women.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/cco_attackofthegiantleeches" group-title="Filmes Ficção e Fantasia",Ataque das Sanguessugas Gigantes (1959)
+https://archive.org/download/cco_attackofthegiantleeches/ccoPublicDomainAttack_of_the_Giant_Leeches.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/teenagers_from_outerspace" group-title="Filmes Ficção e Fantasia",Jovens do Espaço Sideral (1959)
+https://archive.org/download/teenagers_from_outerspace/Teenagers_from_Outer_Space_512kb.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/The_Killer_Shrews_1959" group-title="Filmes Ficção e Fantasia",Os Musaranhos Assassinos (1959)
+https://archive.org/download/The_Killer_Shrews_1959/The_Killer_Shrews.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/plan-9-from-outer-space_202009" group-title="Filmes Ficção e Fantasia",Plano 9 do Espaço Sideral (1959)
+https://archive.org/download/plan-9-from-outer-space_202009/Plan%209%20from%20Outer%20Space.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/ABucketofBlood" group-title="Filmes Ficção e Fantasia",Um Balde de Sangue (1959)
+https://archive.org/download/ABucketofBlood/Bucket_1959_512kb.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/CarnivalofSouls" group-title="Filmes Ficção e Fantasia",Carnaval de Almas (1962)
+https://archive.org/download/CarnivalofSouls/CarnivalOfSouls.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the_brain_that_wouldnt_die_201712" group-title="Filmes Ficção e Fantasia",O Cérebro que Não Queria Morrer (1962)
+https://archive.org/download/the_brain_that_wouldnt_die_201712/the_brain_that_wouldnt_die.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/SantaClausConquerstheMartians1964" group-title="Filmes Ficção e Fantasia",Papai Noel Conquista os Marcianos (1964)
+https://archive.org/download/SantaClausConquerstheMartians1964/SantaClausConquerstheMartians1964.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/under_california_stars" group-title="Filmes Faroeste",Sob as Estrelas da Califórnia (Under California Stars) - Roy Rogers (1948)
+https://archive.org/download/under_california_stars/under_california_stars_512kb.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/VengeanceValley" group-title="Filmes Faroeste",Vale da Vingança (Vengeance Valley) - Burt Lancaster (1951)
+https://archive.org/download/VengeanceValley/VengeanceValley.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheBigTrees720p1952" group-title="Filmes Faroeste",A Luta pelas Sequóias (The Big Trees) - Kirk Douglas (1952)
+https://archive.org/download/TheBigTrees720p1952/TheBigTrees720p.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/RageatDawn" group-title="Filmes Faroeste",Fúria ao Amanhecer (Rage at Dawn) - Randolph Scott (1955)
+https://archive.org/download/RageatDawn/RageatDawn.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/OneEyedJacks.mp4" group-title="Filmes Faroeste",A Face Oculta (One-Eyed Jacks) - Marlon Brando (1961)
+https://archive.org/download/OneEyedJacks.mp4/One_Eyed_Jacks.mp4.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-deadly-companions-1961" group-title="Filmes Faroeste",Os Companheiros Mortais (The Deadly Companions) - Sam Peckinpah (1961)
+https://archive.org/download/the-deadly-companions-1961/The%20Deadly%20Companions%20%281961%29.ia.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/royal_wedding" group-title="Filmes Romance",Núpcias Reais (1951)
+https://archive.org/download/royal_wedding/royal_wedding_512kb.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Quicksand_clear" group-title="Filmes Crime e Suspense",Areia Movediça (1950)
+https://archive.org/download/Quicksand_clear/Quicksand.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/1950-woman-on-the-run-la-fugitiva-norman-foster-vo" group-title="Filmes Crime e Suspense",Mulher em Fuga (1950)
+https://archive.org/download/1950-woman-on-the-run-la-fugitiva-norman-foster-vo/1950%20-%20Woman%20on%20the%20Run%20-%20La%20fugitiva%20-%20Norman%20Foster%20-%20VO.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Kansas_City_Confidential_1952" group-title="Filmes Crime e Suspense",O Quarto Homem (1952)
+https://archive.org/download/Kansas_City_Confidential_1952/Kansas_City_Confidential_1952.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Hitch_Hiker" group-title="Filmes Crime e Suspense",O Mundo Odeia-me (1953)
+https://archive.org/download/Hitch_Hiker/Hitch-Hiker.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/suddenly" group-title="Filmes Crime e Suspense",Meu Ofício É Matar (1954)
+https://archive.org/download/suddenly/suddenly.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/The_Big_Combo_1955" group-title="Filmes Crime e Suspense",Império do Crime (1955)
+https://archive.org/download/The_Big_Combo_1955/Big_Combo_1955.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/clacinonl_SaltOfTheEarth" group-title="Filmes Clássicos",O Sal da Terra (1954)
+https://archive.org/download/clacinonl_SaltOfTheEarth/salt_of_the_earth.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheBigComboCornellWilde1955BOO" group-title="Filmes Clássicos",O Império do Crime (1955)
+https://archive.org/download/TheBigComboCornellWilde1955BOO/TheBigComboCornellWilde1955BOO.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/HouseOnHauntedHill1959" group-title="Filmes Clássicos",A Casa dos Maus Espíritos (1959)
+https://archive.org/download/HouseOnHauntedHill1959/House-On-Haunted-Hill.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheLastManOnEarth_72" group-title="Filmes Clássicos",O Último Homem na Terra (1964)
+https://archive.org/download/TheLastManOnEarth_72/the_last_man_on_earth.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Jackie_Robinson_Story_The" group-title="Filmes Drama",A História de Jackie Robinson (1950)
+https://archive.org/download/Jackie_Robinson_Story_The/jrs.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/cause_for_alarm_1951" group-title="Filmes Drama",Motivo de Alarme (1951)
+https://archive.org/download/cause_for_alarm_1951/cause_for_alarm_1951.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/kansascityconfidencial" group-title="Filmes Drama",Cidade do Crime (1952)
+https://archive.org/download/kansascityconfidencial/kansascityconfidencial_512kb.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/bigamist_the" group-title="Filmes Drama",O Bígamo (1953)
+https://archive.org/download/bigamist_the/the_bigamist_512kb.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/caicara-filme-1950" group-title="Filmes Brasileiros",Caiçara (1950)
 https://archive.org/download/caicara-filme-1950/Cai%C3%A7ara%20%20%28Filme%2C%201950%29.mp4
@@ -200,42 +239,61 @@ https://archive.org/download/maos.-sangrentas/Maos.Sangrentas.mp4
 #EXTINF:-1 tvg-logo="https://vdn.libreflix.org/v2/6902a5a8c37a745930aab17b/574457486_24959670323663748_2798307214313835762_n.jpg" group-title="Filmes Brasileiros",Eskawata Kayawai — O Espírito da Transformação (2023)
 https://vdn.libreflix.org/v2/6902a5a8c37a745930aab17b/Intro-Portugue-s-Eskawata-Lara-Jacoski_Media_hq_4EHeXsUk_002_720p.mp4
 #EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/big-buck-bunny.jpg" group-title="Filmes Livres",Big Buck Bunny - Blender Foundation
+https://archive.org/download/BigBuckBunnyFULLHD60FPS/Big%20Buck%20Bunny%20-%20FULL%20HD%2060FPS.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/sintel.jpg" group-title="Filmes Livres",Sintel - Blender Foundation
+https://archive.org/download/Sintel/sintel-2048-stereo.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/tears-of-steel.jpg" group-title="Filmes Livres",Tears of Steel - Blender Foundation
+https://archive.org/download/tearsofsteelblendervfxopenmovie800p/Tears%20of%20Steel%20-%20Blender%20VFX%20Open%20Movie%20800p.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/cosmos-laundromat.jpg" group-title="Filmes Livres",Cosmos Laundromat - Blender Foundation
+https://archive.org/download/CosmosLaundromatFirstCycle/Cosmos%20Laundromat%20-%20First%20Cycle%20%281080p%29.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://raw.githubusercontent.com/valdiroliveira20-rgb/aura-play/main/auraplay/capas/elephants-dream.jpg" group-title="Filmes Livres",Elephants Dream - Blender Foundation
+https://archive.org/download/ElephantsDream/ed_1024.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/sprite-fright" group-title="Filmes Livres",Sprite Fright - Blender Studio
+https://archive.org/download/sprite-fright/Sprite%20Fright%20-%20Open%20Movie%20by%20Blender%20Studio-804p.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/agent327operationbarbershop" group-title="Filmes Livres",Agent 327: Operation Barbershop - Blender Studio
+https://archive.org/download/agent327operationbarbershop/agent327-1080.ia.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/coffee-run" group-title="Filmes Livres",Coffee Run - Blender Studio
+https://archive.org/download/coffee-run/Coffee%20Run.ia.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/wing_it" group-title="Filmes Livres",Wing It! - Blender Studio
+https://archive.org/download/wing_it/wing_it.ia.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/charge_202601" group-title="Filmes Livres",Charge - Blender Studio
+https://archive.org/download/charge_202601/Charge.ia.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/spring_blenderopenmovie" group-title="Filmes Livres",Spring - Blender Studio
+https://archive.org/download/spring_blenderopenmovie/Spring%20-%20Blender%20Open%20Movie%20-%20YouTube.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Caminandes1LlamaDrama" group-title="Filmes Livres",Caminandes 1: Llama Drama
+https://archive.org/download/Caminandes1LlamaDrama/01_llama_drama_1080p.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Caminandes2GranDillama" group-title="Filmes Livres",Caminandes 2: Gran Dillama
+https://archive.org/download/Caminandes2GranDillama/02_gran_dillama_1080p.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/CaminandesLlamigos" group-title="Filmes Livres",Caminandes 3: Llamigos
+https://archive.org/download/CaminandesLlamigos/Caminandes_%20Llamigos-1080p.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/Popcornarchive-nightOfTheLivingDead1968" group-title="Filmes Livres",A Noite dos Mortos-Vivos (1968)
+https://archive.org/download/Popcornarchive-nightOfTheLivingDead1968/Popcornarchive-nightOfTheLivingDead1968.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/charade-1963_202610" group-title="Filmes Livres",Charade - Charada (1963)
+https://archive.org/download/charade-1963_202610/Charade%201963.ia.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/TheLittleShopOfHorrors1960" group-title="Filmes Livres",A Pequena Loja dos Horrores (1960)
+https://archive.org/download/TheLittleShopOfHorrors1960/The-Little-Shop-of-Horrors.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/mc-lintock-1963_202606" group-title="Filmes Livres",Quando um Homem é Homem - McLintock (1963)
+https://archive.org/download/mc-lintock-1963_202606/McLintock%21_%281963%29.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 media="true" tvg-logo="https://archive.org/services/img/the-last-time-i-saw-paris-1954_202405" group-title="Filmes Livres",A Última Vez que Vi Paris (1954)
+https://archive.org/download/the-last-time-i-saw-paris-1954_202405/The%20Last%20Time%20I%20Saw%20Paris%20%281954%29.mp4
 #EXT-X-PLAYLIST-TYPE:VOD
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/victory-at-sea" group-title="Séries de Guerra",Victory at Sea — Episódio 01: Design for War (1952)
 https://archive.org/download/victory-at-sea/Victory%20At%20Sea%20S01%20E01%20Design%20For%20War.mp4

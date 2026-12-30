@@ -13,11 +13,11 @@ QUANTIDADE = 12
 # Pastas de filtro da tela de sugestoes: (rotulo, grupo). "Séries" vale
 # como prefixo e junta todas as categorias de series.
 FILTROS = (
-    ("Filmes Gospel", "Filmes Gospel"),
-    ("Filmes Família", "Filmes Família"),
-    ("Filmes Comédia", "Filmes Comédia"),
-    ("Filmes de Guerra", "Filmes de Guerra"),
-    ("Filmes Faroeste", "Filmes Faroeste"),
+    ("Séries Comédia", "Séries Comédia"),
+    ("Filmes Livres", "Filmes Livres"),
+    ("Filmes Brasileiros", "Filmes Brasileiros"),
+    ("Filmes Ficção e Fantasia", "Filmes Ficção e Fantasia"),
+    ("Séries de Guerra", "Séries de Guerra"),
     ("Séries", "Séries"),
 )
 
