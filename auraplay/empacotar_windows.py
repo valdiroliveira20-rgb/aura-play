@@ -67,7 +67,7 @@ def main(argv):
     pasta, extras, saida, assinatura = map(pathlib.Path, (pasta, extras, saida, assinatura))
     projeto = pathlib.Path(__file__).resolve().parent.parent
     arquivos, novos = coletar_arquivos(pasta, projeto)
-    print("add-ons novos no pacote:", ", ".join(novos) or "nenhum")
+    print("add-ons novos no pacote:", ", ".join(novos) or "nenhum", file=sys.stderr)
     assert "AuraPlay.exe" in arquivos and "addons/service.auraplay.atualizador/addon.xml" in arquivos
     assert "addons/service.auraplay.addons/addon.xml" in arquivos
 
