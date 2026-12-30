@@ -24,7 +24,14 @@ for f in sorted(pasta.rglob("*")):
         arquivos[r.as_posix()] = f
 for nome in ("versao-auraplay.txt", "arquivos-auraplay.txt"):
     arquivos.pop(nome, None)
+# Add-ons automaticos em todos os aparelhos: garante o servico no pacote do PC
+# mesmo quando a montagem partiu do pacote anterior, sem ele.
+servico = pathlib.Path(__file__).resolve().parent.parent / "addons/service.auraplay.addons"
+for f in sorted(servico.rglob("*")):
+    if f.is_file():
+        arquivos["addons/service.auraplay.addons/" + f.relative_to(servico).as_posix()] = f
 assert "AuraPlay.exe" in arquivos and "addons/service.auraplay.atualizador/addon.xml" in arquivos
+assert "addons/service.auraplay.addons/addon.xml" in arquivos
 
 with zipfile.ZipFile(saida, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     for f in sorted(extras.iterdir()):
