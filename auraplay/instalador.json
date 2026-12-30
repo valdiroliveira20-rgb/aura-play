@@ -16,10 +16,10 @@
     }
   },
   "windows": {
-    "codigo": 2103009,
-    "endereco": "https://github.com/valdiroliveira20-rgb/aura-play/releases/download/v21.3.9-pc/AuraPlay-PC.zip",
-    "tamanho": 67370134,
-    "sha256": "9d6f83b4993e75cd40e37efc88b6b6a770683219952af71efbb34d8215497239",
-    "assinatura": "g3q8HX2DNnkOk5NU0x3XV08/iRlpeVFYJp2F6Kc7xMD7o2Ryt9iTsRlnOJMSqfc1datuxocb7IVIK8Lcs8RDxidrDWOw/Q15GPC5wjlo3FUoyJNDcR0BlgpRabGt4/vFEQp8/ZHEs2Y7ogqS0RNVcX3sQWiqZqGmSAKyzjuCPmEMq+v8ZFV/B4lHG/17VUO9R9NGb+N2KenDgUyRCQ2A9d1TQ2CEO4GVa4rPX7ocUQOWnv09alkoSEvT93BEpbJLZppG73f1hl0O7FLFxFLJvyNDElUgPFOu6Nl2S1borpDft5EcRxrz1o8CucQpvb7jOLrfmKNaVYAuE8f6mId5eg=="
+    "codigo": 2103010,
+    "endereco": "https://github.com/valdiroliveira20-rgb/aura-play/releases/download/v21.3.10-pc/AuraPlay-PC.zip",
+    "tamanho": 67590426,
+    "sha256": "2781cb47dd6e6d5bf4d96594f88ce8185df9ad9500ad0bf6b0cc37fec33f7788",
+    "assinatura": "Km6Vaqy0JRjEiazmwew8X85SxaNzN1zLpG2i38WvwCMMI524hHHrd8+IlTzm7wbZHrmi6i+P+qF/sEhzP/BSyv4jWdPLDlb02yrGjyoPKH7iAjgzLQExclvMGO8R7RuoTgK3+kJMxUUTnHu29RX7wESsaJChhAjupPmlIuiV0w1swXicbkyPHrrzWth0DISPLHuXrHdlUH104wuAlZwQR1ZB652iDl1hjUoXpU0aQFUAJeP9QBCqrTLM5hIgx+Iht98nznQJxbFwe4s7J0MHb953HbwI8f7KOZtVQloq9aB/1DxxfYBEF2tvsUjlftc7sV3ivcwYJmhI1+hAheLDvQ=="
   }
 }
