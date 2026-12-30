@@ -33,6 +33,8 @@ for nome in ("addon-manifest.xml", "settings/settings.xml", "keymaps/keyboard.xm
     shutil.copy2(projeto / "system" / nome, saida / "system" / nome)
 # So no computador: no Android quem atualiza e o proprio aplicativo.
 shutil.copytree(aqui / "windows/service.auraplay.atualizador", saida / "addons/service.auraplay.atualizador")
+# Add-ons automaticos em todos os aparelhos: no Android vai embutido, aqui copia igual.
+shutil.copytree(projeto / "addons/service.auraplay.addons", saida / "addons/service.auraplay.addons")
 manifesto = saida / "system/addon-manifest.xml"
 manifesto.write_text(manifesto.read_text(encoding="utf-8").replace("</addons>", "  <addon>service.auraplay.atualizador</addon>\n</addons>"), encoding="utf-8")
 shutil.copytree(projeto / "media", saida / "media", dirs_exist_ok=True)

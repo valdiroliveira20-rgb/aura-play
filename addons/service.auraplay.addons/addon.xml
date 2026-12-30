@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="service.auraplay.addons" name="Add-ons automáticos do Aura Play" version="1.0.0" provider-name="Aura Play">
+	<requires>
+		<import addon="xbmc.python" version="3.0.0"/>
+	</requires>
+	<extension point="xbmc.service" library="atualizar_addons.py"/>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="pt_BR">Mantém os add-ons atualizados automaticamente</summary>
+		<description lang="pt_BR">Em todos os aparelhos, liga a atualização automática de add-ons e procura versões novas ao abrir o Aura Play e a cada 12 horas. Os add-ons próprios do Aura Play, com ajustes e lista de canais, atualizam junto com o aplicativo e nunca são sobrescritos pelo repositório.</description>
+		<platform>all</platform>
+		<license>GPL-2.0-or-later</license>
+		<source>https://github.com/valdiroliveira20-rgb/aura-play</source>
+	</extension>
+</addon>

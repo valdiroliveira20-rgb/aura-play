@@ -26,6 +26,25 @@ bool CAddonUpdateRules::RefreshRulesMap(const CAddonDatabase& db)
 
 bool CAddonUpdateRules::IsAutoUpdateable(const std::string& id) const
 {
+  // Aura Play: bundled add-ons carry our skin, language, channel list and
+  // playback fixes. A repository update would overwrite them with the stock
+  // versions, so they only ever change together with the app itself. Every
+  // other add-on updates automatically on every device.
+  static const char* const bundled[] = {
+      "skin.estuary",
+      "resource.language.pt_br",
+      "plugin.video.auraplay.links",
+      "service.auraplay.addons",
+      "service.auraplay.atualizador",
+      "pvr.iptvsimple",
+      "inputstream.adaptive",
+  };
+  for (const char* bundledId : bundled)
+  {
+    if (id == bundledId)
+      return false;
+  }
+
   std::unique_lock<CCriticalSection> lock(m_critSection);
   return m_updateRules.find(id) == m_updateRules.end();
 }
