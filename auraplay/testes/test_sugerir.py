@@ -264,14 +264,35 @@ class PluginComStubs(unittest.TestCase):
         guardados = json.loads(pathlib.Path(self.p.FAVORITOS).read_text("utf-8"))
         self.assertEqual([x["nome"] for x in guardados], ["Gospel 0"])
         self.assertIn("Já está na sua lista de favoritos.", self.avisos)
+        self.assertIn("Guardado em Favoritos › Filmes › Filmes Gospel.", self.avisos)
         self.p.favoritos_tela()
         titulo, linhas = self.ultima_tela()
         self.assertEqual(titulo, "Minha lista de favoritos")
+        self.assertEqual([x[0] for x in linhas[1:]], ["Canais (0)", "Filmes (1)", "Séries (0)"])
+        self.p.favoritos_tela("Filmes")
+        self.assertEqual([x[0] for x in self.ultima_tela()[1]], ["Filmes Gospel (1)"])
+        self.p.favoritos_tela("Filmes", "Filmes Gospel")
+        titulo, linhas = self.ultima_tela()
         favoritos = [(r, li) for r, li, pasta in linhas if not pasta]
         self.assertEqual([r for r, _ in favoritos], ["Gospel 0"])
         self.assertEqual(favoritos[0][1].menu[0][0], "Remover dos favoritos")
         self.p.remover_favorito_acao(url)
         self.assertEqual(self.p.carregar_favoritos(), [])
+        self.p.favoritos_tela()
+        self.assertEqual([x[0] for x in self.ultima_tela()[1][1:]], ["Canais (0)", "Filmes (0)", "Séries (0)"])
+
+    def test_cada_favorito_na_sua_pasta(self):
+        self.assertEqual([s.secao(g) for g in ("TV Aberta", "Notícias", "Filmes Livres", "Séries de Guerra", "")],
+                         ["Canais", "Canais", "Filmes", "Séries", ""])
+        for nome, acao, grupo in (
+                ("Canal 1", 'PlayMedia("https://a/Canal 1.mp4")', "TV Aberta"),
+                ("Canal 2", 'PlayMedia("pvr://channels/tv/All channels@-1/9@55_1.pvr")', "TV Aberta"),
+                ("x", 'PlayMedia("pvr://channels/tv/S%C3%A9ries Com%C3%A9dia@5/9@55_1.pvr")', "Séries Comédia"),
+                ("Outro canal", 'PlayMedia("pvr://channels/tv/Tudo@-1/9@5_1.pvr")', "TV"),
+                ("Radio", 'PlayMedia("pvr://channels/radio/Tudo@-1/9@5_1.pvr")', "Rádio"),
+                ("Cat", 'ActivateWindow(10025,"plugin://plugin.video.auraplay.links/?acao=categoria&grupo=Filmes%20Gospel",return)', "Filmes Gospel"),
+                ("Ajustes", "ActivateWindow(Settings)", "")):
+            self.assertEqual(s.grupo_da_acao(nome, acao, CATALOGO), grupo, nome)
 
     def test_favoritos_defeituoso_nao_apaga(self):
         pathlib.Path(self.p.FAVORITOS).write_text("{quebrado", "utf-8")
