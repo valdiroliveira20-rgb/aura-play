@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="service.auraplay.playlist" name="Playlist do Aura Play" version="1.0.0" provider-name="Aura Play">
+	<requires>
+		<import addon="xbmc.python" version="3.0.0"/>
+	</requires>
+	<extension point="xbmc.service" library="playlist_manager.py"/>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="pt_BR">Gerencia a playlist local e recarrega em segundo plano</summary>
+		<description lang="pt_BR">Mantém a playlist.m3u na pasta userdata do Aura Play, adiciona itens no padrão M3U8 sem duplicatas e, quando a lista muda, recarrega o pvr.iptvsimple em segundo plano pela API JSON-RPC local, sem abrir nada na tela. Só fontes que o usuário tem direito de acessar.</description>
+		<platform>all</platform>
+		<license>GPL-2.0-or-later</license>
+		<source>https://github.com/valdiroliveira20-rgb/aura-play</source>
+	</extension>
+</addon>
