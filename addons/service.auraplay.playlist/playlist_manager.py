@@ -147,7 +147,7 @@ def caminho_favourites():
 def garantir_favoritos(caminho=None):
     """Garante no favourites.xml a pasta de favoritos do Meus links.
 
-    Preserva favoritos existentes; nao duplica a entrada.
+    Preserva favoritos reais, remove o item fantasma sem nome e nao duplica.
     """
     caminho = caminho or caminho_favourites()
     if os.path.exists(caminho):
@@ -159,11 +159,28 @@ def garantir_favoritos(caminho=None):
     else:
         raiz = ET.Element("favourites")
         arvore = ET.ElementTree(raiz)
-    for fav in raiz.findall("favourite"):
-        if (fav.text or "").strip() == FAVORITOS_ACAO:
-            return caminho
-    fav = ET.SubElement(raiz, "favourite", {"name": "Minha lista de favoritos"})
-    fav.text = FAVORITOS_ACAO
+    # Remove apenas o item fantasma sem nome (".." / alvo vazio) que
+    # aparece como pasta vazia nos Favoritos; favoritos reais ficam.
+    mudou = False
+    vistos = set()
+    for fav in list(raiz.findall("favourite")):
+        nome = (fav.get("name") or "").strip()
+        acao = (fav.text or "").strip()
+        fantasma = (
+            acao in ("", "..")
+            or (nome in ("", "..") and acao in ("", ".."))
+        )
+        if fantasma or acao in vistos:
+            raiz.remove(fav)
+            mudou = True
+            continue
+        vistos.add(acao)
+    if FAVORITOS_ACAO not in vistos:
+        fav = ET.SubElement(raiz, "favourite", {"name": "Minha lista de favoritos"})
+        fav.text = FAVORITOS_ACAO
+        mudou = True
+    if not mudou:
+        return caminho
     pasta = os.path.dirname(caminho)
     if pasta:
         os.makedirs(pasta, exist_ok=True)
