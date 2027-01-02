@@ -6,6 +6,8 @@
 - Quando a lista muda, recarrega o ``pvr.iptvsimple`` em segundo plano
   pela API JSON-RPC local (Addons.SetAddonEnabled desligar/ligar),
   sem abrir nenhum add-on na tela.
+- Ao iniciar, esconde os itens de pasta pai ("..") das listas
+  (``filelists.showparentdiritems`` = false), sem apagar favoritos/canais.
 - Sem credenciais no código nem nos logs. Só fontes autorizadas.
 """
 import json
@@ -21,6 +23,7 @@ except ImportError:  # fora do aplicativo (testes)
 
 CABECALHO = "#EXTM3U"
 ADDON_PVR = "pvr.iptvsimple"
+CONFIG_PASTA_PAI = "filelists.showparentdiritems"
 
 
 def caminho_playlist():
@@ -119,6 +122,26 @@ def _jsonrpc(metodo, params):
     return {}
 
 
+def ocultar_itens_pasta_pai():
+    """Esconde o bloco ".." (pasta pai) das listas, ex.: Favoritos.
+
+    Ajusta ``filelists.showparentdiritems`` para false via JSON-RPC
+    interno. Nao apaga favorito/canal algum. Se ja estiver false, nao
+    regrava. Falha de RPC retorna False sem derrubar o servico.
+    """
+    try:
+        atual = _jsonrpc("Settings.GetSettingValue",
+                         {"setting": CONFIG_PASTA_PAI})
+        resultado = atual.get("result") if isinstance(atual, dict) else None
+        if isinstance(resultado, dict) and resultado.get("value") is False:
+            return True
+        resposta = _jsonrpc("Settings.SetSettingValue",
+                            {"setting": CONFIG_PASTA_PAI, "value": False})
+        return isinstance(resposta, dict) and resposta.get("result") is True
+    except Exception:
+        return False
+
+
 def recarregar_pvr():
     """Desliga e religa o pvr.iptvsimple em segundo plano, sem abrir tela."""
     desligar = _jsonrpc("Addons.SetAddonEnabled",
@@ -193,6 +216,7 @@ def servico():
     """Serviço: cria a playlist se faltar e recarrega o PVR quando ela muda."""
     if xbmc is None:
         return
+    ocultar_itens_pasta_pai()
     garantir_favoritos()
     caminho = garantir_playlist()
     monitor = xbmc.Monitor()
