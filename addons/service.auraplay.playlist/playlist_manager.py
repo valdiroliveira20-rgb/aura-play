@@ -10,6 +10,7 @@
 """
 import json
 import os
+import xml.etree.ElementTree as ET
 
 try:
     import xbmc
@@ -134,10 +135,48 @@ def garantir_playlist(caminho=None):
     return caminho
 
 
+FAVORITOS_ACAO = 'ActivateWindow(Videos,"plugin://plugin.video.auraplay.links/?acao=favoritos",return)'
+
+
+def caminho_favourites():
+    if xbmcvfs is not None:
+        return xbmcvfs.translatePath("special://profile/favourites.xml")
+    return os.path.join(os.getcwd(), "favourites.xml")
+
+
+def garantir_favoritos(caminho=None):
+    """Garante no favourites.xml a pasta de favoritos do Meus links.
+
+    Preserva favoritos existentes; nao duplica a entrada.
+    """
+    caminho = caminho or caminho_favourites()
+    if os.path.exists(caminho):
+        try:
+            arvore = ET.parse(caminho)
+            raiz = arvore.getroot()
+        except ET.ParseError:
+            return caminho
+    else:
+        raiz = ET.Element("favourites")
+        arvore = ET.ElementTree(raiz)
+    for fav in raiz.findall("favourite"):
+        if (fav.text or "").strip() == FAVORITOS_ACAO:
+            return caminho
+    fav = ET.SubElement(raiz, "favourite", {"name": "Minha lista de favoritos"})
+    fav.text = FAVORITOS_ACAO
+    pasta = os.path.dirname(caminho)
+    if pasta:
+        os.makedirs(pasta, exist_ok=True)
+    arvore.write(caminho + ".tmp", encoding="utf-8", xml_declaration=True)
+    os.replace(caminho + ".tmp", caminho)
+    return caminho
+
+
 def servico():
     """Serviço: cria a playlist se faltar e recarrega o PVR quando ela muda."""
     if xbmc is None:
         return
+    garantir_favoritos()
     caminho = garantir_playlist()
     monitor = xbmc.Monitor()
     ultimo = os.path.getmtime(caminho) if os.path.exists(caminho) else 0
