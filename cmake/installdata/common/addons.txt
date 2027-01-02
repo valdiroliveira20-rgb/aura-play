@@ -26,6 +26,7 @@ addons/metadata.tvshows.themoviedb.org.python/*
 addons/plugin.video.auraplay.links/*
 addons/repository.xbmc.org/*
 addons/service.auraplay.addons/*
+addons/service.auraplay.playlist/*
 addons/resource.images.weathericons.default/*
 addons/resource.language.en_gb/*
 addons/resource.language.pt_br/*
