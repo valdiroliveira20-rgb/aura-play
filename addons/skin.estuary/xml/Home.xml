@@ -1009,7 +1009,7 @@
 								</include>
 							</control>
 						</focusedlayout>
-						<content>plugin://plugin.video.auraplay.links/?acao=favoritos</content>
+						<content>plugin://plugin.video.auraplay.links/?acao=favoritos&amp;vez=$INFO[Window(Home).Property(aura_favoritos)]</content>
 					</control>
 					<include content="ImageWidget">
 						<param name="text_label" value="$LOCALIZE[31025]" />
