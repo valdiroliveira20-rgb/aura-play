@@ -10,6 +10,7 @@ import time
 import urllib.error
 import urllib.request
 import uuid
+import xml.etree.ElementTree as ET
 import zlib
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit
 
@@ -97,6 +98,24 @@ def guardar_favoritos(favoritos):
         f.flush()
         os.fsync(f.fileno())
     os.replace(FAVORITOS + ".novo", FAVORITOS)
+    xbmcgui.Window(10000).setProperty("aura_favoritos", str(time.time()))
+
+
+def favoritos_antigos():
+    """Favoritos do proprio Aura Play (favourites.xml): so leitura, nunca grava."""
+    try:
+        raiz = ET.parse(xbmcvfs.translatePath("special://profile/favourites.xml")).getroot()
+    except (OSError, ET.ParseError):
+        return []
+    achados = []
+    for f in raiz.findall("favourite"):
+        acao = (f.text or "").strip()
+        # fantasma sem alvo e o atalho para esta mesma tela nao aparecem
+        if acao in ("", "..") or "plugin.video.auraplay.links/?acao=favoritos" in acao:
+            continue
+        achados.append({"id": hashlib.sha256(acao.encode()).hexdigest()[:16], "acao": acao,
+                        "nome": (f.get("name") or "").strip() or "Sem nome", "logo": f.get("thumb") or ""})
+    return achados
 
 
 # ------------------------------------------------------------------ internet
@@ -471,7 +490,7 @@ def item_sugestao(item, nos_favoritos=False):
                            item.get("logo", ""), item.get("ajustes"))
     li.setLabel2(item.get("grupo", ""))
     tag = li.getVideoInfoTag()
-    tag.setGenre(item.get("grupo", ""))
+    tag.setGenres([item.get("grupo", "")])
     tag.setPlot("Categoria: %s. Toque para assistir agora no Aura Play." % item.get("grupo", ""))
     if nos_favoritos:
         li.addContextMenuItems([("Remover dos favoritos",
@@ -507,12 +526,28 @@ def sugerir_tela(grupo=None, vez=None):
     mostrar(linhas, "Sem ideia do que assistir?" + (" — " + grupo if grupo else ""))
 
 
+def item_antigo(f):
+    li = xbmcgui.ListItem(f["nome"])
+    li.setArt({"icon": f["logo"] or "DefaultFavourites.png", "thumb": f["logo"] or "DefaultFavourites.png"})
+    li.setProperty("IsPlayable", "false")
+    li.addContextMenuItems([("Organizar estes favoritos", "ActivateWindow(favouritesbrowser)")])
+    return endereco(acao="favorito_antigo", id=f["id"]), li, False
+
+
+def abrir_antigo(ident):
+    f = next((x for x in favoritos_antigos() if x["id"] == ident), None)
+    if f:
+        xbmc.executebuiltin(f["acao"])
+
+
 def favoritos_tela():
     favoritos = carregar_favoritos()
+    antigos = favoritos_antigos()
     linhas = [item_sugerir()]
     if favoritos:
         linhas += [item_sugestao(x, nos_favoritos=True) for x in favoritos]
-    else:
+    linhas += [item_antigo(x) for x in antigos]
+    if not favoritos and not antigos:
         li = xbmcgui.ListItem("Nenhum favorito ainda. Nas sugestões, segure o botão no filme e escolha “Guardar nos favoritos”.")
         li.setProperty("IsPlayable", "false")
         linhas.append((endereco(acao="sugerir"), li, True))
@@ -552,6 +587,8 @@ def principal():
         sugerir_tela(p.get("grupo") or None, p.get("vez") or None)
     elif acao == "favoritos":
         favoritos_tela()
+    elif acao == "favorito_antigo":
+        abrir_antigo(p.get("id") or "")
     elif acao == "guardar_favorito":
         guardar_favorito_acao(p.get("url") or "")
     elif acao == "remover_favorito":
