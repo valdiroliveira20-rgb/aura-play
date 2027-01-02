@@ -111,7 +111,7 @@ def favoritos_antigos():
     for f in raiz.findall("favourite"):
         acao = (f.text or "").strip()
         # fantasma sem alvo e o atalho para esta mesma tela nao aparecem
-        if acao in ("", "..") or "plugin.video.auraplay.links/?acao=favoritos" in acao:
+        if acao in ("", "..") or "plugin.video.auraplay.links/?acao=favoritos\"" in acao:
             continue
         achados.append({"id": hashlib.sha256(acao.encode()).hexdigest()[:16], "acao": acao,
                         "nome": (f.get("name") or "").strip() or "Sem nome", "logo": f.get("thumb") or ""})
@@ -462,14 +462,21 @@ def itens_oficiais():
     return itens
 
 
+def menu_guardar(item):
+    return "Guardar nos favoritos", "RunPlugin(%s)" % endereco(acao="guardar_favorito", url=item["url"])
+
+
 def categoria(grupo, limite=0):
     """Fileira de uma categoria da lista oficial, com capa de cada item.
     Na tela inicial vem so o comeco (limite) e um cartao Ver todos que abre
     a categoria inteira: nada some, mas o aparelho nao carrega 663 capas
     e itens de uma vez."""
     itens = [x for x in itens_oficiais() if x["grupo"] == grupo]
-    linhas = [tocavel(x["nome"], x["url"], r.pela_extensao(x["url"]), x["logo"], x["ajustes"])
-              for x in (itens[:limite] if limite else itens)]
+    linhas = []
+    for x in (itens[:limite] if limite else itens):
+        linha = tocavel(x["nome"], x["url"], r.pela_extensao(x["url"]), x["logo"], x["ajustes"])
+        linha[1].addContextMenuItems([menu_guardar(x)])
+        linhas.append(linha)
     if limite and len(itens) > limite:
         li = xbmcgui.ListItem("Ver todos os %d" % len(itens))
         li.setArt({"icon": "DefaultFolder.png", "thumb": "DefaultFolder.png"})
@@ -496,8 +503,7 @@ def item_sugestao(item, nos_favoritos=False):
         li.addContextMenuItems([("Remover dos favoritos",
                                  "RunPlugin(%s)" % endereco(acao="remover_favorito", url=item["url"]))])
     else:
-        li.addContextMenuItems([("Guardar nos favoritos",
-                                 "RunPlugin(%s)" % endereco(acao="guardar_favorito", url=item["url"]))])
+        li.addContextMenuItems([menu_guardar(item)])
     return u, li, pasta
 
 
@@ -510,7 +516,7 @@ def sugerir_tela(grupo=None, vez=None):
     favoritos = carregar_favoritos()
     linhas = [item_pasta("Sortear outros %d" % s.QUANTIDADE,
                          endereco(acao="sugerir", grupo=grupo or "", vez=uuid.uuid4().hex[:8])),
-              item_pasta("Minha lista de favoritos (%d)" % len(favoritos),
+              item_pasta("Minha lista de favoritos (%d)" % (len(favoritos) + len(favoritos_antigos())),
                          endereco(acao="favoritos"))]
     if grupo:
         linhas.append(item_pasta("Todas as categorias", endereco(acao="sugerir")))
@@ -530,7 +536,8 @@ def item_antigo(f):
     li = xbmcgui.ListItem(f["nome"])
     li.setArt({"icon": f["logo"] or "DefaultFavourites.png", "thumb": f["logo"] or "DefaultFavourites.png"})
     li.setProperty("IsPlayable", "false")
-    li.addContextMenuItems([("Organizar estes favoritos", "ActivateWindow(favouritesbrowser)")])
+    li.addContextMenuItems([("Remover dos favoritos", "RunPlugin(%s)" % endereco(acao="remover_antigo", id=f["id"], nome=f["nome"])),
+                            ("Organizar estes favoritos", "ActivateWindow(favouritesbrowser)")])
     return endereco(acao="favorito_antigo", id=f["id"]), li, False
 
 
@@ -540,17 +547,74 @@ def abrir_antigo(ident):
         xbmc.executebuiltin(f["acao"])
 
 
-def favoritos_tela():
-    favoritos = carregar_favoritos()
+def rpc(metodo, **parametros):
+    pedido = {"jsonrpc": "2.0", "id": 1, "method": metodo, "params": parametros}
+    return json.loads(xbmc.executeJSONRPC(json.dumps(pedido)) or "{}").get("result")
+
+
+def remover_antigo(ident, nome):
+    """Remove pelo proprio programa, que guarda a lista na memoria e regravaria o arquivo.
+
+    Favourites.AddFavourite liga e desliga: so e chamado para um favorito que
+    esta la agora e tem alvo proprio. No resto, abre a tela de organizar.
+    """
+    f = next((x for x in favoritos_antigos() if x["id"] == ident and x["nome"] == nome), None)
+    if not f:
+        return
+    def atuais():
+        return (rpc("Favourites.GetFavourites", properties=["path", "window", "windowparameter", "thumbnail"]) or {}).get("favourites") or []
+    antes = atuais()
+    for x in antes:
+        alvo = x.get("path") or x.get("windowparameter")
+        if x.get("title") != f["nome"] or not alvo or alvo not in f["acao"].replace('\\"', '"').replace("\\\\", "\\"):
+            continue
+        dados = {k: x[k] for k in ("title", "type", "path", "window", "windowparameter") if x.get(k)}
+        rpc("Favourites.AddFavourite", **dados)
+        if len(atuais()) < len(antes):
+            xbmcgui.Window(10000).setProperty("aura_favoritos", str(time.time()))
+            xbmcgui.Dialog().notification(f["nome"], "Removido dos favoritos.", xbmcgui.NOTIFICATION_INFO)
+            xbmc.executebuiltin("Container.Refresh")
+            return
+        break
+    xbmc.executebuiltin("ActivateWindow(favouritesbrowser)")
+
+
+def aviso_vazio(texto):
+    li = xbmcgui.ListItem(texto)
+    li.setProperty("IsPlayable", "false")
+    return endereco(acao="sugerir"), li, True
+
+
+def favoritos_tela(secao=None, grupo=None):
+    """Favoritos em pastas: Canais, Filmes e Séries; dentro, as categorias; dentro, os itens.
+
+    A pasta sai da categoria de cada favorito na hora de mostrar: guardar ja
+    poe no lugar certo, remover tira de la, e pasta nenhuma guarda sobra.
+    """
     antigos = favoritos_antigos()
+    oficiais = itens_oficiais() if antigos else []
+    tudo = [(x.get("grupo", ""), item_sugestao(x, nos_favoritos=True)) for x in carregar_favoritos()]
+    tudo += [(s.grupo_da_acao(x["nome"], x["acao"], oficiais), item_antigo(x)) for x in antigos]
+    if secao and grupo:
+        linhas = [linha for g, linha in tudo if g == grupo and s.secao(g) == secao]
+        mostrar(linhas or [aviso_vazio("Nenhum favorito aqui agora.")], grupo)
+        return
+    if secao:
+        contagem = {}
+        for g, _ in tudo:
+            if s.secao(g) == secao:
+                contagem[g] = contagem.get(g, 0) + 1
+        linhas = [item_pasta("%s (%d)" % (g, n), endereco(acao="favoritos", secao=secao, grupo=g))
+                  for g, n in sorted(contagem.items())]
+        mostrar(linhas or [aviso_vazio("Nenhum favorito em %s ainda. Segure o botão no item e escolha “Guardar nos favoritos”." % secao)],
+                "Favoritos: " + secao)
+        return
     linhas = [item_sugerir()]
-    if favoritos:
-        linhas += [item_sugestao(x, nos_favoritos=True) for x in favoritos]
-    linhas += [item_antigo(x) for x in antigos]
-    if not favoritos and not antigos:
-        li = xbmcgui.ListItem("Nenhum favorito ainda. Nas sugestões, segure o botão no filme e escolha “Guardar nos favoritos”.")
-        li.setProperty("IsPlayable", "false")
-        linhas.append((endereco(acao="sugerir"), li, True))
+    for nome in s.SECOES:
+        linhas.append(item_pasta("%s (%d)" % (nome, sum(s.secao(g) == nome for g, _ in tudo)),
+                                 endereco(acao="favoritos", secao=nome)))
+    # o que nao e canal, filme nem serie da lista continua a vista, fora das pastas
+    linhas += [linha for g, linha in tudo if not s.secao(g)]
     mostrar(linhas, "Minha lista de favoritos")
 
 
@@ -564,7 +628,8 @@ def guardar_favorito_acao(url):
         guardar_favoritos(favoritos)
     # Sem Container.Refresh: recarregar a tela sortearia tudo de novo.
     xbmcgui.Dialog().notification(item["nome"],
-                                  "Guardado nos favoritos." if guardou else "Já está na sua lista de favoritos.",
+                                  "Guardado em Favoritos › %s › %s." % (s.secao(item["grupo"]) or "Outros", item["grupo"] or "Sem categoria")
+                                  if guardou else "Já está na sua lista de favoritos.",
                                   xbmcgui.NOTIFICATION_INFO)
 
 
@@ -586,9 +651,11 @@ def principal():
     elif acao == "sugerir":
         sugerir_tela(p.get("grupo") or None, p.get("vez") or None)
     elif acao == "favoritos":
-        favoritos_tela()
+        favoritos_tela(p.get("secao") or None, p.get("grupo") or None)
     elif acao == "favorito_antigo":
         abrir_antigo(p.get("id") or "")
+    elif acao == "remover_antigo":
+        remover_antigo(p.get("id") or "", p.get("nome") or "")
     elif acao == "guardar_favorito":
         guardar_favorito_acao(p.get("url") or "")
     elif acao == "remover_favorito":
