@@ -105,15 +105,24 @@ def rpc(metodo, **p):
 
 
 def abre():
-    adb("shell", "am", "start", "-W", "-n", f"{APP}/.Splash")
-    fim = time.time() + 300
-    while time.time() < fim:
-        try:
-            if rpc("JSONRPC.Ping") == "pong":
-                return
-        except (OSError, ValueError):
-            pass
-        time.sleep(3)
+    # No emulador API 34 a primeira abertura as vezes trava na tela inicial
+    # (Pastas https #11 e #12: 1 e 2 de 3 execucoes sem responder em 300s,
+    # com o mesmo APK abrindo nas outras e no API 30). Em vez de esperar
+    # mais, fecha e abre de novo: a segunda abertura ja encontra os dados
+    # criados e responde. So falha de verdade se nenhuma responder.
+    for tentativa in (1, 2):
+        adb("shell", "am", "start", "-W", "-n", f"{APP}/.Splash")
+        fim = time.time() + 240
+        while time.time() < fim:
+            try:
+                if rpc("JSONRPC.Ping") == "pong":
+                    return
+            except (OSError, ValueError):
+                pass
+            time.sleep(3)
+        print(f"tentativa {tentativa}: Aura Play nao respondeu; fechando e abrindo de novo")
+        adb("shell", "am", "force-stop", APP, certo=False)
+        time.sleep(5)
     print("o Aura Play nao respondeu; processo:", adb("shell", "pidof", APP, certo=False).strip() or "nenhum")
     print("QUEDA", adb("logcat", "-b", "crash", "-d", "-t", "60", certo=False))
     print("TELA", *[x.strip()[:200] for x in adb("shell", "dumpsys", "activity", "activities", certo=False).splitlines() if "ResumedActivity" in x])
