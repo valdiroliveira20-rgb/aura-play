@@ -16,9 +16,11 @@ import xml.etree.ElementTree as ET
 
 try:
     import xbmc
+    import xbmcgui
     import xbmcvfs
 except ImportError:  # fora do aplicativo (testes)
     xbmc = None
+    xbmcgui = None
     xbmcvfs = None
 
 CABECALHO = "#EXTM3U"
@@ -158,58 +160,43 @@ def garantir_playlist(caminho=None):
     return caminho
 
 
-FAVORITOS_ACAO = 'ActivateWindow(Videos,"plugin://plugin.video.auraplay.links/?acao=favoritos",return)'
-
-
 def caminho_favourites():
     if xbmcvfs is not None:
         return xbmcvfs.translatePath("special://profile/favourites.xml")
     return os.path.join(os.getcwd(), "favourites.xml")
 
 
-def garantir_favoritos(caminho=None):
-    """Garante no favourites.xml a pasta de favoritos do Meus links.
+def limpar_favoritos(caminho=None):
+    """Tira do favourites.xml so o item fantasma (sem alvo nenhum ou "..").
 
-    Preserva favoritos reais, remove o item fantasma sem nome e nao duplica.
+    Nao cria, nao reordena e nao apaga nenhum favorito real, nem repetido:
+    a lista e da pessoa. Sem fantasma, o arquivo nem e regravado.
     """
     caminho = caminho or caminho_favourites()
-    if os.path.exists(caminho):
-        try:
-            arvore = ET.parse(caminho)
-            raiz = arvore.getroot()
-        except ET.ParseError:
-            return caminho
-    else:
-        raiz = ET.Element("favourites")
-        arvore = ET.ElementTree(raiz)
-    # Remove apenas o item fantasma sem nome (".." / alvo vazio) que
-    # aparece como pasta vazia nos Favoritos; favoritos reais ficam.
-    mudou = False
-    vistos = set()
-    for fav in list(raiz.findall("favourite")):
-        nome = (fav.get("name") or "").strip()
-        acao = (fav.text or "").strip()
-        fantasma = (
-            acao in ("", "..")
-            or (nome in ("", "..") and acao in ("", ".."))
-        )
-        if fantasma or acao in vistos:
-            raiz.remove(fav)
-            mudou = True
-            continue
-        vistos.add(acao)
-    if FAVORITOS_ACAO not in vistos:
-        fav = ET.SubElement(raiz, "favourite", {"name": "Minha lista de favoritos"})
-        fav.text = FAVORITOS_ACAO
-        mudou = True
-    if not mudou:
-        return caminho
-    pasta = os.path.dirname(caminho)
-    if pasta:
-        os.makedirs(pasta, exist_ok=True)
-    arvore.write(caminho + ".tmp", encoding="utf-8", xml_declaration=True)
-    os.replace(caminho + ".tmp", caminho)
-    return caminho
+    try:
+        arvore = ET.parse(caminho)
+    except (OSError, ET.ParseError):
+        return False
+    raiz = arvore.getroot()
+    fantasmas = [f for f in raiz.findall("favourite")
+                 if (f.text or "").strip() in ("", "..")]
+    if not fantasmas:
+        return False
+    for fav in fantasmas:
+        raiz.remove(fav)
+    try:
+        arvore.write(caminho + ".tmp", encoding="utf-8", xml_declaration=True)
+        os.replace(caminho + ".tmp", caminho)
+    except OSError:
+        return False
+    return True
+
+
+def _hora(caminho):
+    try:
+        return os.path.getmtime(caminho)
+    except OSError:
+        return 0
 
 
 def servico():
@@ -217,13 +204,19 @@ def servico():
     if xbmc is None:
         return
     ocultar_itens_pasta_pai()
-    garantir_favoritos()
+    limpar_favoritos()
+    favoritos = caminho_favourites()
+    visto = _hora(favoritos)
     caminho = garantir_playlist()
     monitor = xbmc.Monitor()
     ultimo = os.path.getmtime(caminho) if os.path.exists(caminho) else 0
     while not monitor.abortRequested():
         if monitor.waitForAbort(10):
             break
+        if _hora(favoritos) != visto:
+            visto = _hora(favoritos)
+            # A tela inicial refaz a lista de favoritos por este sinal.
+            xbmcgui.Window(10000).setProperty("aura_favoritos", str(visto))
         try:
             atual = os.path.getmtime(caminho)
         except OSError:
