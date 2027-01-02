@@ -7,6 +7,7 @@ sorteia poucos titulos por tela, com capa e categoria, e o toque ja
 assiste. Nada de canal ao vivo entra no sorteio.
 """
 import random
+from urllib.parse import parse_qs, unquote
 
 PREFIXOS = ("Filmes", "Séries")
 QUANTIDADE = 12
@@ -72,3 +73,39 @@ def remover_favorito(favoritos, url):
     """Devolve (lista, removeu)."""
     fora = [x for x in favoritos if x.get("url") != url]
     return fora, len(fora) != len(favoritos)
+
+
+# ---------------------------------------------------------- pastas dos favoritos
+
+SECOES = ("Canais", "Filmes", "Séries")
+
+
+def secao(grupo):
+    """Pasta do favorito pela categoria da lista; sem categoria, nenhuma."""
+    grupo = (grupo or "").strip()
+    if not grupo:
+        return ""
+    return next((p for p in PREFIXOS if grupo.startswith(p)), "Canais")
+
+
+def grupo_da_acao(nome, acao, itens):
+    """Categoria de um favorito antigo, descoberta pelo alvo dele ou pelo nome do canal; "" se nao der."""
+    solto = unquote(unquote(acao))
+    for x in itens:
+        if x["url"].partition("|")[0] in solto:
+            return x["grupo"]
+    grupos = {x["grupo"] for x in itens}
+    if "pvr://channels/" in solto:
+        if "pvr://channels/radio" in solto:
+            return "Rádio"
+        do_caminho = solto.split("pvr://channels/tv/", 1)[-1].split("/")[0].rsplit("@", 1)[0].strip()
+        if do_caminho in grupos:
+            return do_caminho
+        igual = nome.strip().casefold()
+        return next((x["grupo"] for x in itens if x["nome"].strip().casefold() == igual), "TV")
+    if "plugin.video.auraplay.links/?" in acao:
+        consulta = acao.split("plugin.video.auraplay.links/?", 1)[1].split('"')[0]
+        pedido = parse_qs(consulta).get("grupo", [""])[0].rstrip(")")
+        if pedido in grupos:
+            return pedido
+    return ""
