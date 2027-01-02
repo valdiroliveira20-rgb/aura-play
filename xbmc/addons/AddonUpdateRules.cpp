@@ -35,6 +35,7 @@ bool CAddonUpdateRules::IsAutoUpdateable(const std::string& id) const
       "resource.language.pt_br",
       "plugin.video.auraplay.links",
       "service.auraplay.addons",
+      "service.auraplay.playlist",
       "service.auraplay.atualizador",
       "pvr.iptvsimple",
       "inputstream.adaptive",
