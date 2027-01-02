@@ -5,6 +5,7 @@ python -m unittest discover -s auraplay/testes
 import importlib.util
 import json
 import pathlib
+import re
 import sys
 import tempfile
 import types
@@ -139,7 +140,13 @@ class PluginComStubs(unittest.TestCase):
             def __init__(self):
                 self.valores = {}
 
+            # So o que existe de verdade no programa: setGenre (sem s) passava aqui e quebrava no aparelho.
+            existe = {n for a in ("Video", "Music") for n in re.findall(
+                r"\b(set\w+)\(", (RAIZ / f"xbmc/interfaces/legacy/InfoTag{a}.h").read_text("utf-8"))}
+
             def __getattr__(self, nome):
+                if nome not in self.existe:
+                    raise AttributeError(nome)
                 return lambda v: self.valores.__setitem__(nome, v)
 
         class ListItem:
