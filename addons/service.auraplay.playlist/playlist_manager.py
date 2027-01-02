@@ -214,6 +214,8 @@ def servico():
         if monitor.waitForAbort(10):
             break
         if _hora(favoritos) != visto:
+            # O programa regrava da memoria e o item fantasma voltaria ao arquivo.
+            limpar_favoritos()
             visto = _hora(favoritos)
             # A tela inicial refaz a lista de favoritos por este sinal.
             xbmcgui.Window(10000).setProperty("aura_favoritos", str(visto))
